@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cars | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .car-art{height:120px;border-radius:16px;background:linear-gradient(180deg,#F1F2EE,#E6E8E3);display:grid;place-items:center;position:relative;overflow:hidden}
+  .car-art .lucide{width:64px;height:64px;color:#9AA39E;stroke-width:1.4}
+  .car-art::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:3px;background:repeating-linear-gradient(90deg,#D3D6CF 0 16px,transparent 16px 28px)}
+  .exp{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:var(--tint);font-size:13px}
+  .exp + .exp{margin-top:6px}
+  .card.blocked{border-color:#F2C2BD}
+</style>
+</head>
+<body data-page="cars">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Cars</h1><p>A car with expired insurance or PUC can’t be selected by an instructor at punch-in.</p></div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" data-open="swapModal"><i data-lucide="arrow-left-right"></i>Car broke down</button>
+          <button class="btn btn-primary" type="button" data-toast="Add car form opened"><i data-lucide="plus"></i>Add car</button>
+        </div>
+      </div>
+      <section class="stats g-4" style="margin-bottom:18px">
+        <div class="stat"><div class="stat-label">Cars</div><div class="stat-value">7</div></div>
+        <div class="stat"><div class="stat-label">On the road</div><div class="stat-value" style="color:var(--green-2)">6</div></div>
+        <div class="stat"><div class="stat-label">Blocked</div><div class="stat-value" style="color:var(--red)">1</div><div class="stat-foot">PUC expired</div></div>
+        <div class="stat"><div class="stat-label">Renewals in 30 days</div><div class="stat-value" style="color:var(--yellow-ink)">2</div></div>
+      </section>
+      <div class="grid g-3" id="cars"></div>
+    </main>
+  </div>
+</div>
+
+<div class="backdrop" id="swapModal">
+  <div class="modal" role="dialog" aria-labelledby="swTitle">
+    <div class="modal-h"><div><h2 id="swTitle">Swap a car for the rest of the day</h2><p>Step 1: Pick broken car. Step 2: Pick replacement. Step 3: Confirm.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b grid g-2">
+      <div class="steps span-2" style="gap:4px">
+        <span class="step done"><span class="n">1</span>Broken: MH 02 CV 3321</span>
+        <span class="step done"><span class="n">2</span>4 learners affected</span>
+        <span class="step now"><span class="n">3</span>Confirm</span>
+      </div>
+      <div class="field"><label>Broken down</label><select class="select"><option>MH 02 CV 3321 (Anil Y.)</option></select></div>
+      <div class="field"><label>Replace with</label><select class="select"><option>MH 02 EA 5520 (free until 11:30)</option><option>Spare: MH 02 GH 0091</option></select></div>
+      <div class="note blue span-2"><i data-lucide="message-circle"></i><span>4 learners get the new car number on WhatsApp.</span></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" data-toast="Car swapped for 4 remaining classes" data-close-after>Swap car</button></div>
+  </div>
+</div>
+
+<script>
+  const cars = [
+    ['MH 02 EK 4471','Maruti Swift Dzire','Manual, dual control','Rajesh P.','road','12 Aug 2027','245 days','3 Mar 2027','79 days'],
+    ['MH 02 FG 7710','Hyundai Grand i10','Manual, dual control','Sunita M.','road','23 Dec 2026','9 days','14 Feb 2027','62 days','warn'],
+    ['MH 02 DQ 1180','Maruti WagonR','Manual, dual control','Meena G.','road','2 May 2027','139 days','28 Jan 2027','45 days'],
+    ['MH 02 CV 3321','Tata Tiago','Manual, dual control','Anil Y.','road','19 Oct 2027','309 days','6 Jan 2027','23 days','warn'],
+    ['MH 47 BX 0912','Honda Amaze','Manual, dual control','Deepak S.','road','7 Jun 2027','175 days','17 Apr 2027','124 days'],
+    ['MH 02 EA 5520','Tata Tiago AMT','Automatic, dual control','Farah K.','road','30 Sep 2027','290 days','11 Mar 2027','87 days'],
+    ['MH 47 AB 2093','Maruti Alto K10','Manual, dual control','Not assigned','blocked','15 Jul 2027','213 days','2 Dec 2026','Expired 12 days ago']
+  ];
+  document.getElementById('cars').innerHTML = cars.map(c => `
+    <section class="card pad ${c[4]==='blocked'?'blocked':''}">
+      <div class="car-art"><i data-lucide="car-front"></i></div>
+      <div class="row between mt-12"><span class="plate lg"><span>${c[0]}</span></span>
+        ${c[4]==='blocked'?'<span class="badge red"><i data-lucide="ban"></i>Blocked</span>':'<span class="badge green"><span class="dot"></span>On the road</span>'}</div>
+      <div class="mt-12"><b>${c[1]}</b><div class="small muted">${c[2]}</div></div>
+      <div class="mt-12">
+        <div class="exp"><span class="muted">Insurance till ${c[5]}</span><b class="${c[9]==='warn'&&parseInt(c[6])<30?'t-red':''}">${c[6]}</b></div>
+        <div class="exp"><span class="muted">PUC till ${c[7]}</span><b class="${c[4]==='blocked'?'t-red':(parseInt(c[8])<30?'t-yellow':'')}">${c[8]}</b></div>
+      </div>
+      <div class="row between mt-12"><span class="small"><span class="muted">Given to</span> <b>${c[3]}</b></span>
+        <button class="btn btn-outline btn-sm" type="button" data-toast="${c[4]==='blocked'?'Upload the new PUC to unblock this car':'Reassign car'}">${c[4]==='blocked'?'Upload PUC':'Reassign'}</button></div>
+    </section>`).join('');
+</script>
+</body>
+</html>

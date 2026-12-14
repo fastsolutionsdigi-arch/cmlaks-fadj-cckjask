@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test batches | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .ok{color:var(--green-2)} .no{color:var(--red)}
+  .tick{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px}
+  .tick.ok{background:var(--green-soft)} .tick.no{background:var(--red-soft)}
+  .tick .lucide{width:14px;height:14px}
+  .batch{display:flex;flex-direction:column;gap:12px}
+  .result{display:flex;gap:4px}
+  .result button{height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-size:12.5px;font-weight:600;cursor:pointer}
+  .result button.pass{background:var(--green);color:#fff;border-color:var(--green)}
+  .result button.fail{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+</head>
+<body data-page="tests">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Test batches</h1><p>Learners appear in “Ready for test” on their own once all 30 classes are done, the LL is inside its window, documents are complete and fees are paid.</p></div>
+        <div class="actions"><button class="btn btn-primary" type="button" id="mkBatch" disabled><i data-lucide="plus"></i>Create batch from selected</button></div>
+      </div>
+
+      <section class="card">
+        <div class="card-h"><div><h3>Ready for test</h3><div class="sub">Select learners to put in a batch</div></div><span class="badge green">6 eligible</span></div>
+        <div class="card-b table-wrap">
+          <table class="table">
+            <thead><tr><th></th><th>Learner</th><th>30 classes</th><th>LL window</th><th>Documents</th><th>Fees</th><th>Instructor’s note</th></tr></thead>
+            <tbody id="ready"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid g-2 mt-16">
+        <section class="card">
+          <div class="card-h"><div><h3>Upcoming batches</h3><div class="sub">Learners get the date, RTO and documents to bring</div></div></div>
+          <div class="card-b stack">
+            <div class="p-card batch" style="box-shadow:none;background:var(--tint);border:0">
+              <div class="row between"><div><b>Andheri RTO (MH-02)</b><div class="small muted">Thu 17 Dec, 10:30 am</div></div><span class="badge blue">4 learners</span></div>
+              <div class="av-stack"><span class="av sm c6">IS</span><span class="av sm c1">TS</span><span class="av sm c3">KA</span><span class="av sm c2">OM</span></div>
+              <div class="row wrap" style="gap:6px"><span class="badge green"><i data-lucide="check"></i>Documents sent</span><span class="badge">Car MH 02 EK 4471</span></div>
+            </div>
+            <div class="p-card batch" style="box-shadow:none;background:var(--tint);border:0">
+              <div class="row between"><div><b>Tardeo RTO (MH-01), automated track</b><div class="small muted">Sat 19 Dec, 9:00 am</div></div><span class="badge blue">2 learners</span></div>
+              <div class="av-stack"><span class="av sm c1">AR</span><span class="av sm c4">PK</span></div>
+              <div class="note yellow"><i data-lucide="route"></i><span>Automated track: their last week practised reversing, parking and slopes.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><div><h3>Record results</h3><div class="sub">Andheri RTO, Fri 11 Dec</div></div></div>
+          <div class="card-b list">
+            <div class="list-row"><span class="av c3">VJ</span><span class="grow"><span class="title">Vikram Joshi</span><br><span class="sub">DL number arrives in about 10 days</span></span><div class="result"><button type="button" class="pass">Passed</button><button type="button">Failed</button></div></div>
+            <div class="list-row"><span class="av c2">MS</span><span class="grow"><span class="title">Manav Sharma</span><br><span class="sub">Back to stage 6 for a retest</span></span><div class="result"><button type="button">Passed</button><button type="button" class="fail">Failed</button></div></div>
+            <div class="list-row"><span class="av c5">RD</span><span class="grow"><span class="title">Ritu Das</span><br><span class="sub">Not recorded yet</span></span><div class="result"><button type="button">Passed</button><button type="button">Failed</button></div></div>
+          </div>
+          <div class="card-f">
+            <span class="small muted">Manav will be offered the 5-class extra-practice package</span>
+            <button class="btn btn-soft btn-sm" type="button" data-toast="Extra-practice offer sent to Manav on WhatsApp">Send offer</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card mt-16">
+        <div class="card-h"><div><h3>Waiting for licence</h3><div class="sub">Enter the DL number when it arrives. The learner gets a Google review request.</div></div></div>
+        <div class="card-b">
+          <div class="row wrap" style="gap:12px">
+            <div class="row grow" style="min-width:280px"><span class="av c4">SD</span><div class="grow"><b>Siddharth Desai</b><div class="small muted">Passed 2 Dec</div></div><input class="input" style="width:200px" placeholder="DL number" aria-label="DL number for Siddharth"><button class="btn btn-primary btn-sm" type="button" data-toast="Licence saved. Review request sent">Save</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="backdrop" id="batchModal">
+  <div class="modal" role="dialog" aria-labelledby="bmTitle">
+    <div class="modal-h"><div><h2 id="bmTitle">New test batch</h2><p id="bmSub"></p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b grid g-2">
+      <div class="field span-2"><label>RTO</label><select class="select"><option>Andheri RTO (MH-02)</option><option>Borivali RTO (MH-47)</option><option>Tardeo RTO (MH-01), automated track</option><option>Wadala RTO (MH-03)</option></select></div>
+      <div class="field"><label>Date</label><input class="input" value="Tue 22 Dec"></div>
+      <div class="field"><label>Time</label><input class="input" value="10:30 am"></div>
+      <div class="field span-2"><label>Car for the test</label><select class="select"><option>MH 02 EK 4471, Swift Dzire</option></select></div>
+      <div class="note blue span-2"><i data-lucide="message-circle"></i><span>Each learner gets the date, RTO address and a list of documents to bring.</span></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" data-toast="Batch created. Learners told on WhatsApp" data-close-after>Create batch</button></div>
+  </div>
+</div>
+
+<script>
+  const R = [
+    ['Priya Nair','c2',1,1,1,1,'Confident on slopes'],
+    ['Harsh Vora','c3',1,1,1,1,'Practise reversing'],
+    ['Sneha Patil','c1',1,1,1,0,'Ready',"₹3,000 due"],
+    ['Kabir Ahuja','c4',1,1,1,1,'Ready'],
+    ['Lata Pillai','c5',1,1,0,1,'Ready','Domicile missing'],
+    ['Nikhil Pande','c6',1,1,1,1,'Good parking']
+  ];
+  const tick = (v,why) => v ? '<span class="tick ok"><i data-lucide="check" class="ok"></i></span>' : `<span class="row" style="gap:6px"><span class="tick no"><i data-lucide="x" class="no"></i></span><span class="xs t-red b">${why||''}</span></span>`;
+  document.getElementById('ready').innerHTML = R.map((r,k) => {
+    const ok = r[2]&&r[3]&&r[4]&&r[5];
+    return `<tr><td><input type="checkbox" ${ok?'':'disabled'} data-pick style="width:18px;height:18px;accent-color:var(--green)" aria-label="Select ${r[0]}"></td>
+      <td><div class="row"><span class="av sm ${r[1]}">${r[0].split(' ').map(x=>x[0]).join('')}</span><b>${r[0]}</b>${ok?'':'<span class="badge red">Blocked</span>'}</div></td>
+      <td>${tick(r[2])}</td><td>${tick(r[3])}</td><td>${tick(r[4], r[4]?'':r[8])}</td><td>${tick(r[5], r[5]?'':r[7])}</td><td class="small muted">${r[6]}</td></tr>`;
+  }).join('');
+  const btn = document.getElementById('mkBatch');
+  document.getElementById('ready').addEventListener('change', () => {
+    const n = document.querySelectorAll('[data-pick]:checked').length;
+    btn.disabled = !n; btn.innerHTML = `<i data-lucide="plus"></i>Create batch from ${n||''} selected`; App.icons();
+    document.getElementById('bmSub').textContent = `${n} learner${n===1?'':'s'} selected`;
+  });
+  btn.addEventListener('click', () => App.open('batchModal'));
+  document.querySelectorAll('.result').forEach(r => r.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const [p,f] = r.querySelectorAll('button');
+    p.classList.toggle('pass', b===p); f.classList.toggle('fail', b===f);
+  }));
+</script>
+</body>
+</html>

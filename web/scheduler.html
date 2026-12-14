@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheduler | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  :root{--rowh:52px}
+  .cal{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--shadow-1);overflow:auto;max-height:calc(100vh - 230px)}
+  .cal-inner{min-width:980px}
+  .cal-head,.cal-body{display:grid;grid-template-columns:64px repeat(var(--cols),minmax(150px,1fr))}
+  .cal-head{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--line)}
+  .cal-head > div{padding:12px;display:flex;align-items:center;gap:10px;min-width:0;border-right:1px solid var(--line-2)}
+  .cal-times{position:relative;border-right:1px solid var(--line-2)}
+  .cal-times span{position:absolute;right:8px;font-size:11.5px;color:var(--faint);transform:translateY(-50%)}
+  .cal-col{position:relative;border-right:1px solid var(--line-2);background-image:linear-gradient(to bottom,var(--line-2) 1px,transparent 1px);background-size:100% var(--rowh)}
+  .cal-col.off{background-color:#FAFAF8;background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(0,0,0,.025) 10px 20px)}
+  .cal-col .slot{left:5px;right:5px}
+  .slot .meta{opacity:.75;font-size:11.5px}
+  .slot.k-running .meta{opacity:.85}
+</style>
+</head>
+<body data-page="scheduler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Scheduler</h1>
+          <p>One column per instructor, a row for every 30 minutes. Double-booking of an instructor or a car is blocked, and travel time is kept between pickups in different areas.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" data-open="absentModal"><i data-lucide="user-x"></i>Instructor absent</button>
+          <button class="btn btn-outline" type="button" data-open="rainModal"><i data-lucide="cloud-rain"></i>Cancel the day</button>
+          <button class="btn btn-primary" type="button" data-open="newModal"><i data-lucide="plus"></i>New class</button>
+        </div>
+      </div>
+
+      <div class="row between wrap" style="margin-bottom:14px;gap:12px">
+        <div class="row">
+          <button class="btn btn-outline btn-icon btn-sm" type="button" aria-label="Previous day"><i data-lucide="chevron-left"></i></button>
+          <b class="lg">Monday, 14 December</b>
+          <button class="btn btn-outline btn-icon btn-sm" type="button" aria-label="Next day"><i data-lucide="chevron-right"></i></button>
+          <button class="btn btn-ghost btn-sm" type="button">Today</button>
+        </div>
+        <div class="row wrap small">
+          <span class="row" style="gap:6px"><span class="slot k-done" style="position:static;width:14px;height:14px;padding:0;border-radius:4px"></span>Done</span>
+          <span class="row" style="gap:6px"><span class="slot k-running" style="position:static;width:14px;height:14px;padding:0;border-radius:4px"></span>Running</span>
+          <span class="row" style="gap:6px"><span class="slot k-scheduled" style="position:static;width:14px;height:14px;padding:0;border-radius:4px"></span>Scheduled</span>
+          <span class="row" style="gap:6px"><span class="slot k-noshow" style="position:static;width:14px;height:14px;padding:0;border-radius:4px"></span>No-show</span>
+          <span class="row" style="gap:6px"><span class="slot k-free" style="position:static;width:14px;height:14px;padding:0;border-radius:4px"></span>Free gap</span>
+          <span class="row" style="gap:6px"><span class="slot k-travel" style="position:static;width:14px;height:14px;padding:0;border-radius:4px"></span>Travel</span>
+        </div>
+        <div class="seg"><button class="on" type="button">Day</button><button type="button">Week</button><button type="button">By car</button></div>
+      </div>
+
+      <div id="schedErr" class="error-state hide" style="margin-bottom:14px;padding:12px 16px;flex-direction:row;justify-content:space-between;text-align:left;flex-wrap:wrap;gap:10px">
+        <div class="row"><i data-lucide="triangle-alert"></i><span id="schedErrMsg" class="small b">Cannot move class here: overlaps an existing slot.</span></div>
+        <div class="row" style="gap:8px">
+          <button class="btn btn-primary btn-sm" type="button" id="suggestFixBtn">Move to 10:00 am with Sunita</button>
+          <button class="btn btn-outline btn-sm" type="button" id="dismissSchedErr">Dismiss</button>
+        </div>
+      </div>
+      <div class="cal"><div class="cal-inner" id="cal"></div></div>
+    </main>
+  </div>
+</div>
+
+<!-- Class detail -->
+<div class="backdrop" id="classModal">
+  <div class="modal" role="dialog" aria-labelledby="cmTitle">
+    <div class="modal-h"><div><h2 id="cmTitle">Kavya Iyer</h2><p id="cmSub">7:30 am with Rajesh P.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b record">
+      <div class="kv"><span>Status</span><span class="v" id="cmStatus"></span></div>
+      <div class="kv"><span>Pickup</span><span class="v" id="cmArea"></span></div>
+      <div class="kv"><span>Car</span><span class="v"><span class="plate"><span id="cmPlate">MH 02 EK 4471</span></span></span></div>
+      <div class="kv"><span>Learner progress</span><span class="v">Class 19 of 30, LL day 48 of 180</span></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-danger" type="button" data-toast="Class cancelled. Learner told the cutoff rule; slot added to the free-slot board" data-close-after>Cancel class</button>
+      <button class="btn btn-outline" type="button" data-toast="Moved. Learner and instructor were told on WhatsApp" data-close-after>Move</button>
+      <a class="btn btn-primary" href="student-profile.html">Open learner</a>
+    </div>
+  </div>
+</div>
+
+<!-- Fill gap -->
+<div class="backdrop" id="gapModal">
+  <div class="modal" role="dialog" aria-labelledby="gTitle">
+    <div class="modal-h"><div><h2 id="gTitle">Fill this free slot</h2><p id="gSub"></p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b">
+      <div class="list">
+        <label class="list-row" style="cursor:pointer"><input type="radio" name="pick" checked style="accent-color:var(--green)"><span class="av c4">RK</span><span class="grow"><span class="title">Rohan Kulkarni</span><br><span class="sub">9 classes behind, LL window closes in 11 days</span></span><span class="badge red">Urgent</span></label>
+        <label class="list-row" style="cursor:pointer"><input type="radio" name="pick" style="accent-color:var(--green)"><span class="av c1">AR</span><span class="grow"><span class="title">Ananya Rao</span><br><span class="sub">Asked for an extra class, pickup 0.6 km away</span></span><span class="badge green">Close by</span></label>
+        <label class="list-row" style="cursor:pointer"><input type="radio" name="pick" style="accent-color:var(--green)"><span class="av c3">VJ</span><span class="grow"><span class="title">Vikram Joshi</span><br><span class="sub">On the waitlist for an earlier class</span></span><span class="badge">Waitlist</span></label>
+      </div>
+      <div class="note green mt-12"><i data-lucide="route"></i><span>Travel checked: 12 min from the previous pickup and 9 min to the next one.</span></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" type="button" data-toast="Offered to the waitlist. Each learner gets 15 minutes to accept" data-close-after>Offer to waitlist</button>
+      <button class="btn btn-primary" type="button" data-toast="Assigned to Rohan. Instructor gets a pop-up after the current class" data-close-after>Assign learner</button>
+    </div>
+  </div>
+</div>
+
+<!-- New class -->
+<div class="backdrop" id="newModal">
+  <div class="modal" role="dialog" aria-labelledby="nTitle">
+    <div class="modal-h"><div><h2 id="nTitle">New class</h2><p>Only learners with an LL number can be booked for road classes.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b grid g-2">
+      <div class="field span-2"><label for="nl">Learner</label><select id="nl" class="select"><option>Harsh Gupta (class 7 of 30)</option><option>Kavya Iyer (class 19 of 30)</option><option disabled>Aarav Mehta (no LL number yet)</option></select></div>
+      <div class="field"><label for="nd">Date</label><input id="nd" class="input" value="Tue, 15 Dec"></div>
+      <div class="field"><label for="nt">Time</label><select id="nt" class="select"><option>9:30 am</option><option selected>10:00 am</option><option>10:30 am</option></select></div>
+      <div class="field"><label for="ni">Instructor</label><select id="ni" class="select"><option>Rajesh Pawar</option><option>Sunita More</option><option>Farah Khan (woman instructor)</option></select></div>
+      <div class="field"><label for="nc">Car</label><select id="nc" class="select"><option>MH 02 EK 4471, Swift Dzire</option><option disabled>MH 47 AB 2093 (PUC expired)</option></select></div>
+      <div class="field span-2"><label for="np">Pickup point</label><input id="np" class="input" value="Yari Road, Versova bus depot"></div>
+      <div class="note yellow span-2"><i data-lucide="triangle-alert"></i><span>Rajesh has a 9:30 am class in Juhu. Versova needs 15 minutes of travel, so the earliest start is 10:15 am.</span></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" data-toast="Class booked for 10:15 am. Reminder goes out 1 hour before" data-close-after>Book at 10:15 am</button></div>
+  </div>
+</div>
+
+<!-- Rain / holiday (3-step guided flow) -->
+<div class="backdrop" id="rainModal">
+  <div class="modal" role="dialog" aria-labelledby="rTitle">
+    <div class="modal-h"><div><h2 id="rTitle">Cancel the whole day</h2><p>Step 1: What happened? Step 2: Who is affected. Step 3: Confirm.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b stack">
+      <div class="steps" style="gap:4px">
+        <span class="step done"><span class="n">1</span>Reason</span>
+        <span class="step done"><span class="n">2</span>12 classes affected</span>
+        <span class="step now"><span class="n">3</span>Confirm</span>
+      </div>
+      <div class="field"><label>Reason</label><div class="row wrap" data-chips><span class="chip on">Heavy rain</span><span class="chip">Holiday</span><span class="chip">Other</span></div></div>
+      <div class="grid g-3">
+        <div class="tile"><div class="xs muted">Classes cancelled</div><div class="stat-value">12</div></div>
+        <div class="tile"><div class="xs muted">Learners told</div><div class="stat-value">12</div></div>
+        <div class="tile"><div class="xs muted">Courses extended</div><div class="stat-value">+1 day</div></div>
+      </div>
+      <div class="note blue"><i data-lucide="message-circle"></i><span>Every affected learner and instructor gets a WhatsApp message right away. Classes already done today stay counted.</span></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Keep the day</button><button class="btn btn-danger" type="button" data-toast="Rest of today cancelled. 12 courses get one more day" data-close-after>Cancel 12 classes</button></div>
+  </div>
+</div>
+
+<!-- Absent (3-step guided flow) -->
+<div class="backdrop" id="absentModal">
+  <div class="modal" role="dialog" aria-labelledby="aTitle">
+    <div class="modal-h"><div><h2 id="aTitle">Move an absent instructor’s classes</h2><p>Step 1: Pick instructor. Step 2: Review plan. Step 3: Confirm.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b grid g-2">
+      <div class="steps span-2" style="gap:4px">
+        <span class="step done"><span class="n">1</span>Absent: Salim</span>
+        <span class="step done"><span class="n">2</span>5 to Farah, 2 to Sunita</span>
+        <span class="step now"><span class="n">3</span>Confirm</span>
+      </div>
+      <div class="field"><label>Absent</label><select class="select"><option>Salim Khan (7 classes)</option></select></div>
+      <div class="field"><label>Move to</label><select class="select"><option>Farah Khan (5 free slots)</option><option>Split between free instructors</option></select></div>
+      <div class="note yellow span-2"><i data-lucide="triangle-alert"></i><span>2 classes clash with Farah’s day. They will be offered to Sunita M. instead.</span></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" data-toast="7 classes moved. Learners were told the new driver’s name" data-close-after>Move 7 classes</button></div>
+  </div>
+</div>
+
+<script>
+  const START = 6*60, END = 20*60+30, ROWH = 52;
+  const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+  const fmt = m => { let h = Math.floor(m/60), mm = String(m%60).padStart(2,'0'); const ap = h>=12?'pm':'am'; h = h>12?h-12:h; return `${h}:${mm} ${ap}`; };
+  const crew = [
+    {n:'Rajesh Pawar',i:'RP',c:'c2',plate:'MH 02 EK 4471',day:[
+      ['06:30',30,'done','Aarav M.','Versova'],['07:00',15,'travel'],['07:15',30,'done','Priya N.','Juhu'],['08:00',30,'done','Ishaan B.','Juhu'],['08:30',15,'travel'],['09:00',30,'noshow','Siddharth D.','Andheri W'],['09:30',30,'break','Break'],['10:10',30,'running','Kavya I.','Lokhandwala'],['10:40',20,'travel'],['11:00',30,'way','Harsh G.','Versova'],['12:00',60,'free'],['16:00',30,'scheduled','Ananya R.','Versova'],['16:30',30,'scheduled','Rohan K.','Four Bungalows'],['18:00',30,'scheduled','Zoya M.','Juhu']]},
+    {n:'Sunita More',i:'SM',c:'c1',plate:'MH 02 FG 7710',day:[
+      ['07:00',30,'done','Sneha P.','D N Nagar'],['07:30',30,'done','Meera J.','D N Nagar'],['08:00',15,'travel'],['08:30',30,'done','Tanvi S.','Andheri W'],['09:00',30,'done','Kabir A.','Andheri W'],['10:00',60,'free'],['11:00',30,'scheduled','Neha D.','Four Bungalows'],['12:00',30,'scheduled','Riya K.','Andheri W'],['17:00',30,'scheduled','Pooja L.','D N Nagar'],['18:30',30,'scheduled','Simran T.','JVPD']]},
+    {n:'Meena Gaikwad',i:'MG',c:'c5',plate:'MH 02 DQ 1180',day:[
+      ['06:00',30,'done','Fatima A.','Juhu'],['06:30',30,'done','Anjali V.','Juhu'],['07:30',30,'done','Nikita R.','JVPD'],['08:30',30,'done','Diya S.','JVPD'],['10:00',30,'running','Priya N.','Juhu'],['10:30',30,'scheduled','Sara F.','Juhu'],['13:00',30,'scheduled','Lata P.','JVPD'],['17:30',30,'scheduled','Mira C.','Juhu']]},
+    {n:'Anil Yadav',i:'AY',c:'c6',plate:'MH 02 CV 3321',day:[
+      ['07:00',30,'done','Imran S.','Andheri E'],['07:30',30,'done','Omkar T.','Andheri E'],['08:00',30,'done','Yash P.','Andheri E'],['09:00',40,'done','Manav G.','Andheri W'],['10:15',30,'way','Rahul B.','Andheri W'],['11:00',30,'scheduled','Dev K.','Andheri E'],['12:30',90,'free'],['17:00',30,'scheduled','Aditya N.','Andheri E']]},
+    {n:'Deepak Shinde',i:'DS',c:'c4',plate:'MH 47 BX 0912',day:[
+      ['06:30',30,'done','Kunal M.','Four Bungalows'],['07:00',30,'done','Arjun D.','Four Bungalows'],['08:00',30,'done','Tejas W.','Versova'],['09:00',30,'done','Varun H.','Versova'],['10:00',30,'break','Break'],['10:30',30,'scheduled','Nikhil P.','Versova'],['11:30',30,'scheduled','Prateek R.','Four Bungalows'],['16:30',30,'scheduled','Gaurav S.','Versova']]},
+    {n:'Farah Khan',i:'FK',c:'c3',plate:'MH 02 EA 5520',tag:'Woman instructor',day:[
+      ['07:00',30,'done','Fatima A.','Juhu'],['08:00',30,'done','Ayesha K.','JVPD'],['09:00',30,'done','Hina Q.','JVPD'],['10:00',90,'free'],['11:30',30,'scheduled','Fatima A.','Juhu'],['17:00',30,'scheduled','Rukhsar B.','JVPD']]},
+    {n:'Salim Khan',i:'SK',c:'c6',plate:'Not assigned',off:true,day:[]}
+  ];
+  const kind = {done:'k-done',running:'k-running',scheduled:'k-scheduled',way:'k-way',noshow:'k-noshow',break:'k-break',travel:'k-travel',free:'k-free'};
+  const label = {done:'Done',running:'Running now',scheduled:'Scheduled',way:'Driver on the way',noshow:'No-show'};
+  const cal = document.getElementById('cal');
+  cal.style.setProperty('--cols', crew.length);
+  const totalH = (END-START)/30*ROWH;
+
+  let head = `<div class="cal-head"><div></div>${crew.map(c => `
+    <div><span class="av sm ${c.c}">${c.i}</span><div class="grow"><b class="small ellipsis" style="display:block">${c.n}</b>
+    <span class="xs muted">${c.off ? '<span class="t-red">On leave today</span>' : (c.tag ? c.tag : c.plate)}</span></div></div>`).join('')}</div>`;
+
+  let times = '';
+  for (let m = START; m <= END; m += 30) times += `<span style="top:${(m-START)/30*ROWH}px">${m%60===0?fmt(m).replace(':00',''):''}</span>`;
+
+  const nowTop = (toMin('10:25')-START)/30*ROWH;
+  function renderCal(scrollToNow) {
+    let cols = crew.map((c,ci) => `<div class="cal-col ${c.off?'off':''}" data-col="${ci}" style="height:${totalH}px">${c.day.map((d,di) => {
+      const top = (toMin(d[0])-START)/30*ROWH + 3, h = d[1]/30*ROWH - 6;
+      if (d[2]==='travel') return `<div class="slot k-travel" data-idx="${di}" style="top:${top}px;height:${Math.max(h,14)}px;padding:0 8px">${d[1]} min travel</div>`;
+      if (d[2]==='free') return `<button class="slot k-free" type="button" data-gap="${ci}|${d[0]}|${d[1]}" style="top:${top}px;height:${h}px"><i data-lucide="plus"></i>${d[1]} min free</button>`;
+      if (d[2]==='break') return `<div class="slot k-break" data-idx="${di}" style="top:${top}px;height:${h}px"><b>Break</b><span class="meta">30 min</span></div>`;
+      return `<button class="slot ${kind[d[2]]}" type="button" style="top:${top}px;height:${h}px;text-align:left" data-cls="${ci}|${di}">
+        <b>${d[3]}</b><span class="meta">${fmt(toMin(d[0]))}, ${d[4]}</span></button>`;
+    }).join('')}${c.off?'<div class="slot k-travel" style="top:12px;height:60px;font-size:12px">7 classes moved to Farah K.</div>':''}</div>`).join('');
+
+    cal.innerHTML = head + `<div class="cal-body" style="position:relative"><div class="cal-times" style="height:${totalH}px">${times}</div>${cols}
+      <div class="now-line" style="top:${nowTop}px;left:64px"></div></div>`;
+    App.icons();
+    if (scrollToNow) requestAnimationFrame(() => { document.querySelector('.cal').scrollTop = nowTop - 160; });
+  }
+  renderCal(true);
+
+  const errBox = document.getElementById('schedErr'), errMsg = document.getElementById('schedErrMsg'), fixBtn = document.getElementById('suggestFixBtn');
+  document.getElementById('dismissSchedErr').onclick = () => errBox.classList.add('hide');
+  let lastDragSrc = null;
+  fixBtn.onclick = () => {
+    if (!lastDragSrc) return;
+    const { srcCi, srcDi } = lastDragSrc;
+    const moved = crew[srcCi].day.splice(srcDi, 1)[0];
+    moved[0] = '10:00';
+    crew[1].day.push(moved); // Sunita M. free gap at 10:00
+    errBox.classList.add('hide');
+    renderCal(false);
+    App.toast(`Moved ${moved[3]} to 10:00 am with Sunita M.`);
+  };
+
+  let dragSkipClick = false;
+  cal.addEventListener('pointerdown', e => {
+    const slot = e.target.closest('.slot.k-scheduled, .slot.k-way');
+    if (!slot || e.button !== 0) return;
+    const [srcCi, srcDi] = slot.dataset.cls.split('|').map(Number);
+    const item = crew[srcCi].day[srcDi];
+    const startX = e.clientX, startY = e.clientY;
+    let dragging = false, ghost = null, targetCi = srcCi, targetMin = toMin(item[0]), conflictIdx = -1, conflictReason = '';
+
+    const onMove = ev => {
+      if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 6) return;
+      if (!dragging) {
+        dragging = true;
+        slot.classList.add('dragging');
+        ghost = document.createElement('div');
+        ghost.className = 'slot-ghost';
+      }
+      const cols = [...cal.querySelectorAll('.cal-col')];
+      const hoveredCol = cols.find(col => { const r = col.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right; });
+      if (!hoveredCol) return;
+      targetCi = +hoveredCol.dataset.col;
+      const r = hoveredCol.getBoundingClientRect();
+      const relY = Math.max(0, Math.min(totalH - item[1]/30*ROWH, ev.clientY - r.top));
+      const snapHalf = Math.round(relY / (ROWH / 2));
+      targetMin = START + snapHalf * 15;
+      const endMin = targetMin + item[1];
+
+      conflictIdx = -1; conflictReason = '';
+      if (crew[targetCi].off) {
+        conflictReason = `${crew[targetCi].n} is on leave today. Pick another instructor.`;
+      } else {
+        crew[targetCi].day.forEach((d, di) => {
+          if (targetCi === srcCi && di === srcDi) return;
+          if (d[2] === 'free') return;
+          const ds = toMin(d[0]), de = ds + d[1];
+          if (targetMin < de && endMin > ds) {
+            conflictIdx = di;
+            conflictReason = `Overlaps ${d[3] || d[2]} at ${fmt(ds)}. Pick an open gap instead.`;
+          }
+        });
+      }
+
+      if (ghost.parentElement !== hoveredCol) hoveredCol.appendChild(ghost);
+      ghost.style.top = ((targetMin - START) / 30 * ROWH + 3) + 'px';
+      ghost.style.height = (item[1] / 30 * ROWH - 6) + 'px';
+      ghost.classList.toggle('bad', !!conflictReason);
+      ghost.textContent = conflictReason ? 'Conflict' : `${item[3]}, ${fmt(targetMin)}`;
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      if (!dragging) return;
+      dragSkipClick = true;
+      setTimeout(() => { dragSkipClick = false; }, 50);
+      slot.classList.remove('dragging');
+      if (ghost) ghost.remove();
+
+      if (conflictReason) {
+        lastDragSrc = { srcCi, srcDi };
+        errMsg.textContent = conflictReason;
+        errBox.classList.remove('hide');
+        if (conflictIdx >= 0) {
+          const colEl = cal.querySelector(`.cal-col[data-col="${targetCi}"]`);
+          const cEl = colEl && colEl.querySelector(`[data-cls="${targetCi}|${conflictIdx}"],[data-idx="${conflictIdx}"]`);
+          if (cEl) { cEl.classList.add('conflict'); setTimeout(() => cEl.classList.remove('conflict'), 650); }
+        }
+        App.toast('Conflict: could not move class here', 'triangle-alert');
+        return;
+      }
+
+      errBox.classList.add('hide');
+      const hh = String(Math.floor(targetMin / 60)).padStart(2, '0'), mm = String(targetMin % 60).padStart(2, '0');
+      const moved = crew[srcCi].day.splice(srcDi, 1)[0];
+      moved[0] = `${hh}:${mm}`;
+      crew[targetCi].day.push(moved);
+      renderCal(false);
+      App.toast(`Moved ${moved[3]} to ${fmt(targetMin)} with ${crew[targetCi].n.split(' ')[0]}`);
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  });
+
+  cal.addEventListener('click', e => {
+    if (dragSkipClick) return;
+    const g = e.target.closest('[data-gap]');
+    if (g) { const [ci,t,len] = g.dataset.gap.split('|'); document.getElementById('gSub').textContent = `${crew[ci].n} is free from ${fmt(toMin(t))} for ${len} minutes. Learners behind on classes or near their LL deadline come first.`; App.open('gapModal'); return; }
+    const s = e.target.closest('[data-cls]');
+    if (s) { const [ci,di] = s.dataset.cls.split('|'); const d = crew[ci].day[di];
+      document.getElementById('cmTitle').textContent = d[3];
+      document.getElementById('cmSub').textContent = `${fmt(toMin(d[0]))} with ${crew[ci].n}`;
+      document.getElementById('cmStatus').innerHTML = `<span class="st ${{done:'st-done',running:'st-running',scheduled:'st-scheduled',way:'st-way',noshow:'st-noshow'}[d[2]]}">${label[d[2]]}</span>`;
+      document.getElementById('cmArea').textContent = d[4];
+      document.getElementById('cmPlate').textContent = crew[ci].plate;
+      App.open('classModal'); }
+  });
+</script>
+</body>
+</html>

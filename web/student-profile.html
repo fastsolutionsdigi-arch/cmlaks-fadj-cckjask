@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kavya Iyer | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .llbar{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#ECECE7 0 16.6%,#DCEBE2 16.6% 100%);margin:30px 10px 8px}
+  .llbar .mk{position:absolute;top:-26px;transform:translateX(-50%);font-size:11.5px;font-weight:600;white-space:nowrap}
+  .llbar .mk::after{content:"";position:absolute;left:50%;top:20px;width:2px;height:20px;background:currentColor;transform:translateX(-50%)}
+  .llbar .proj{position:absolute;top:0;bottom:0;border-radius:999px;background:repeating-linear-gradient(135deg,var(--green-3) 0 6px,#5CC08E 6px 12px)}
+  .doc-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--tint)}
+  .doc-row + .doc-row{margin-top:8px}
+</style>
+</head>
+<body data-page="students">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="crumbs"><a href="students.html">Students</a><i data-lucide="chevron-right"></i><span>Kavya Iyer</span></div>
+
+      <div class="page-head" style="align-items:center">
+        <div class="row" style="gap:16px">
+          <span class="av xl c1">KI</span>
+          <div>
+            <div class="row"><h1>Kavya Iyer</h1><span class="lplate" title="Learner">L</span></div>
+            <div class="row wrap small muted mt-8" style="gap:14px">
+              <span class="row" style="gap:6px"><i data-lucide="phone"></i>+91 98•••• 4410</span>
+              <span class="row" style="gap:6px"><i data-lucide="users"></i>Parent: Lakshmi Iyer</span>
+              <span class="row" style="gap:6px"><i data-lucide="map-pin"></i>Lokhandwala Back Road, garden gate</span>
+              <span class="row" style="gap:6px"><i data-lucide="package"></i>Car, manual, 30 classes</span>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" data-toast="WhatsApp opened with Kavya’s chat"><i data-lucide="message-circle"></i>WhatsApp</button>
+          <a class="btn btn-outline" href="scheduler.html"><i data-lucide="calendar-plus"></i>Book a class</a>
+          <button class="btn btn-primary" type="button" data-open="payModal"><i data-lucide="indian-rupee"></i>Record payment</button>
+        </div>
+      </div>
+
+      <!-- Journey road -->
+      <section class="card pad">
+        <div class="row between wrap" style="margin-bottom:12px">
+          <div><h3>Journey</h3><div class="small muted">Stage 4 of 9, training since 2 Nov</div></div>
+          <button class="btn btn-outline btn-sm" type="button" data-toast="Stage moves on automatically when class 30 is done" data-icon="info">Move to next stage</button>
+        </div>
+        <div class="road-wrap">
+          <div class="road" id="road"></div>
+          <div class="road-labels" id="roadLabels"></div>
+        </div>
+      </section>
+
+      <div class="grid g-3 mt-16">
+        <!-- Classes -->
+        <section class="card">
+          <div class="card-h"><div><h3>Classes</h3><div class="sub">Counted from OTP start to rating</div></div></div>
+          <div class="card-b">
+            <div class="row" style="gap:18px">
+              <div class="ring" style="--p:60;--size:110px;--th:11px"><div><div style="font-size:30px;line-height:1">18</div><div class="xs muted" style="text-align:center">of 30</div></div></div>
+              <div class="stack s8 grow">
+                <div class="tile"><div class="xs muted">Average stars she gave</div><div class="b">★ 4.8</div></div>
+                <div class="tile"><div class="xs muted">Missed days</div><div class="b">2, course extended</div></div>
+              </div>
+            </div>
+            <div class="p-section" style="margin-top:18px">Coming up</div>
+            <div class="list">
+              <div class="list-row"><span class="ico green"><i data-lucide="car"></i></span><span class="grow"><span class="title">Today, 10:10 am</span><br><span class="sub">Class 19, Rajesh P.</span></span><span class="st st-running">Running</span></div>
+              <div class="list-row"><span class="ico"><i data-lucide="calendar"></i></span><span class="grow"><span class="title">Tue, 7:30 am</span><br><span class="sub">Class 20, Rajesh P.</span></span><span class="st st-scheduled">Scheduled</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LL window -->
+        <section class="card">
+          <div class="card-h"><div><h3>LL to DL window</h3><div class="sub">Test allowed from day 30 to day 180</div></div><span class="badge green">On track</span></div>
+          <div class="card-b">
+            <div class="row" style="gap:20px">
+              <div><div class="xs muted">LL number</div><div class="b num">MH02/0045122/2026</div></div>
+              <div><div class="xs muted">Issued</div><div class="b">27 Oct 2026</div></div>
+            </div>
+            <div class="llbar">
+              <span class="mk" style="left:16.6%;color:var(--muted)">Day 30</span>
+              <span class="mk" style="left:26.6%;color:var(--ink)">Today, day 48</span>
+              <div class="proj" style="left:26.6%;width:9%"></div>
+              <span class="mk" style="left:99%;color:var(--red)">Day 180</span>
+            </div>
+            <div class="row between xs muted"><span>27 Oct</span><span>25 Apr</span></div>
+            <div class="note green mt-16"><i data-lucide="flag"></i><span>12 classes left at one a day: training ends around <b>2 Jan</b>, day 67. Plenty of room for a retest.</span></div>
+          </div>
+        </section>
+
+        <!-- Documents -->
+        <section class="card">
+          <div class="card-h"><div><h3>Documents</h3><div class="sub">Needed before any test batch</div></div><span class="badge green">4 of 4</span></div>
+          <div class="card-b">
+            <div class="doc-row"><i data-lucide="file-check" class="t-green"></i><span class="grow"><b class="small">Age, nationality and domicile certificate</b><div class="xs muted">Checked at admission, 24 Oct</div></span><button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="View"><i data-lucide="eye"></i></button></div>
+            <div class="doc-row"><i data-lucide="file-check" class="t-green"></i><span class="grow"><b class="small">Aadhaar card</b><div class="xs muted">Uploaded 24 Oct</div></span><button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="View"><i data-lucide="eye"></i></button></div>
+            <div class="doc-row"><i data-lucide="file-check" class="t-green"></i><span class="grow"><b class="small">Passport photo</b><div class="xs muted">Uploaded 24 Oct</div></span><button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="View"><i data-lucide="eye"></i></button></div>
+            <div class="doc-row"><i data-lucide="file-check" class="t-green"></i><span class="grow"><b class="small">Rules accepted by OTP</b><div class="xs muted">Package, refund, cancellation, no-show</div></span><button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="View"><i data-lucide="eye"></i></button></div>
+            <button class="btn btn-outline btn-block btn-sm mt-12" type="button" data-toast="Upload opened"><i data-lucide="upload"></i>Upload a document</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid g-main mt-16">
+        <section class="card">
+          <div class="card-h"><div><h3>Class record</h3><div class="sub">These rows fill her Form 15 automatically</div></div><a class="btn btn-outline btn-sm" href="rto-registers.html"><i data-lucide="file-text"></i>Form 15</a></div>
+          <div class="card-b table-wrap">
+            <table class="table">
+              <thead><tr><th>#</th><th>Date</th><th>Instructor</th><th>OTP start</th><th>End</th><th>Status</th><th>Stars</th></tr></thead>
+              <tbody>
+                <tr><td>19</td><td>14 Dec</td><td>Rajesh P.</td><td>10:12 am, 38 m away</td><td class="faint">Running</td><td><span class="st st-running">Running</span></td><td class="faint">After class</td></tr>
+                <tr><td>18</td><td>12 Dec</td><td>Rajesh P.</td><td>7:31 am, 22 m away</td><td>8:01 am</td><td><span class="st st-done">Done</span></td><td><span class="stars">★★★★★</span></td></tr>
+                <tr><td>17</td><td>11 Dec</td><td>Rajesh P.</td><td>7:34 am, 41 m away</td><td>8:04 am</td><td><span class="st st-done">Done</span></td><td><span class="stars">★★★★<span class="off">★</span></span></td></tr>
+                <tr><td></td><td>10 Dec</td><td>Rajesh P.</td><td colspan="2" class="small muted">Cancelled 9 hours before: class returned</td><td><span class="st st-cancel">Cancelled</span></td><td></td></tr>
+                <tr><td>16</td><td>9 Dec</td><td>Sunita M.</td><td>7:30 am, 15 m away</td><td>8:00 am</td><td><span class="st st-done">Done</span></td><td><span class="stars">★★★★★</span></td></tr>
+                <tr><td>15</td><td>8 Dec</td><td>Rajesh P.</td><td>7:38 am, 30 m away</td><td>8:08 am</td><td><span class="st st-done">Done</span></td><td><span class="stars">★★★★★</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><div><h3>Payments</h3><div class="sub">Bills go out on WhatsApp</div></div></div>
+          <div class="card-b">
+            <div class="row between"><div><div class="xs muted">Paid</div><div class="stat-value" style="font-size:24px;margin:0">₹5,000</div></div><div style="text-align:right"><div class="xs muted">Due by 20 Dec</div><div class="stat-value" style="font-size:24px;margin:0;color:var(--yellow-ink)">₹4,500</div></div></div>
+            <div class="bar thick mt-12"><i style="width:53%"></i></div>
+            <div class="list mt-12">
+              <div class="list-row"><span class="ico green"><i data-lucide="receipt"></i></span><span class="grow"><span class="title">₹5,000 by UPI</span><br><span class="sub">Bill SL-2611, 24 Oct</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Bill SL-2611 resent on WhatsApp">Resend</button></div>
+              <div class="list-row"><span class="ico yellow"><i data-lucide="bell"></i></span><span class="grow"><span class="title">Reminder scheduled</span><br><span class="sub">18 Dec, two days before the due date</span></span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="backdrop" id="payModal">
+  <div class="modal" role="dialog" aria-labelledby="pmTitle">
+    <div class="modal-h"><div><h2 id="pmTitle">Record a payment</h2><p>Kavya Iyer has ₹4,500 due by 20 Dec.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b stack">
+      <div class="field"><label for="amt">Amount</label><div class="input-group"><i data-lucide="indian-rupee" class="faint"></i><input id="amt" value="4,500"></div></div>
+      <div class="field"><label>Paid by</label><div class="row wrap" data-chips><span class="chip on">UPI</span><span class="chip">Cash</span><span class="chip">Card</span><span class="chip">Bank transfer</span></div></div>
+      <div class="note green"><i data-lucide="message-circle"></i><span>The receipt goes to Kavya and her parent on WhatsApp as soon as you save.</span></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" data-toast="Payment saved. Receipt SL-2794 sent on WhatsApp" data-close-after>Save payment</button></div>
+  </div>
+</div>
+
+<script>
+  const stages = [['Enquiry','12 Oct'],['Admitted','24 Oct'],['LL issued','27 Oct'],['Training','18 of 30'],['Training complete','About 2 Jan'],['Test batch','Not set'],['Test passed',''],['Waiting for licence',''],['Licence received','']];
+  const cur = 3, n = stages.length;
+  const pos = k => ((k + .5) / n * 100);
+  const road = document.getElementById('road');
+  road.innerHTML = `<div class="fill" style="width:calc(${pos(cur)}% + 22px)"></div>` +
+    stages.map((s,k) => k===cur ? `<div class="car" style="left:${pos(k)}%"><i data-lucide="car-front"></i></div>` : `<div class="stop ${k<cur?'done':''}" style="left:${pos(k)}%"></div>`).join('');
+  document.getElementById('roadLabels').innerHTML = stages.map((s,k) => `<div class="${k<cur?'done':k===cur?'now':''}"><b>${s[0]}</b>${s[1]}</div>`).join('');
+</script>
+</body>
+</html>

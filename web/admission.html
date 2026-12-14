@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admit a learner | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .pkg{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;text-align:left}
+  .pkg.on{border-color:var(--green);background:#F6FBF8;box-shadow:0 0 0 4px rgba(22,122,80,.1)}
+  .pkg .price{font-size:24px;font-weight:700;letter-spacing:-.03em}
+  .upload{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1.5px dashed #D5D5CE;background:var(--tint)}
+  .upload.ok{border-style:solid;border-color:#BFDCCB;background:var(--green-soft)}
+  .upload.block{border-color:#F2C2BD;background:var(--red-soft)}
+  .wstep{display:none}
+  .wstep.on{display:block;animation:fade .2s ease}
+  .rule{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .rule:last-child{border-bottom:0}
+</style>
+</head>
+<body data-page="admission">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Admit a learner</h1><p>Six short steps. The learner signs the rules with an OTP on their own phone, so nothing needs printing.</p></div>
+      </div>
+
+      <div class="steps" id="steps" style="margin-bottom:18px"></div>
+
+      <div class="grid g-side">
+        <section class="card pad">
+          <!-- 1 -->
+          <div class="wstep on" data-s="0">
+            <div class="row between wrap"><h2>Learner details</h2><span class="badge green"><i data-lucide="save"></i>Draft saved</span></div>
+            <div class="grid g-2 mt-16">
+              <div class="field"><label for="f2">Phone number (check repeat learner first)</label><div class="input-group"><span class="muted">+91</span><input id="f2" inputmode="numeric" value="98201 55340"></div><span class="hint">Their login. No passwords.</span></div>
+              <div class="field"><label for="f1">Full name</label><input id="f1" class="input" value="Diya Sen"></div>
+              <div class="note blue span-2 hide" id="repeatAlert"><i data-lucide="user-check"></i><span>Returning learner found: Kavya Iyer’s sister or previous scooter package. Details pre-filled.</span></div>
+              <div class="field"><label for="f3">Date of birth</label><input id="f3" class="input" value="14 Mar 2007"></div>
+              <div class="field"><label for="f4">Parent’s phone (optional)</label><div class="input-group"><span class="muted">+91</span><input id="f4" value="98200 11872"></div><span class="hint">Parents get the same home, progress and payment screens.</span></div>
+              <div class="field span-2"><label for="f5">Pickup point</label><div class="input-group"><i data-lucide="map-pin" class="faint"></i><input id="f5" value="7 Bungalows, near Versova metro"></div></div>
+              <div class="field span-2"><label>Instructor preference</label>
+                <div class="row wrap" data-chips><span class="chip on">No preference</span><span class="chip">Woman instructor</span><span class="chip">Marathi speaking</span><span class="chip">Hindi speaking</span></div></div>
+              <div class="field span-2"><label>How did they hear about us?</label>
+                <div class="row wrap" data-chips><span class="chip">Walk-in</span><span class="chip on">Friend</span><span class="chip">Google</span><span class="chip">Instagram</span></div></div>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="wstep" data-s="1">
+            <h2>Choose a package</h2>
+            <p class="muted mt-8">Prices are set by the owner.</p>
+            <div class="grid g-3 mt-16" data-pkgs>
+              <button type="button" class="pkg"><span class="badge">Two-wheeler</span><b>Scooter, 15 classes</b><span class="price">₹4,500</span><span class="xs muted">30 minutes each</span></button>
+              <button type="button" class="pkg on"><span class="badge green">Most picked</span><b>Car, manual, 30 classes</b><span class="price">₹9,500</span><span class="xs muted">Last week practises track tasks</span></button>
+              <button type="button" class="pkg"><span class="badge blue">Automatic</span><b>Car, automatic, 21 classes</b><span class="price">₹8,200</span><span class="xs muted">30 minutes each</span></button>
+            </div>
+            <div class="grid g-2 mt-16">
+              <div class="field"><label>Preferred time</label><div class="row wrap" data-chips><span class="chip on">6 to 9 am</span><span class="chip">Afternoon</span><span class="chip">6 to 9 pm</span></div></div>
+              <div class="field"><label for="st">Start date</label><input id="st" class="input" value="After LL is issued"></div>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="wstep" data-s="2">
+            <h2>Documents</h2>
+            <p class="muted mt-8">The domicile certificate is checked before any fee is taken. RTOs may hold or reject files without it.</p>
+            <div class="stack s8 mt-16">
+              <div class="upload ok"><i data-lucide="file-check" class="t-green"></i><div class="grow"><b class="small">Age, nationality and domicile certificate</b><div class="xs muted">domicile_diya.pdf, 412 KB</div></div><span class="badge green">Checked</span></div>
+              <div class="upload ok"><i data-lucide="file-check" class="t-green"></i><div class="grow"><b class="small">Aadhaar card</b><div class="xs muted">aadhaar_front_back.jpg</div></div><span class="badge green">Checked</span></div>
+              <div class="upload"><i data-lucide="upload" class="faint"></i><div class="grow"><b class="small">Passport photo <span class="badge" style="margin-left:6px">Add later</span></b><div class="xs muted">Drop a file or take a photo</div></div><button class="btn btn-outline btn-sm" type="button" data-toast="Camera opened">Add</button></div>
+              <div class="upload"><i data-lucide="upload" class="faint"></i><div class="grow"><b class="small">LL number and date <span class="badge" style="margin-left:6px">Add later</span></b><div class="xs muted">Road classes can’t be booked until it’s entered.</div></div><button class="btn btn-outline btn-sm" type="button" data-toast="LL fields opened">Add</button></div>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="wstep" data-s="3">
+            <h2>First payment</h2>
+            <div class="grid g-2 mt-16">
+              <div class="field"><label for="pa">Amount now</label><div class="input-group"><i data-lucide="indian-rupee" class="faint"></i><input id="pa" value="5,000"></div></div>
+              <div class="field"><label for="pb">Balance due by</label><input id="pb" class="input" value="20 Dec 2026"></div>
+              <div class="field span-2"><label>Paid by</label><div class="row wrap" data-chips><span class="chip on">UPI</span><span class="chip">Cash</span><span class="chip">Card</span></div></div>
+            </div>
+            <div class="note green mt-16"><i data-lucide="message-circle"></i><span>Bill and receipt go to Diya on WhatsApp. A reminder goes out 2 days before ₹4,500 is due.</span></div>
+          </div>
+
+          <!-- 5 -->
+          <div class="wstep" data-s="4">
+            <h2>Rules, accepted by OTP</h2>
+            <p class="muted mt-8">Diya reads these on her phone and types the OTP. This is her signature on record.</p>
+            <div class="mt-16">
+              <div class="rule"><i data-lucide="package" class="t-green"></i><div><b>Package</b><div class="small muted">Car, manual, 30 classes of 30 minutes, ₹9,500</div></div></div>
+              <div class="rule"><i data-lucide="calendar-x" class="t-green"></i><div><b>Cancelling</b><div class="small muted">More than 3 hours before: the class is returned. Later: it counts as used.</div></div></div>
+              <div class="rule"><i data-lucide="user-x" class="t-green"></i><div><b>No-show</b><div class="small muted">The instructor waits 10 minutes, then the class counts as used.</div></div></div>
+              <div class="rule"><i data-lucide="rotate-ccw" class="t-green"></i><div><b>Refunds</b><div class="small muted">Unused classes refunded at 80% within 30 days of admission.</div></div></div>
+            </div>
+            <div class="p-card mt-16" style="background:var(--tint);border:0">
+              <div class="row between wrap">
+                <div><b>OTP sent to +91 98201 55340</b><div class="small muted" id="otpState">Waiting for Diya to enter it on her phone…</div></div>
+                <button class="btn btn-soft btn-sm" type="button" id="simAccept"><i data-lucide="smartphone"></i>Simulate Diya accepting</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 -->
+          <div class="wstep" data-s="5">
+            <div style="text-align:center;padding:20px 0">
+              <div class="ring" style="--p:100;--size:96px;--th:10px;margin:0 auto"><i data-lucide="check" style="width:36px;height:36px;color:var(--green)"></i></div>
+              <h2 class="mt-16">Diya is admitted</h2>
+              <p class="muted mt-8">Login created, bill sent on WhatsApp and she’s on the journey board at stage 2.</p>
+              <div class="row mt-24" style="justify-content:center">
+                <a class="btn btn-outline" href="students.html">Back to students</a>
+                <a class="btn btn-primary" href="student-profile.html">Open her profile</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="row between mt-24" id="wizNav">
+            <button class="btn btn-outline" type="button" id="back"><i data-lucide="arrow-left"></i>Back</button>
+            <button class="btn btn-primary" type="button" id="next">Continue<i data-lucide="arrow-right"></i></button>
+          </div>
+        </section>
+
+        <aside class="stack s16">
+          <section class="card pad">
+            <div class="row"><span class="av lg c1">DS</span><div><b>Diya Sen</b><div class="small muted">+91 98201 55340</div></div></div>
+            <div class="record mt-12">
+              <div class="kv"><span>Package</span><span class="v">Car, manual, 30</span></div>
+              <div class="kv"><span>Fee</span><span class="v">₹9,500</span></div>
+              <div class="kv"><span>Paying now</span><span class="v">₹5,000 by UPI</span></div>
+              <div class="kv"><span>Domicile</span><span class="v t-green">Checked</span></div>
+              <div class="kv"><span>Pickup</span><span class="v">7 Bungalows</span></div>
+            </div>
+          </section>
+          <section class="note blue"><i data-lucide="info"></i><span>After the LL test, enter the LL number. The system starts the day 30 to day 180 countdown and only then lets you book road classes.</span></section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const names = ['Details','Package','Documents','First payment','Rules by OTP','Done'];
+  let cur = 0, accepted = false;
+  const stepsEl = document.getElementById('steps');
+  function draw(){
+    stepsEl.innerHTML = names.map((n,k) => `<div class="step ${k<cur?'done':k===cur?'now':''}"><span class="n">${k<cur?'✓':k+1}</span>${n}</div>`).join('');
+    document.querySelectorAll('.wstep').forEach(w => w.classList.toggle('on', +w.dataset.s === cur));
+    document.getElementById('back').style.visibility = cur===0||cur===5 ? 'hidden' : 'visible';
+    document.getElementById('wizNav').style.display = cur===5 ? 'none' : 'flex';
+    const next = document.getElementById('next');
+    next.disabled = cur===4 && !accepted;
+    next.innerHTML = cur===4 ? 'Finish admission <i data-lucide="check"></i>' : cur===3 ? 'Save payment and continue <i data-lucide="arrow-right"></i>' : 'Continue <i data-lucide="arrow-right"></i>';
+    App.icons();
+  }
+  document.getElementById('next').addEventListener('click', () => { if (cur < 5) { cur++; draw(); } });
+  document.getElementById('back').addEventListener('click', () => { if (cur > 0) { cur--; draw(); } });
+  document.getElementById('simAccept').addEventListener('click', () => {
+    accepted = true;
+    document.getElementById('otpState').innerHTML = '<span class="t-green b">Accepted at 11:42 am with OTP 7 3 1 9 5 0</span>';
+    App.toast('Diya accepted the rules with her OTP');
+    draw();
+  });
+  document.querySelector('[data-pkgs]').addEventListener('click', e => { const p = e.target.closest('.pkg'); if (p) document.querySelectorAll('.pkg').forEach(x => x.classList.toggle('on', x === p)); });
+  const f2 = document.getElementById('f2'), f1 = document.getElementById('f1'), rep = document.getElementById('repeatAlert');
+  f2.addEventListener('blur', () => {
+    const digits = f2.value.replace(/\D/g, '');
+    const match = digits.includes('9820043117') || digits.includes('4410');
+    rep.classList.toggle('hide', !match);
+    App.store.set('lane-admission-draft', JSON.stringify({ name: f1.value, phone: f2.value }));
+  });
+  f1.addEventListener('blur', () => App.store.set('lane-admission-draft', JSON.stringify({ name: f1.value, phone: f2.value })));
+  draw();
+</script>
+</body>
+</html>

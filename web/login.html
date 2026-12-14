@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .login{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+  .login-art{background:var(--green);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .login-art .road-v{position:absolute;right:40px;top:-20px;bottom:-20px;width:120px;background:var(--asphalt);transform:rotate(8deg);box-shadow:0 0 0 10px rgba(255,255,255,.06)}
+  .login-art .road-v::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--yellow) 0 30px,transparent 30px 54px);animation:lanes 2.4s linear infinite}
+  @keyframes lanes{to{background-position:0 54px}}
+  .login-art blockquote{margin:0;max-width:17ch;font-size:30px;font-weight:650;letter-spacing:-.03em;line-height:1.2;position:relative;z-index:2}
+  .login-form{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+  .login-box{width:min(400px,100%)}
+  .fstep{display:none}.fstep.on{display:block;animation:fade .2s ease}
+  @media (max-width:900px){.login{grid-template-columns:1fr}.login-art{min-height:260px}.login-art .road-v{right:20px;width:90px}.login-art blockquote{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="login">
+  <section class="login-art">
+    <a class="brand" href="../index.html" style="padding:0"><span class="brand-mark" style="background:#fff"></span><span class="brand-name">Lane</span></a>
+    <div class="road-v" aria-hidden="true"></div>
+    <blockquote>A class only counts when the learner’s OTP starts it and their rating closes it.</blockquote>
+    <div class="row small" style="opacity:.8;position:relative;z-index:2"><i data-lucide="shield-check"></i>No passwords. Everyone signs in with their phone.</div>
+  </section>
+
+  <section class="login-form">
+    <div class="login-box">
+      <div class="fstep on" data-f="phone">
+        <h1>Sign in</h1>
+        <p class="muted mt-8">We’ll send a 6-digit code by SMS.</p>
+        <div class="field mt-24"><label for="ph">Phone number</label><div class="input-group" style="height:52px"><span class="b">+91</span><input id="ph" inputmode="numeric" value="98200 43117" style="font-size:17px"></div></div>
+        <button class="btn btn-primary btn-lg btn-block mt-16" type="button" data-go="otp">Send code</button>
+        <p class="xs muted mt-16">Owners and admins land on the console. Instructors and learners are sent to their phone app.</p>
+      </div>
+
+      <div class="fstep" data-f="otp">
+        <button class="btn btn-ghost btn-sm" type="button" data-go="phone" style="margin-left:-10px"><i data-lucide="arrow-left"></i>Change number</button>
+        <h1 class="mt-12">Enter the code</h1>
+        <p class="muted mt-8">Sent to +91 98200 43117. <span id="resend">Resend in 0:24</span></p>
+        <div class="otp six mt-24" id="otpBox">
+          <input maxlength="1" inputmode="numeric" aria-label="Digit 1"><input maxlength="1" inputmode="numeric" aria-label="Digit 2"><input maxlength="1" inputmode="numeric" aria-label="Digit 3"><input maxlength="1" inputmode="numeric" aria-label="Digit 4"><input maxlength="1" inputmode="numeric" aria-label="Digit 5"><input maxlength="1" inputmode="numeric" aria-label="Digit 6">
+        </div>
+        <button class="btn btn-soft btn-block mt-16" type="button" id="autofill"><i data-lucide="message-square"></i>Fill from SMS</button>
+      </div>
+
+      <div class="fstep" data-f="role">
+        <h1>Welcome back</h1>
+        <p class="muted mt-8">This number has two logins. Pick one.</p>
+        <div class="stack s8 mt-24">
+          <a class="list-row card" style="padding:14px;border-bottom:1px solid var(--line-2)" href="dashboard.html" data-as="owner"><span class="ico green"><i data-lucide="crown"></i></span><span class="grow"><span class="title">Owner</span><br><span class="sub">Sea Link Driving School, all branches</span></span><i data-lucide="chevron-right"></i></a>
+          <a class="list-row card" style="padding:14px;border-bottom:1px solid var(--line-2)" href="dashboard.html" data-as="admin"><span class="ico blue"><i data-lucide="clipboard-list"></i></span><span class="grow"><span class="title">Admin</span><br><span class="sub">Andheri West branch, no money view</span></span><i data-lucide="chevron-right"></i></a>
+          <a class="list-row card" style="padding:14px;border-bottom:1px solid var(--line-2)" href="../mobile/instructor-app.html"><span class="ico yellow"><i data-lucide="car-front"></i></span><span class="grow"><span class="title">Instructor app</span><br><span class="sub">Preview on a phone frame</span></span><i data-lucide="chevron-right"></i></a>
+          <a class="list-row card" style="padding:14px" href="../mobile/student-app.html"><span class="ico red"><i data-lucide="smartphone"></i></span><span class="grow"><span class="title">Student app</span><br><span class="sub">Preview on a phone frame</span></span><i data-lucide="chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  const show = f => document.querySelectorAll('.fstep').forEach(s => s.classList.toggle('on', s.dataset.f === f));
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g) { show(g.dataset.go); if (g.dataset.go==='otp') document.querySelector('#otpBox input').focus(); }
+    const a = e.target.closest('[data-as]'); if (a) App.store.set('lane-role', a.dataset.as);
+  });
+  const ins = [...document.querySelectorAll('#otpBox input')];
+  const check = () => { if (ins.every(i => i.value)) { document.getElementById('otpBox').classList.add('filled'); setTimeout(() => show('role'), 450); } };
+  ins.forEach((i,k) => {
+    i.addEventListener('input', () => { i.value = i.value.replace(/\D/g,''); if (i.value && ins[k+1]) ins[k+1].focus(); check(); });
+    i.addEventListener('keydown', e => { if (e.key==='Backspace' && !i.value && ins[k-1]) ins[k-1].focus(); });
+  });
+  document.getElementById('autofill').addEventListener('click', () => { '482917'.split('').forEach((d,k) => setTimeout(() => { ins[k].value = d; if (k===5) check(); }, k*90)); });
+  let s = 24; setInterval(() => { s = Math.max(0,s-1); document.getElementById('resend').textContent = s ? `Resend in 0:${String(s).padStart(2,'0')}` : 'Resend code'; }, 1000);
+</script>
+</body>
+</html>

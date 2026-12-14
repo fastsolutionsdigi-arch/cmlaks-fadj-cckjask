@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Students | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+</head>
+<body data-page="students">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Students</h1>
+          <p>Every learner on the same nine-stage journey, from first enquiry to licence in hand.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" data-toast="Enquiry saved. Follow-up reminder set for tomorrow 11 am"><i data-lucide="phone-incoming"></i>Log an enquiry</button>
+          <a class="btn btn-primary" href="admission.html"><i data-lucide="user-plus"></i>Admit a learner</a>
+        </div>
+      </div>
+
+      <section class="stats g-4" style="margin-bottom:18px">
+        <div class="stat"><div class="stat-label">Active learners</div><div class="stat-value">148</div><div class="stat-foot">88 in training</div></div>
+        <div class="stat"><div class="stat-label">Behind on classes</div><div class="stat-value" style="color:var(--yellow-ink)">11</div><div class="stat-foot">3 or more classes missed</div></div>
+        <div class="stat"><div class="stat-label">LL window at risk</div><div class="stat-value" style="color:var(--red)">4</div><div class="stat-foot">Classes won’t fit before day 180</div></div>
+        <div class="stat"><div class="stat-label">Ready for test</div><div class="stat-value" style="color:var(--green-2)">9</div><div class="stat-foot"><a class="t-green b" href="test-batches.html">Build a batch</a></div></div>
+      </section>
+
+      <div class="row between wrap" style="margin-bottom:14px;gap:12px">
+        <div class="seg" data-tabs="studentViews">
+          <button class="on" type="button" data-tab="board"><i data-lucide="kanban"></i>Journey board</button>
+          <button type="button" data-tab="list"><i data-lucide="list"></i>List</button>
+        </div>
+        <div class="row wrap">
+          <div class="input-group" style="width:260px"><i data-lucide="search" class="faint"></i><input id="stuSearch" placeholder="Search by name or phone" aria-label="Search students"></div>
+          <span class="chip" id="chipRisk" data-toggle="on-red" tabindex="0" role="button">LL at risk</span>
+          <span class="chip" id="chipDues" data-toggle="on-red" tabindex="0" role="button">Dues pending</span>
+          <span class="chip" id="chipWomen" data-toggle="on-green" tabindex="0" role="button">Women instructor</span>
+          <select id="stuIns" class="select" style="width:auto;height:32px;border-radius:var(--r-sm)" aria-label="Instructor"><option value="">All instructors</option><option>Rajesh P.</option><option>Sunita M.</option><option>Farah K.</option></select>
+        </div>
+      </div>
+
+      <div id="studentViews">
+        <div data-panel="board" class="active"><div class="kanban" id="kanban"></div></div>
+        <div data-panel="list">
+          <section class="card"><div class="card-b table-wrap">
+            <table class="table"><thead><tr><th>Learner</th><th>Stage</th><th>Classes</th><th>LL window</th><th>Instructor</th><th>Package</th><th class="r">Dues</th><th></th></tr></thead><tbody id="listRows"></tbody></table>
+          </div></section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const stages = ['Enquiry','Admitted','LL issued','Training','Training complete','In a test batch','Test passed','Waiting for licence','Licence received'];
+  const people = [
+    {n:'Aarav Mehta',c:'c3',s:0,note:'Walk-in, wants automatic',src:'Walk-in'},
+    {n:'Tanya Bhatt',c:'c1',s:0,note:'Online lead, asked about weekend classes',src:'Website'},
+    {n:'Kunal Shah',c:'c4',s:0,note:'Called twice, follow up today',src:'Phone',flag:'Follow up'},
+    {n:'Ishaan Bose',c:'c2',s:1,note:'Waiting for LL test date',docs:'Domicile pending',dues:'₹4,000'},
+    {n:'Mira Chawla',c:'c5',s:1,note:'LL test at Andheri RTO, 18 Dec',dues:'₹2,500'},
+    {n:'Diya Sen',c:'c1',s:2,ll:12,cls:0,note:'First road class tomorrow'},
+    {n:'Kavya Iyer',c:'c1',s:3,ll:48,cls:18,ins:'Rajesh P.',dues:'₹4,500'},
+    {n:'Rohan Kulkarni',c:'c4',s:3,ll:169,cls:21,ins:'Rajesh P.',risk:true},
+    {n:'Harsh Gupta',c:'c3',s:3,ll:20,cls:6,ins:'Rajesh P.'},
+    {n:'Fatima Ansari',c:'c5',s:3,ll:64,cls:24,ins:'Farah K.',women:true},
+    {n:'Neha D’Souza',c:'c1',s:3,ll:90,cls:14,ins:'Sunita M.',behind:3},
+    {n:'Priya Nair',c:'c2',s:4,ll:71,cls:30,note:'Ready for test',ok:true},
+    {n:'Sneha Patil',c:'c1',s:4,ll:88,cls:30,dues:'₹3,000',note:'Fees block the test batch'},
+    {n:'Imran Shaikh',c:'c6',s:5,note:'Andheri RTO, 17 Dec, 10:30 am',ok:true},
+    {n:'Ananya Rao',c:'c1',s:5,note:'Tardeo track, 19 Dec, 9:00 am',ok:true},
+    {n:'Vikram Joshi',c:'c3',s:6,note:'Passed 11 Dec, first attempt'},
+    {n:'Siddharth Desai',c:'c4',s:7,note:'Passed 2 Dec, licence by post'},
+    {n:'Zoya Merchant',c:'c5',s:8,note:'DL MH02 2026 0048311, review request sent'}
+  ];
+  const ini = n => n.split(' ').map(x => x[0]).join('').slice(0,2);
+  const dots = s => `<div class="stage-dots">${stages.map((_,k) => `<i class="${k<s?'done':k===s?'now':''}"></i>`).join('')}</div>`;
+  const searchEl = document.getElementById('stuSearch');
+  const chipRisk = document.getElementById('chipRisk');
+  const chipDues = document.getElementById('chipDues');
+  const chipWomen = document.getElementById('chipWomen');
+  const insEl = document.getElementById('stuIns');
+
+  function getFiltered() {
+    const q = (searchEl.value || '').trim().toLowerCase();
+    const wantRisk = chipRisk.classList.contains('on-red');
+    const wantDues = chipDues.classList.contains('on-red');
+    const wantWomen = chipWomen.classList.contains('on-green');
+    const ins = insEl.value;
+    return people.filter(p => {
+      if (q && !(p.n.toLowerCase().includes(q) || (p.note || '').toLowerCase().includes(q) || (p.ins || '').toLowerCase().includes(q))) return false;
+      if (wantRisk && !p.risk && !(p.ll && p.ll > 150)) return false;
+      if (wantDues && !p.dues) return false;
+      if (wantWomen && !p.women) return false;
+      if (ins && p.ins !== ins) return false;
+      return true;
+    });
+  }
+
+  function resetFilters() {
+    searchEl.value = '';
+    chipRisk.classList.remove('on-red');
+    chipDues.classList.remove('on-red');
+    chipWomen.classList.remove('on-green');
+    insEl.value = '';
+    renderAll();
+  }
+
+  let settledIdx = -1;
+  function renderAll() {
+    const filtered = getFiltered();
+    const kanban = document.getElementById('kanban');
+    if (!filtered.length) {
+      kanban.innerHTML = `<div class="empty-state" style="grid-column:1/-1;min-width:300px;width:100%"><span class="ico"><i data-lucide="users"></i></span><b>No learners match these filters</b><span class="small muted">Try clearing a filter or searching by first name.</span><button class="btn btn-outline btn-sm" type="button" data-reset-stu>Reset filters</button></div>`;
+      document.getElementById('listRows').innerHTML = `<tr><td colspan="8"><div class="empty-state"><span class="ico"><i data-lucide="users"></i></span><b>No learners match these filters</b><button class="btn btn-outline btn-sm" type="button" data-reset-stu>Reset filters</button></div></td></tr>`;
+      App.icons();
+      return;
+    }
+
+    function renderCard(p) {
+      const pi = people.indexOf(p);
+      const clsHtml = (p.cls != null && p.s === 3)
+        ? '<div><div class="row between xs"><span class="muted">' + p.cls + ' of 30 classes</span><span class="muted">' + (p.ins || '') + '</span></div><div class="bar mt-8 ' + (p.risk ? 'red' : '') + '"><i style="width:' + (p.cls / 30 * 100) + '%"></i></div></div>'
+        : '';
+      const llHtml = (p.ll != null)
+        ? '<div class="xs ' + (p.ll > 150 ? 't-red b' : 'muted') + '">LL day ' + p.ll + ' of 180' + (p.ll < 30 ? ', test allowed from day 30' : '') + '</div>'
+        : '';
+      const noteHtml = p.note ? '<div class="xs muted">' + p.note + '</div>' : '';
+      const badges = [
+        p.risk ? '<span class="badge red"><i data-lucide="hourglass"></i>Won’t fit LL window</span>' : '',
+        p.behind ? '<span class="badge yellow">' + p.behind + ' classes behind</span>' : '',
+        p.dues ? '<span class="badge yellow"><i data-lucide="indian-rupee"></i>' + p.dues + ' due</span>' : '',
+        p.docs ? '<span class="badge red">' + p.docs + '</span>' : '',
+        p.women ? '<span class="badge rose">Woman instructor</span>' : '',
+        p.ok ? '<span class="badge green"><i data-lucide="check"></i>Eligible</span>' : '',
+        p.flag ? '<span class="badge blue">' + p.flag + '</span>' : '',
+        p.src ? '<span class="badge outline">' + p.src + '</span>' : ''
+      ].join('');
+      return '<div class="kcard ' + (pi === settledIdx ? 'settled' : '') + '" draggable="true" data-person="' + pi + '" data-href="student-profile.html" tabindex="0">' +
+        '<div class="row"><span class="av sm ' + p.c + '">' + ini(p.n) + '</span><b class="grow small">' + p.n + '</b>' + (p.s >= 2 && p.s <= 5 ? '<span class="lplate" title="Learner">L</span>' : '') + '</div>' +
+        clsHtml + llHtml + noteHtml +
+        '<div class="row wrap" style="gap:6px">' + badges + '</div>' +
+        '</div>';
+    }
+
+    kanban.innerHTML = stages.map((st, si) => {
+      const list = filtered.filter(p => p.s === si);
+      const cardsHtml = list.length ? list.map(renderCard).join('') : '<div class="xs muted k-empty" style="padding:8px">Nobody here yet</div>';
+      return '<div class="kcol" data-stage="' + si + '"><div class="kcol-h"><span>' + (si + 1) + '. ' + st + '</span><span class="badge">' + list.length + '</span></div>' + cardsHtml + '</div>';
+    }).join('');
+    settledIdx = -1;
+
+    document.getElementById('listRows').innerHTML = filtered.map(p => `
+      <tr class="clickable" data-href="student-profile.html">
+        <td><div class="row"><span class="av sm ${p.c}">${ini(p.n)}</span><b>${p.n}</b></div></td>
+        <td><div class="stack s4"><span class="small">${stages[p.s]}</span>${dots(p.s)}</div></td>
+        <td class="num">${p.cls!=null?`${p.cls} / 30`:'<span class="faint">None yet</span>'}</td>
+        <td>${p.ll!=null?`<span class="${p.ll>150?'t-red b':''}">Day ${p.ll}</span>`:'<span class="faint">No LL</span>'}</td>
+        <td>${p.ins||'<span class="faint">Not assigned</span>'}</td>
+        <td class="small">Car, manual, 30 classes</td>
+        <td class="r">${p.dues?`<b class="t-yellow">${p.dues}</b>`:'<span class="t-green">Paid</span>'}</td>
+        <td class="r"><i data-lucide="chevron-right" class="faint"></i></td>
+      </tr>`).join('');
+    App.icons();
+  }
+  renderAll();
+
+  [searchEl].forEach(el => el.addEventListener('input', renderAll));
+  insEl.addEventListener('change', renderAll);
+  document.addEventListener('click', e => {
+    if (e.target.closest('#chipRisk, #chipDues, #chipWomen')) setTimeout(renderAll, 0);
+    if (e.target.closest('[data-reset-stu]')) resetFilters();
+  });
+
+  // Kanban drag & drop with placeholder gap and settle + Undo
+  const kanbanEl = document.getElementById('kanban');
+  let dragIdx = null, ph = document.createElement('div');
+  ph.className = 'k-placeholder';
+
+  kanbanEl.addEventListener('dragstart', e => {
+    const card = e.target.closest('.kcard');
+    if (!card) return;
+    dragIdx = +card.dataset.person;
+    card.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(dragIdx));
+  });
+  kanbanEl.addEventListener('dragend', () => {
+    kanbanEl.querySelectorAll('.kcard.dragging').forEach(c => c.classList.remove('dragging'));
+    kanbanEl.querySelectorAll('.kcol.drag-over').forEach(c => c.classList.remove('drag-over'));
+    if (ph.parentElement) ph.remove();
+    dragIdx = null;
+  });
+  kanbanEl.addEventListener('dragover', e => {
+    const col = e.target.closest('.kcol');
+    if (!col || dragIdx === null) return;
+    e.preventDefault();
+    kanbanEl.querySelectorAll('.kcol.drag-over').forEach(c => { if (c !== col) c.classList.remove('drag-over'); });
+    col.classList.add('drag-over');
+    if (!col.contains(ph)) {
+      const emp = col.querySelector('.k-empty');
+      if (emp) emp.before(ph); else col.appendChild(ph);
+    }
+  });
+  kanbanEl.addEventListener('drop', e => {
+    const col = e.target.closest('.kcol');
+    if (!col || dragIdx === null) return;
+    e.preventDefault();
+    const toStage = +col.dataset.stage;
+    const p = people[dragIdx];
+    const fromStage = p.s;
+    if (ph.parentElement) ph.remove();
+    if (toStage === fromStage) return;
+    p.s = toStage;
+    settledIdx = dragIdx;
+    renderAll();
+    App.toast(`Moved ${p.n} to ${stages[toStage]}`, 'circle-check', {
+      undo: () => { p.s = fromStage; settledIdx = people.indexOf(p); renderAll(); App.toast(`Returned ${p.n} to ${stages[fromStage]}`); }
+    });
+  });
+</script>
+</body>
+</html>

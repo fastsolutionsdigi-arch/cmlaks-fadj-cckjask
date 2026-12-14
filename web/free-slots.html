@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free-slot board | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .slot-board{display:grid;grid-auto-flow:column;grid-auto-columns:224px;gap:12px;overflow-x:auto;padding-bottom:8px}
+  .sb-col{background:var(--tint);border-radius:var(--r-lg);padding:10px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line-2)}
+  .sb-head{display:flex;align-items:center;gap:8px;padding:4px 4px 6px;border-bottom:1px solid var(--line-2)}
+  .sb-list{display:flex;flex-direction:column;gap:6px}
+  .sb-item{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border-radius:var(--r-md);background:var(--paper);border:1px solid var(--line-2);font-size:12.5px;text-align:left;width:100%}
+  .sb-item .sb-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .sb-item.cls{border-left:3px solid var(--green-3)}
+  .sb-item.noshow{background:var(--red-soft);border-color:#F2C2BD;border-left:3px solid var(--red);color:#8E241C}
+  .sb-item.brk{background:var(--violet-soft);border-color:#DDD5F7;border-left:3px solid var(--violet);color:var(--violet)}
+  .sb-item.gap{background:repeating-linear-gradient(135deg,rgba(245,192,43,.22) 0 8px,rgba(245,192,43,.08) 8px 16px);border:1.5px dashed #E1B22E;color:var(--yellow-ink);cursor:pointer;transition:background var(--dur-2) var(--ease-out),transform var(--dur-1) var(--ease-out),box-shadow var(--dur-2) var(--ease-out)}
+  .sb-item.gap:hover{transform:translateY(-1px);background:var(--yellow-soft)}
+  .sb-item.gap.sel{background:var(--yellow);color:#2B2200;border-style:solid;border-color:#C99A13;box-shadow:var(--shadow-2)}
+  .sb-item.gap.sel .sb-top{color:#4F3B00}
+  .cand{display:flex;gap:12px;padding:12px;border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--paper)}
+  .cand + .cand{margin-top:8px}
+  .cand.top{border-color:#BFDCCB;background:#F6FBF8}
+  .why{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .cascade{display:flex;flex-direction:column;gap:0}
+  .cascade .c-step{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0}
+  .cascade .c-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-size:12px;font-weight:650}
+  .cascade .c-step.now .c-n{background:var(--yellow);color:#2B2200}
+  .cascade .c-step.skip{opacity:.5}
+  @media (max-width:480px){.slot-board{grid-auto-columns:210px}}
+</style>
+</head>
+<body data-page="free-slots">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Free-slot board</h1>
+          <p>Each instructor’s day as a column, with open gaps in yellow. Pick a gap to see who fits best: learners behind on classes or near their LL deadline come first, then those with a pickup close by.</p>
+        </div>
+        <div class="row wrap">
+          <div class="stat" style="padding:10px 14px"><div class="stat-label">Idle time today</div><div class="stat-value" style="font-size:22px;margin:0">4 h 30 min</div></div>
+          <div class="stat" style="padding:10px 14px"><div class="stat-label">Filled this week</div><div class="stat-value" style="font-size:22px;margin:0;color:var(--green-2)">17 slots</div></div>
+        </div>
+      </div>
+
+      <div class="grid g-side">
+        <section class="card">
+          <div class="card-h"><div><h3>Today’s instructor board</h3><div class="sub">Tap any yellow gap card to match a learner</div></div>
+            <div class="seg" id="boardFilter">
+              <button class="on" type="button" data-bf="all">All slots</button>
+              <button type="button" data-bf="gaps">Open gaps (4)</button>
+            </div>
+          </div>
+          <div class="card-b" id="lanes"></div>
+        </section>
+
+        <aside class="stack s16">
+          <section class="card">
+            <div class="card-h"><div><h3 id="gapTitle">Sunita M., 10:00 to 11:00 am</h3><div class="sub" id="gapSub">60 minutes free in Andheri W</div></div></div>
+            <div class="card-b">
+              <div class="cand top">
+                <span class="av c4">RK</span>
+                <div class="grow"><div class="row between"><b>Rohan Kulkarni</b><span class="badge red">Best fit</span></div>
+                  <div class="why"><span class="badge red">9 classes left</span><span class="badge yellow">LL closes in 11 days</span></div>
+                  <div class="xs muted mt-8">Pickup Four Bungalows, 1.1 km from her 9:00 class</div></div>
+              </div>
+              <div class="cand">
+                <span class="av c1">AR</span>
+                <div class="grow"><div class="row between"><b>Ananya Rao</b><span class="badge green">Near</span></div>
+                  <div class="why"><span class="badge">Asked for extra class</span><span class="badge green">0.6 km away</span></div></div>
+              </div>
+              <div class="cand">
+                <span class="av c3">VJ</span>
+                <div class="grow"><div class="row between"><b>Vikram Joshi</b><span class="badge">Waitlist</span></div>
+                  <div class="why"><span class="badge">Wants an earlier class</span><span class="badge blue">Accepts offers fast</span></div></div>
+              </div>
+              <div class="row wrap mt-16">
+                <button class="btn btn-outline grow" type="button" id="offerBtn"><i data-lucide="send"></i>Offer to waitlist</button>
+                <button class="btn btn-primary grow" type="button" data-toast="Rohan assigned. Sunita gets a pop-up after her current class"><i data-lucide="user-check"></i>Assign Rohan</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-h"><div><h3>Offer in progress</h3><div class="sub">Anil Y., 12:30 pm gap. Each learner gets 15 minutes.</div></div><span class="badge yellow"><i data-lucide="timer"></i><span id="offerClock" aria-live="polite">11:42</span></span></div>
+            <div class="card-b cascade">
+              <div class="c-step skip"><span class="c-n">1</span><span>Zoya M. <span class="xs muted">no answer</span></span><span class="xs faint">moved on</span></div>
+              <div class="c-step now"><span class="c-n">2</span><span><b>Kabir A.</b> <span class="xs muted">offer open on his phone</span></span><span class="badge yellow">Waiting</span></div>
+              <div class="c-step"><span class="c-n">3</span><span>Dev K.</span><span class="xs faint">next</span></div>
+            </div>
+            <div class="card-f">
+              <span class="small muted">After a learner accepts, Anil must tap “Got it” within 5 minutes</span>
+            </div>
+          </section>
+
+          <section class="card pad">
+            <div class="row"><span class="list-row" style="padding:0;border:0"><span class="ico blue"><i data-lucide="bell-ring"></i></span></span>
+              <div class="grow"><b>Waiting for “Got it”</b><div class="small muted">Rajesh P. has the 11:00 am pop-up, held until his class ends</div></div>
+              <span class="badge"><span id="gotClock" aria-live="polite">4:12</span></span></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const lanes = [
+    {n:'Sunita More',i:'SM',c:'c1',area:'Andheri W',segs:[['07:00','07:30','cls','Sneha P.'],['07:30','08:00','cls','Meera J.'],['08:30','09:00','cls','Tanvi S.'],['09:00','09:30','cls','Kabir A.'],['10:00','11:00','gap','60 min free',true],['11:00','11:30','cls','Neha D.'],['12:00','12:30','cls','Riya K.'],['17:00','17:30','cls','Pooja L.'],['18:30','19:00','cls','Simran T.']]},
+    {n:'Rajesh Pawar',i:'RP',c:'c2',area:'Versova',segs:[['06:30','07:00','cls','Aarav M.'],['07:15','07:45','cls','Priya N.'],['08:00','08:30','cls','Ishaan B.'],['09:00','09:30','cls','Siddharth D. (No-show)'],['09:30','10:00','brk','Break, 30 min'],['10:10','10:40','cls','Kavya I.'],['11:00','11:30','cls','Harsh G.'],['12:00','13:00','gap','60 min free'],['16:00','16:30','cls','Ananya R.'],['16:30','17:00','cls','Rohan K.'],['18:00','18:30','cls','Zoya M.']]},
+    {n:'Anil Yadav',i:'AY',c:'c6',area:'Andheri E',segs:[['07:00','07:30','cls','Imran S.'],['07:30','08:00','cls','Omkar T.'],['08:00','08:30','cls','Yash P.'],['09:00','09:40','cls','Manav G.'],['10:15','10:45','cls','Rahul B.'],['11:00','11:30','cls','Dev K.'],['12:30','14:00','gap','90 min free'],['17:00','17:30','cls','Aditya N.']]},
+    {n:'Farah Khan',i:'FK',c:'c3',area:'JVPD',segs:[['07:00','07:30','cls','Fatima A.'],['08:00','08:30','cls','Ayesha K.'],['09:00','09:30','cls','Hina Q.'],['10:00','11:30','gap','90 min free'],['11:30','12:00','cls','Fatima A.'],['17:00','17:30','cls','Rukhsar B.']]},
+    {n:'Deepak Shinde',i:'DS',c:'c4',area:'Four Bungalows',segs:[['06:30','07:00','cls','Kunal M.'],['07:00','07:30','cls','Arjun D.'],['08:00','08:30','cls','Tejas W.'],['09:00','09:30','cls','Varun H.'],['10:00','10:30','brk','Break, 30 min'],['10:30','11:00','cls','Nikhil P.'],['11:30','12:00','cls','Prateek R.'],['16:30','17:00','cls','Gaurav S.']]},
+    {n:'Meena Gaikwad',i:'MG',c:'c5',area:'Juhu',segs:[['06:00','06:30','cls','Fatima A.'],['06:30','07:00','cls','Anjali V.'],['07:30','08:00','cls','Nikita R.'],['08:30','09:00','cls','Diya S.'],['10:00','10:30','cls','Priya N.'],['10:30','11:00','cls','Sara F.'],['13:00','13:30','cls','Lata P.'],['17:30','18:00','cls','Mira C.']]}
+  ];
+  const fmt = t => { let [h,m] = t.split(':').map(Number); const ap = h>=12?'pm':'am'; h = h>12?h-12:h; return `${h}:${String(m).padStart(2,'0')} ${ap}`; };
+  let selGapKey = '0|10:00|11:00';
+  let boardMode = 'all';
+
+  function renderBoard() {
+    const cols = lanes.map((l, li) => {
+      const gapCount = l.segs.filter(s => s[2] === 'gap').length;
+      if (boardMode === 'gaps' && gapCount === 0) return '';
+      const segs = boardMode === 'gaps' ? l.segs.filter(s => s[2] === 'gap') : l.segs;
+      return `<div class="sb-col">
+        <div class="sb-head">
+          <span class="av sm ${l.c}">${l.i}</span>
+          <div class="grow" style="min-width:0"><b class="small ellipsis" style="display:block">${l.n}</b><div class="xs muted">${l.area}</div></div>
+          <span class="badge ${gapCount ? 'yellow' : ''}">${gapCount ? gapCount + ' free' : 'Full'}</span>
+        </div>
+        <div class="sb-list">
+          ${segs.map(s => {
+            if (s[2] === 'gap') {
+              const key = `${li}|${s[0]}|${s[1]}`;
+              const isSel = key === selGapKey;
+              return `<button type="button" class="sb-item gap ${isSel ? 'sel' : ''}" data-gap="${li}|${s[0]}|${s[1]}|${s[3]}">
+                <div class="sb-top"><span>${fmt(s[0])} to ${fmt(s[1])}</span><i data-lucide="${isSel ? 'check' : 'plus'}" style="width:14px;height:14px"></i></div>
+                <b>${s[3]}</b>
+              </button>`;
+            }
+            const isNoShow = s[3].includes('No-show');
+            const clsName = s[2] === 'brk' ? 'brk' : (isNoShow ? 'noshow' : 'cls');
+            return `<div class="sb-item ${clsName}">
+              <div class="sb-top"><span>${fmt(s[0])}</span><span>${s[2] === 'brk' ? 'Break' : (isNoShow ? 'No-show' : 'Class')}</span></div>
+              <b>${s[3].replace(' (No-show)', '')}</b>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('lanes').innerHTML = `<div class="slot-board">${cols}</div>`;
+    App.icons();
+  }
+  renderBoard();
+
+  document.getElementById('boardFilter').addEventListener('click', e => {
+    const b = e.target.closest('[data-bf]');
+    if (!b) return;
+    boardMode = b.dataset.bf;
+    renderBoard();
+  });
+
+  document.getElementById('lanes').addEventListener('click', e => {
+    const g = e.target.closest('[data-gap]'); if (!g) return;
+    const [li,a,b,len] = g.dataset.gap.split('|');
+    selGapKey = `${li}|${a}|${b}`;
+    renderBoard();
+    document.getElementById('gapTitle').textContent = `${lanes[li].n.split(' ')[0]} ${lanes[li].n.split(' ')[1][0]}., ${fmt(a)} to ${fmt(b)}`;
+    document.getElementById('gapSub').textContent = `${len} in ${lanes[li].area}`;
+  });
+  document.getElementById('offerBtn').addEventListener('click', () => App.toast('Offer sent to Rohan first. If he doesn’t accept in 15 minutes it moves to Ananya', 'send'));
+
+  let o = 11*60+42, g = 4*60+12;
+  const mmss = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  setInterval(() => { o = Math.max(0,o-1); g = Math.max(0,g-1); document.getElementById('offerClock').textContent = mmss(o); document.getElementById('gotClock').textContent = mmss(g); }, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+</head>
+<body data-page="dashboard">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>Today, <span data-greet>Mahesh</span></h1>
+          <p class="owner-only">Good day. 46 classes today, 2 issues need you, ₹6.8L collected this month.</p>
+          <p class="admin-only">31 classes are done, 12 are still to go and 6 instructors are on the road right now.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="live-board.html"><i data-lucide="radar"></i>Open live board</a>
+          <a class="btn btn-primary" href="admission.html"><i data-lucide="user-plus"></i>Admit a learner</a>
+        </div>
+      </div>
+
+      <!-- Today numbers -->
+      <section class="stats g-5" aria-label="Today">
+        <div class="stat">
+          <div class="stat-label"><i data-lucide="calendar-check"></i>Classes today</div>
+          <div class="stat-value" data-countup="46">46</div>
+          <div class="stat-foot"><span class="badge green">31 done</span><span class="badge">12 to go</span><span class="badge red">3 no-show</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><i data-lucide="id-card"></i>Instructors on duty</div>
+          <div class="stat-value"><span data-countup="6">6</span> <small>of 7</small></div>
+          <div class="stat-foot">Salim K. is on leave today</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><i data-lucide="star"></i>Average stars this week</div>
+          <div class="stat-value" data-countup="4.6" data-decimals="1">4.6</div>
+          <div class="stat-foot"><span class="delta-up">+0.2</span> on last week</div>
+        </div>
+        <div class="role-swap span-2">
+          <div class="grid g-2 role-layer owner-only" style="gap:10px">
+            <div class="stat">
+              <div class="stat-label"><i data-lucide="indian-rupee"></i>Collected today</div>
+              <div class="stat-value" data-countup="38400" data-prefix="₹" data-indian>₹38,400</div>
+              <div class="stat-foot">7 payments, 5 by UPI</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label"><i data-lucide="hourglass"></i>Dues outstanding</div>
+              <div class="stat-value" data-countup="214600" data-prefix="₹" data-indian>₹2,14,600</div>
+              <div class="stat-foot"><span class="delta-down">₹41,000</span> overdue</div>
+            </div>
+          </div>
+          <div class="locked-card role-layer admin-only">
+            <i data-lucide="lock"></i><b>Money totals are owner-only</b>
+            <span class="small">Admins still see each learner’s own dues on their profile and in Billing.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid g-main mt-16">
+        <!-- Live map -->
+        <section class="card" style="overflow:hidden">
+          <div class="card-h">
+            <div><h3><span class="dot pulse" style="color:var(--green-3)"></span>On the road now</h3><div class="sub">Shown only between punch-in and punch-out</div></div>
+            <a class="btn btn-outline btn-sm" href="live-board.html">Full screen<i data-lucide="maximize-2"></i></a>
+          </div>
+          <div class="card-b">
+            <div class="map" style="height:380px">
+              <div class="skel-map" id="dashMapSkel">
+                <div class="skeleton" style="width:160px;height:14px"></div>
+                <div class="skeleton" style="width:100px;height:10px"></div>
+              </div>
+              <div class="pin running" style="left:43%;top:34%"><span class="tag">Rajesh P. <small>class 19 of 30, 18 min left</small></span><span class="stem"></span><span class="base"></span></div>
+              <div class="pin way" style="left:74%;top:30%"><span class="tag">Sunita M. <small>to Andheri W, 6 min</small></span><span class="stem"></span><span class="base"></span></div>
+              <div class="pin running" style="left:33%;top:62%"><span class="tag">Meena G. <small>12 min left</small></span><span class="stem"></span><span class="base"></span></div>
+              <div class="pin late" style="left:62%;top:58%"><span class="tag">Anil Y. <small>running 8 min late</small></span><span class="stem"></span><span class="base"></span></div>
+              <div class="pin break" style="left:85%;top:72%"><span class="tag">Deepak S. <small>break, 22 min</small></span><span class="stem"></span><span class="base"></span></div>
+              <div class="pin idle" style="left:57%;top:85%"><span class="tag">Farah K. <small>free until 11:30</small></span><span class="stem"></span><span class="base"></span></div>
+              <div class="map-float" style="left:14px;bottom:14px">
+                <div class="map-legend">
+                  <span><i class="dot" style="color:var(--green-3)"></i>In class</span>
+                  <span><i class="dot" style="color:var(--blue)"></i>On the way</span>
+                  <span><i class="dot" style="color:var(--red)"></i>Running late</span>
+                  <span><i class="dot" style="color:var(--violet)"></i>Break</span>
+                  <span><i class="dot" style="color:#8A948F"></i>Free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Alerts (Needs you now with inline resolution) -->
+        <section class="card">
+          <div class="card-h"><div><h3>Needs you now</h3><div class="sub">Fix items right here without leaving Today</div></div><span class="badge red" id="needsCount">4 open</span></div>
+          <div class="card-b list" id="needsList">
+            <div class="list-row" data-need="1" style="flex-wrap:wrap">
+              <span class="ico red"><i data-lucide="siren"></i></span>
+              <span class="grow" style="min-width:160px"><a class="title" href="requests.html">Imran S. rated 2 stars</a><br><span class="sub">Tapped “Asked for money” after Anil Y.’s 7:00 am class</span></span>
+              <div class="row" style="gap:6px">
+                <button class="btn btn-outline btn-sm" type="button" data-toast="Calling Imran through masked line"><i data-lucide="phone"></i>Call</button>
+                <button class="btn btn-primary btn-sm" type="button" data-resolve="Moved Imran’s next classes to Rajesh" data-need-id="1">Move class</button>
+              </div>
+            </div>
+            <div class="list-row" data-need="2" style="flex-wrap:wrap">
+              <span class="ico yellow"><i data-lucide="hourglass"></i></span>
+              <span class="grow" style="min-width:160px"><a class="title" href="student-profile.html">Rohan K. may miss his LL window</a><br><span class="sub">9 classes left, test window closes in 11 days</span></span>
+              <div class="row" style="gap:6px">
+                <button class="btn btn-outline btn-sm" type="button" data-resolve="Offered Sunita’s 10:00 am free slot to Rohan" data-need-id="2">Offer 10 am slot</button>
+              </div>
+            </div>
+            <div class="list-row" data-need="3" style="flex-wrap:wrap">
+              <span class="ico blue"><i data-lucide="bell-ring"></i></span>
+              <span class="grow" style="min-width:160px"><a class="title" href="employees.html">No “Got it” from Anil Y.</a><br><span class="sub">New 11:00 am class added 6 min ago</span></span>
+              <div class="row" style="gap:6px">
+                <button class="btn btn-outline btn-sm" type="button" data-resolve="Pinged Anil Y. and logged follow-up" data-need-id="3"><i data-lucide="phone"></i>Call Anil</button>
+              </div>
+            </div>
+            <div class="list-row" data-need="4" style="flex-wrap:wrap">
+              <span class="ico violet"><i data-lucide="shield-alert"></i></span>
+              <span class="grow" style="min-width:160px"><a class="title" href="cars.html">Insurance ends in 9 days</a><br><span class="sub"><span class="plate"><span>MH 02 FG 7710</span></span></span></span>
+              <div class="row" style="gap:6px">
+                <button class="btn btn-outline btn-sm" type="button" data-resolve="Renewal reminder queued for MH 02 FG 7710" data-need-id="4">Queue renewal</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-b hide" id="needsEmpty">
+            <div class="empty-state">
+              <span class="ico"><i data-lucide="circle-check"></i></span>
+              <b>All clear for now</b>
+              <span class="small muted">No open complaints, LL risks or compliance holds.</span>
+              <button class="btn btn-outline btn-sm" type="button" id="restoreNeeds">Show resolved items</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid g-3 mt-16">
+        <!-- Classes by hour -->
+        <section class="card">
+          <div class="card-h"><div><h3>Classes by hour</h3><div class="sub">Busiest at 7 am and 6 pm</div></div></div>
+          <div class="card-b">
+            <div class="bars" id="hourBars"></div>
+          </div>
+        </section>
+
+        <!-- Money (owner) -->
+        <div class="role-swap">
+          <section class="card role-layer owner-only">
+            <div class="card-h"><div><h3>Collections this month</h3><div class="sub">₹6,82,900 so far, <span class="delta-up">12% ahead</span> of November</div></div><a href="billing.html" class="btn btn-ghost btn-sm btn-icon" aria-label="Open billing"><i data-lucide="arrow-up-right"></i></a></div>
+            <div class="card-b">
+              <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none" style="height:110px">
+                <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2FA36B" stop-opacity=".25"/><stop offset="1" stop-color="#2FA36B" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 70 L20 64 L40 66 L60 55 L80 58 L100 46 L120 50 L140 38 L160 42 L180 30 L200 34 L220 24 L240 28 L260 18 L280 20 L300 10 L300 80 L0 80Z" fill="url(#g1)"/>
+                <path d="M0 70 L20 64 L40 66 L60 55 L80 58 L100 46 L120 50 L140 38 L160 42 L180 30 L200 34 L220 24 L240 28 L260 18 L280 20 L300 10" fill="none" stroke="#0F5A3A" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                <path d="M0 74 L20 72 L40 70 L60 66 L80 66 L100 60 L120 58 L140 55 L160 52 L180 50 L200 46 L220 44 L240 42 L260 40 L280 38 L300 36" fill="none" stroke="#C9CCC5" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="row between xs muted mt-8"><span>1 Dec</span><span class="row" style="gap:12px"><span class="row" style="gap:5px"><i class="dot" style="color:var(--green)"></i>December</span><span class="row" style="gap:5px"><i class="dot" style="color:#C9CCC5"></i>November</span></span><span>14 Dec</span></div>
+            </div>
+          </section>
+          <section class="locked-card role-layer admin-only">
+            <i data-lucide="lock"></i><b>Collections chart is owner-only</b>
+            <span class="small">Ask Mahesh for revenue numbers.</span>
+          </section>
+        </div>
+
+        <!-- Funnel -->
+        <section class="card">
+          <div class="card-h"><div><h3>Learner funnel</h3><div class="sub">This month</div></div><a class="btn btn-ghost btn-sm btn-icon" href="students.html" aria-label="Open students"><i data-lucide="arrow-up-right"></i></a></div>
+          <div class="card-b funnel">
+            <div class="funnel-row"><span>Enquiries</span><div class="track"><i style="width:100%"></i></div><b class="num">64</b></div>
+            <div class="funnel-row"><span>Admitted</span><div class="track"><i style="width:64%"></i></div><b class="num">41</b></div>
+            <div class="funnel-row"><span>LL issued</span><div class="track"><i style="width:56%"></i></div><b class="num">36</b></div>
+            <div class="funnel-row"><span>Passed first try</span><div class="track"><i style="width:42%"></i></div><b class="num">82%</b></div>
+            <div class="funnel-row"><span>Licences received</span><div class="track"><i style="width:45%"></i></div><b class="num">29</b></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Scorecards -->
+      <section class="card mt-16">
+        <div class="card-h">
+          <div><h3>Instructor scorecards</h3><div class="sub">Score out of 100: 40% on time, 40% stars, 20% classes completed</div></div>
+          <div class="seg"><button class="on" type="button">This month</button><button type="button">Last month</button></div>
+        </div>
+        <div class="card-b table-wrap">
+          <table class="table">
+            <thead><tr><th>Instructor</th><th>Score</th><th>On time</th><th>Stars</th><th>Classes done</th><th>Break overruns</th><th>Duty hours</th><th>Fill rate</th><th></th></tr></thead>
+            <tbody id="scoreRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid g-2 mt-16">
+        <section class="card">
+          <div class="card-h"><div><h3>Next classes</h3><div class="sub">Starting in the next hour</div></div><a class="btn btn-ghost btn-sm" href="scheduler.html">Scheduler</a></div>
+          <div class="card-b list">
+            <div class="list-row"><span class="av c1">NA</span><span class="grow"><span class="title">Neha D’Souza</span><br><span class="sub">11:00 am with Sunita M., Four Bungalows</span></span><span class="st st-scheduled">Scheduled</span></div>
+            <div class="list-row"><span class="av c3">HG</span><span class="grow"><span class="title">Harsh Gupta</span><br><span class="sub">11:00 am with Rajesh P., Versova</span></span><span class="st st-way">Driver on the way</span></div>
+            <div class="list-row"><span class="av c5">FA</span><span class="grow"><span class="title">Fatima Ansari</span><br><span class="sub">11:30 am with Farah K., women instructor requested</span></span><span class="st st-scheduled">Scheduled</span></div>
+          </div>
+        </section>
+        <!-- Night summary preview -->
+        <div class="role-swap">
+          <section class="card role-layer owner-only">
+            <div class="card-h"><div><h3>Tonight’s WhatsApp summary</h3><div class="sub">Sent to you at 9:30 pm</div></div><button class="btn btn-outline btn-sm" type="button" data-toast="Summary time changed to 10:00 pm">Change time</button></div>
+            <div class="card-b">
+              <div class="wa" style="border-radius:16px;flex:none">
+                <div class="wa-msg">
+                  <b>Sea Link, Mon 14 Dec</b><br>
+                  Classes: 43 done, 3 no-shows<br>
+                  Collected: ₹52,300 (dues left ₹2,08,100)<br>
+                  Stars: 4.6 average, one 2-star (Anil Y.)<br>
+                  Tomorrow: 48 classes, 2 test batches at Andheri RTO
+                  <time>9:30 pm</time>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="card role-layer admin-only">
+            <div class="card-h"><div><h3>Your day-end checklist</h3><div class="sub">Admins get this instead of the money summary</div></div></div>
+            <div class="card-b stack s8">
+              <label class="check"><input type="checkbox" checked> Fill the 3 freed slots</label>
+              <label class="check"><input type="checkbox"> Call Rohan K. about extra classes</label>
+              <label class="check"><input type="checkbox"> Confirm tomorrow’s test batch documents</label>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  const hours = [['6',4],['7',9],['8',7],['9',5],['10',3],['11',4],['12',2],['4p',3],['5p',6],['6p',8],['7p',5]];
+  const max = 9;
+  document.getElementById('hourBars').innerHTML = hours.map(([h,v]) =>
+    `<div class="b ${v>=8?'hi':''}" title="${v} classes"><i style="height:${v/max*100}%"></i><span>${h}</span></div>`).join('');
+
+  const rows = [
+    ['Rajesh Pawar','RP','c2',91,'96%',4.8,'142 / 145',0,'168 h','84%'],
+    ['Sunita More','SM','c1',88,'93%',4.7,'131 / 136',1,'160 h','81%'],
+    ['Meena Gaikwad','MG','c5',86,'90%',4.7,'120 / 126',0,'152 h','78%'],
+    ['Farah Khan','FK','c3',84,'92%',4.5,'98 / 104',2,'140 h','70%'],
+    ['Deepak Shinde','DS','c4',77,'84%',4.4,'110 / 121',4,'158 h','69%'],
+    ['Anil Yadav','AY','c6',64,'71%',3.9,'101 / 118',6,'161 h','62%']
+  ];
+  document.getElementById('scoreRows').innerHTML = rows.map(r => {
+    const c = r[3] >= 85 ? 'var(--green)' : r[3] >= 75 ? 'var(--yellow)' : 'var(--red)';
+    return `<tr class="clickable" data-href="employees.html">
+      <td><div class="row"><span class="av sm ${r[2]}">${r[1]}</span><b>${r[0]}</b></div></td>
+      <td><div class="row"><div class="ring" style="--p:${r[3]};--c:${c};--size:38px;--th:5px"><span class="xs">${r[3]}</span></div></div></td>
+      <td class="num">${r[4]}</td>
+      <td><span class="stars">★</span> <b class="num">${r[5]}</b></td>
+      <td class="num">${r[6]}</td>
+      <td>${r[7] ? `<span class="badge ${r[7]>3?'red':'yellow'}">${r[7]}</span>` : '<span class="faint">None</span>'}</td>
+      <td class="num">${r[8]}</td>
+      <td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:${r[9]}"></i></div><span class="num small">${r[9]}</span></div></td>
+      <td class="r"><i data-lucide="chevron-right" class="faint"></i></td></tr>`;
+  }).join('');
+  setTimeout(() => { const s = document.getElementById('dashMapSkel'); if (s) s.classList.add('done'); }, 280);
+
+  // Needs you now inline resolution + Undo
+  const needsList = document.getElementById('needsList');
+  const needsEmpty = document.getElementById('needsEmpty');
+  const needsCount = document.getElementById('needsCount');
+  const updateNeeds = () => {
+    const open = needsList.querySelectorAll('[data-need]:not(.hide)').length;
+    needsCount.textContent = open ? `${open} open` : 'All clear';
+    needsCount.className = 'badge ' + (open ? 'red' : 'green');
+    needsEmpty.classList.toggle('hide', open > 0);
+    needsList.classList.toggle('hide', open === 0);
+  };
+  needsList.addEventListener('click', e => {
+    const b = e.target.closest('[data-resolve]');
+    if (!b) return;
+    const row = b.closest('[data-need]');
+    row.classList.add('hide');
+    updateNeeds();
+    App.toast(b.dataset.resolve, 'circle-check', { undo: () => { row.classList.remove('hide'); updateNeeds(); App.toast('Restored item'); } });
+  });
+  document.getElementById('restoreNeeds').addEventListener('click', () => {
+    needsList.querySelectorAll('[data-need]').forEach(r => r.classList.remove('hide'));
+    updateNeeds();
+  });
+</script>
+</body>
+</html>

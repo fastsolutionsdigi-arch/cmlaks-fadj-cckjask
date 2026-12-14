@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Requests | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .req{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line-2);align-items:start}
+  .req:last-child{border-bottom:0}
+  .req .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+  .req.urgent{background:linear-gradient(90deg,rgba(210,57,46,.05),transparent 40%)}
+  .req .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  @media (max-width:720px){.req{grid-template-columns:44px 1fr}.req .acts{grid-column:1 / -1;justify-content:flex-start}}
+</style>
+</head>
+<body data-page="requests">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Requests</h1><p>Reschedules, cancellations and complaints in one queue. The rule that applies is shown on each one.</p></div>
+      </div>
+      <div class="tabs" style="margin-bottom:16px" data-tabs id="reqTabs">
+        <button class="tab active" type="button" data-tab="all">All <span class="count">5</span></button>
+        <button class="tab" type="button" data-tab="complaint">Complaints <span class="count">1</span></button>
+        <button class="tab" type="button" data-tab="reschedule">Reschedules <span class="count">2</span></button>
+        <button class="tab" type="button" data-tab="cancel">Cancellations <span class="count">1</span></button>
+        <button class="tab" type="button" data-tab="noshow">No-shows <span class="count">1</span></button>
+      </div>
+
+      <section class="card" id="queue">
+        <div class="req urgent" data-cat="complaint">
+          <span class="ico" style="background:var(--red-soft);color:var(--red)"><i data-lucide="siren"></i></span>
+          <div>
+            <div class="row wrap"><b>Imran Shaikh rated 2 stars</b><span class="badge red">Sent to owner too</span><span class="xs faint">12 min ago</span></div>
+            <div class="small muted mt-8">Class with Anil Yadav, 7:00 am, Andheri E</div>
+            <div class="row wrap mt-8" style="gap:6px"><span class="chip on-red">Asked for money</span><span class="chip on-red">Rude</span></div>
+            <div class="note mt-12" style="max-width:60ch">“He said give ₹500 for the test or you will fail.”</div>
+          </div>
+          <div class="acts">
+            <button class="btn btn-outline btn-sm" type="button" data-toast="Calling Imran through the masked line"><i data-lucide="phone"></i>Call learner</button>
+            <button class="btn btn-danger btn-sm" type="button" data-toast="Anil’s future classes with Imran moved to Rajesh. Owner notified">Change instructor</button>
+            <button class="btn btn-primary btn-sm" type="button" data-toast="Complaint logged against Anil Y. for the monthly review">Log and resolve</button>
+          </div>
+        </div>
+
+        <div class="req" data-cat="reschedule">
+          <span class="ico" style="background:var(--blue-soft);color:var(--blue)"><i data-lucide="calendar-sync"></i></span>
+          <div>
+            <div class="row wrap"><b>Neha D’Souza wants to reschedule</b><span class="badge">Reason: work</span><span class="xs faint">2 h ago</span></div>
+            <div class="small muted mt-8">From today 11:00 am to tomorrow 6:30 pm with Sunita M.</div>
+            <div class="note green mt-12" style="max-width:60ch"><i data-lucide="check"></i><span>Asked 3 h 10 min before the class: inside the rule, the class is returned.</span></div>
+          </div>
+          <div class="acts"><button class="btn btn-outline btn-sm" type="button" data-toast="Suggested 7:00 pm instead">Suggest other time</button><button class="btn btn-primary btn-sm" type="button" data-toast="Rescheduled. 11:00 am slot is now on the free-slot board">Approve</button></div>
+        </div>
+
+        <div class="req" data-cat="cancel">
+          <span class="ico" style="background:var(--yellow-soft);color:var(--yellow-ink)"><i data-lucide="calendar-x"></i></span>
+          <div>
+            <div class="row wrap"><b>Harsh Gupta cancelled late</b><span class="badge">Reason: sick</span><span class="xs faint">40 min ago</span></div>
+            <div class="small muted mt-8">Today 11:00 am with Rajesh P.</div>
+            <div class="note yellow mt-12" style="max-width:60ch"><i data-lucide="triangle-alert"></i><span>Cancelled 1 h 20 min before: after the 3-hour cutoff, so the class counts as used. Harsh saw this rule before confirming.</span></div>
+          </div>
+          <div class="acts"><button class="btn btn-outline btn-sm" type="button" data-toast="Class returned to Harsh as a one-time exception">Return class anyway</button><button class="btn btn-primary btn-sm" type="button" data-toast="Kept as used">Keep as used</button></div>
+        </div>
+
+        <div class="req" data-cat="noshow">
+          <span class="ico" style="background:var(--red-soft);color:var(--red)"><i data-lucide="user-x"></i></span>
+          <div>
+            <div class="row wrap"><b>Siddharth Desai didn’t come</b><span class="xs faint">9:10 am</span></div>
+            <div class="small muted mt-8">Rajesh P. waited 10 minutes at Andheri W pickup. Location recorded 24 m from the point.</div>
+          </div>
+          <div class="acts"><button class="btn btn-outline btn-sm" type="button" data-toast="Message sent to Siddharth">Message learner</button><button class="btn btn-primary btn-sm" type="button" data-toast="Marked as no-show under school rules">Confirm no-show</button></div>
+        </div>
+
+        <div class="req" data-cat="reschedule">
+          <span class="ico" style="background:var(--green-soft);color:var(--green)"><i data-lucide="plus-circle"></i></span>
+          <div>
+            <div class="row wrap"><b>Ananya Rao asked for an extra class</b><span class="xs faint">Yesterday</span></div>
+            <div class="small muted mt-8">Any morning this week. She’s on the waitlist for free slots.</div>
+          </div>
+          <div class="acts"><a class="btn btn-primary btn-sm" href="free-slots.html">Find a slot</a></div>
+        </div>
+        <div class="empty-state hide" id="reqEmpty" style="margin:18px">
+          <span class="ico"><i data-lucide="inbox"></i></span>
+          <b>Nothing waiting in this view</b>
+          <span class="small muted">Every request here has been handled.</span>
+          <button class="btn btn-outline btn-sm" type="button" id="reqShowAll">Show all requests</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+  const reqTabs = document.getElementById('reqTabs');
+  const queue = document.getElementById('queue');
+  const reqEmpty = document.getElementById('reqEmpty');
+  let curCat = 'all';
+  function filterReqs(cat) {
+    curCat = cat;
+    let shown = 0;
+    queue.querySelectorAll('.req').forEach(r => {
+      const ok = (cat === 'all' || r.dataset.cat === cat) && !r.dataset.done;
+      r.classList.toggle('hide', !ok);
+      if (ok) shown++;
+    });
+    reqEmpty.classList.toggle('hide', shown > 0);
+  }
+  reqTabs.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) filterReqs(t.dataset.tab);
+  });
+  document.getElementById('reqShowAll').addEventListener('click', () => {
+    queue.querySelectorAll('.req').forEach(r => delete r.dataset.done);
+    reqTabs.querySelector('[data-tab="all"]').click();
+  });
+  queue.addEventListener('click', e => {
+    const btn = e.target.closest('.acts .btn-primary, .acts .btn-danger');
+    if (!btn || btn.tagName === 'A') return;
+    const req = btn.closest('.req');
+    if (!req) return;
+    req.dataset.done = '1';
+    filterReqs(curCat);
+    App.toast(btn.dataset.toast || 'Updated', 'circle-check', {
+      undo: () => { delete req.dataset.done; filterReqs(curCat); App.toast('Restored request'); }
+    });
+  });
+</script>
+</body>
+</html>

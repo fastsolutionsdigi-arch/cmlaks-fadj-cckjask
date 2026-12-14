@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructors | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .emp{display:flex;flex-direction:column;gap:14px}
+  .measure{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center;font-size:13px}
+  .selfie{width:44px;height:44px;border-radius:12px;background:radial-gradient(circle at 50% 38%,#C9B8A6 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#6E7A74 0 45%,transparent 46%),linear-gradient(#D9DED9,#C2C9C4);flex:none;position:relative}
+  .selfie::after{content:"";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--green-3);border:2px solid #fff}
+</style>
+</head>
+<body data-page="employees">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Instructors</h1><p>Scores are worked out monthly from class records. Instructors only ever see their own average and score.</p></div>
+        <div class="actions"><button class="btn btn-primary" type="button" data-open="addModal"><i data-lucide="user-plus"></i>Add instructor</button></div>
+      </div>
+
+      <div class="tabs" data-tabs="empPanels" style="margin-bottom:18px">
+        <button class="tab active" type="button" data-tab="score">Scorecards</button>
+        <button class="tab" type="button" data-tab="att">Attendance today <span class="count">6</span></button>
+        <button class="tab" type="button" data-tab="incent">Incentives</button>
+      </div>
+
+      <div id="empPanels">
+        <div data-panel="score" class="active"><div class="grid g-3" id="cards"></div></div>
+
+        <div data-panel="att">
+          <section class="card"><div class="card-b table-wrap">
+            <table class="table">
+              <thead><tr><th>Instructor</th><th>Punch-in selfie</th><th>Punched in</th><th>Car</th><th>Breaks</th><th>Punched out</th><th>Location</th></tr></thead>
+              <tbody>
+                <tr><td><b>Rajesh Pawar</b></td><td><span class="selfie"></span></td><td>6:52 am, school gate</td><td><span class="plate"><span>MH 02 EK 4471</span></span></td><td>1 of 30 min</td><td class="faint">On duty</td><td><span class="badge green">Tracking</span></td></tr>
+                <tr><td><b>Sunita More</b></td><td><span class="selfie"></span></td><td>6:48 am, school gate</td><td><span class="plate"><span>MH 02 FG 7710</span></span></td><td>None yet</td><td class="faint">On duty</td><td><span class="badge green">Tracking</span></td></tr>
+                <tr><td><b>Meena Gaikwad</b></td><td><span class="selfie"></span></td><td>5:51 am, school gate</td><td><span class="plate"><span>MH 02 DQ 1180</span></span></td><td>None yet</td><td class="faint">On duty</td><td><span class="badge green">Tracking</span></td></tr>
+                <tr><td><b>Anil Yadav</b></td><td><span class="selfie"></span></td><td>6:58 am, <span class="t-yellow">saved offline, uploaded 7:06</span></td><td><span class="plate"><span>MH 02 CV 3321</span></span></td><td>None yet</td><td class="faint">On duty</td><td><span class="badge green">Tracking</span></td></tr>
+                <tr><td><b>Deepak Shinde</b></td><td><span class="selfie"></span></td><td>6:22 am, school gate</td><td><span class="plate"><span>MH 47 BX 0912</span></span></td><td><span class="badge violet">On break, 22 min left</span></td><td class="faint">On duty</td><td><span class="badge green">Tracking</span></td></tr>
+                <tr><td><b>Farah Khan</b></td><td><span class="selfie"></span></td><td>6:45 am, school gate</td><td><span class="plate"><span>MH 02 EA 5520</span></span></td><td>1 of 60 min</td><td class="faint">On duty</td><td><span class="badge green">Tracking</span></td></tr>
+                <tr><td><b>Salim Khan</b></td><td class="faint">None</td><td colspan="4" class="muted small">On leave. His 7 classes moved to Farah K.</td><td><span class="badge">Off duty, not tracked</span></td></tr>
+              </tbody>
+            </table>
+          </div></section>
+          <div class="note blue mt-12"><i data-lucide="shield-check"></i><span>Location is tracked only between punch-in and punch-out. Selfies and duty tracking are part of each instructor’s written employment terms.</span></div>
+        </div>
+
+        <div data-panel="incent">
+          <section class="card owner-only"><div class="card-b table-wrap">
+            <table class="table"><thead><tr><th>Score band</th><th>Monthly incentive</th><th>Instructors this month</th></tr></thead>
+              <tbody><tr><td><b>90 and above</b></td><td>₹3,000</td><td>Rajesh P.</td></tr><tr><td><b>80 to 89</b></td><td>₹1,500</td><td>Sunita M., Meena G., Farah K.</td></tr><tr><td><b>70 to 79</b></td><td>₹500</td><td>Deepak S.</td></tr><tr><td><b>Below 70</b></td><td>None, review meeting</td><td>Anil Y.</td></tr></tbody></table>
+          </div></section>
+          <div class="locked-card admin-only"><i data-lucide="lock"></i><b>Incentive amounts are owner-only</b></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="backdrop" id="addModal">
+  <div class="modal" role="dialog" aria-labelledby="amTitle">
+    <div class="modal-h"><div><h2 id="amTitle">Add an instructor</h2><p>They sign in with their phone number and an OTP.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b grid g-2">
+      <div class="field"><label for="e1">Name</label><input id="e1" class="input" placeholder="Full name"></div>
+      <div class="field"><label for="e2">Phone</label><div class="input-group"><span class="muted">+91</span><input id="e2" placeholder="98xxx xxxxx"></div></div>
+      <div class="field"><label>App language</label><div class="row wrap" data-chips><span class="chip on">मराठी</span><span class="chip">हिन्दी</span><span class="chip">English</span></div></div>
+      <div class="field"><label for="e3">Car</label><select id="e3" class="select"><option>MH 02 EA 5520, Tiago</option><option>Not assigned yet</option></select></div>
+      <label class="check span-2"><input type="checkbox"> Woman instructor (learners can ask for one at booking)</label>
+      <label class="check span-2"><input type="checkbox" checked> Employment terms with selfie and duty tracking signed</label>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" data-toast="Instructor added. Login link sent by SMS" data-close-after>Add and send login</button></div>
+  </div>
+</div>
+
+<script>
+  const emps = [
+    ['Rajesh Pawar','RP','c2',91,96,4.8,98,'MH 02 EK 4471',['मराठी','हिन्दी'],0,'168 h',84],
+    ['Sunita More','SM','c1',88,93,4.7,96,'MH 02 FG 7710',['मराठी','English'],1,'160 h',81,true],
+    ['Meena Gaikwad','MG','c5',86,90,4.7,95,'MH 02 DQ 1180',['मराठी'],0,'152 h',78,true],
+    ['Farah Khan','FK','c3',84,92,4.5,94,'MH 02 EA 5520',['हिन्दी','English'],2,'140 h',70,true],
+    ['Deepak Shinde','DS','c4',77,84,4.4,91,'MH 47 BX 0912',['मराठी','हिन्दी'],4,'158 h',69],
+    ['Anil Yadav','AY','c6',64,71,3.9,86,'MH 02 CV 3321',['हिन्दी'],6,'161 h',62]
+  ];
+  document.getElementById('cards').innerHTML = emps.map(e => {
+    const col = e[3]>=85?'var(--green)':e[3]>=75?'var(--yellow)':'var(--red)';
+    return `<section class="card pad emp">
+      <div class="row between">
+        <div class="row"><span class="av lg ${e[2]}">${e[1]}<span class="on"></span></span><div><b>${e[0]}</b><div class="row" style="gap:6px;margin-top:4px">${e[8].map(l=>`<span class="badge outline deva">${l}</span>`).join('')}${e[12]?'<span class="badge rose">Woman</span>':''}</div></div></div>
+        <div class="ring" style="--p:${e[3]};--c:${col};--size:58px;--th:6px"><span>${e[3]}</span></div>
+      </div>
+      <div class="stack s8">
+        <div class="measure"><span class="muted">On time <span class="faint">40%</span></span><div class="bar"><i style="width:${e[4]}%"></i></div><b class="num">${e[4]}%</b></div>
+        <div class="measure"><span class="muted">Stars <span class="faint">40%</span></span><div class="bar yellow"><i style="width:${e[5]/5*100}%"></i></div><b class="num">${e[5]}</b></div>
+        <div class="measure"><span class="muted">Completed <span class="faint">20%</span></span><div class="bar blue"><i style="width:${e[6]}%"></i></div><b class="num">${e[6]}%</b></div>
+      </div>
+      <div class="grid g-3" style="gap:8px">
+        <div class="tile"><div class="xs muted">Break overruns</div><b class="${e[9]>3?'t-red':''}">${e[9]}</b></div>
+        <div class="tile"><div class="xs muted">Duty hours</div><b>${e[10]}</b></div>
+        <div class="tile"><div class="xs muted">Fill rate</div><b>${e[11]}%</b></div>
+      </div>
+      <div class="row between"><span class="plate"><span>${e[7]}</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Opening ${e[0].split(' ')[0]}’s month">View month<i data-lucide="chevron-right"></i></button></div>
+    </section>`;
+  }).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billing and dues | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+</head>
+<body data-page="billing">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Billing and dues</h1><p>Bills and receipts go out on WhatsApp at admission and after every payment, with reminders before each due date.</p></div>
+        <div class="actions"><button class="btn btn-outline" type="button" data-toast="Reminders sent to 6 learners with overdue fees"><i data-lucide="send"></i>Remind all overdue</button><button class="btn btn-primary" type="button" data-open="payModal"><i data-lucide="plus"></i>Record payment</button></div>
+      </div>
+
+      <!-- Owner money -->
+      <div class="role-swap">
+        <div class="role-layer owner-only">
+          <section class="stats g-4">
+            <div class="stat"><div class="stat-label">Collected this month</div><div class="stat-value" data-countup="682900" data-prefix="₹" data-indian>₹6,82,900</div><div class="stat-foot"><span class="delta-up">+12%</span> on November</div></div>
+            <div class="stat"><div class="stat-label">Dues outstanding</div><div class="stat-value" data-countup="214600" data-prefix="₹" data-indian>₹2,14,600</div><div class="stat-foot">41 learners</div></div>
+            <div class="stat"><div class="stat-label">Overdue</div><div class="stat-value" style="color:var(--red)" data-countup="41000" data-prefix="₹" data-indian>₹41,000</div><div class="stat-foot">6 learners</div></div>
+            <div class="stat"><div class="stat-label">Paid by UPI</div><div class="stat-value" data-countup="71" data-suffix="%">71%</div><div class="stat-foot">Cash 22%, card 7%</div></div>
+          </section>
+          <div class="grid g-main mt-16">
+            <section class="card">
+              <div class="card-h"><div><h3>Month on month</h3><div class="sub">Collections, last 6 months</div></div></div>
+              <div class="card-b"><div class="bars" style="height:180px">
+                <div class="b"><i style="height:58%"></i><span>Jul</span></div><div class="b"><i style="height:66%"></i><span>Aug</span></div><div class="b"><i style="height:61%"></i><span>Sep</span></div><div class="b"><i style="height:74%"></i><span>Oct</span></div><div class="b"><i style="height:80%"></i><span>Nov</span></div><div class="b hi"><i style="height:90%"></i><span>Dec</span></div>
+              </div></div>
+            </section>
+            <section class="card">
+              <div class="card-h"><div><h3>Revenue by package</h3><div class="sub">December</div></div></div>
+              <div class="card-b row wrap" style="gap:20px">
+                <div class="donut" style="--a:62;--b:24;--c:10"><div><b>₹6.8L</b><div class="xs muted">total</div></div></div>
+                <div class="stack s8">
+                  <div class="legend-row"><i style="background:var(--green)"></i>Car, manual 62%</div>
+                  <div class="legend-row"><i style="background:var(--green-3)"></i>Car, automatic 24%</div>
+                  <div class="legend-row"><i style="background:var(--yellow)"></i>Scooter 10%</div>
+                  <div class="legend-row"><i style="background:#DADAD3"></i>Extra practice 4%</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="locked-card role-layer admin-only"><i data-lucide="lock"></i><b>Totals, trends and revenue are owner-only</b><span class="small">You can still see each learner’s dues below, collect payments and send bills.</span></div>
+      </div>
+
+      <section class="card mt-16">
+        <div class="card-h"><div><h3>Learner dues</h3><div class="sub">Learners with fees unpaid can’t join a test batch</div></div>
+          <div class="seg" id="duesFilter"><button class="on" type="button" data-dues="overdue">Overdue</button><button type="button" data-dues="week">Due this week</button><button type="button" data-dues="all">All</button></div></div>
+        <div class="card-b table-wrap">
+          <table class="table">
+            <thead><tr><th>Learner</th><th>Package</th><th class="r">Fee</th><th class="r">Paid</th><th class="r">Due</th><th>Due date</th><th>Last reminder</th><th></th></tr></thead>
+            <tbody id="duesBody">
+              <tr data-due-type="overdue"><td><b>Sneha Patil</b> <span class="badge red">Blocks test</span></td><td>Car, manual</td><td class="r">₹9,500</td><td class="r">₹6,500</td><td class="r b t-red">₹3,000</td><td class="t-red">5 Dec</td><td class="small muted">Today, 9 am</td><td class="r"><button class="btn btn-outline btn-sm" type="button" data-toast="UPI payment link sent to Sneha">Send UPI link</button></td></tr>
+              <tr data-due-type="overdue"><td><b>Ishaan Bose</b></td><td>Car, manual</td><td class="r">₹9,500</td><td class="r">₹5,500</td><td class="r b t-red">₹4,000</td><td class="t-red">8 Dec</td><td class="small muted">Yesterday</td><td class="r"><button class="btn btn-outline btn-sm" type="button" data-toast="UPI payment link sent to Ishaan">Send UPI link</button></td></tr>
+              <tr data-due-type="week"><td><b>Kavya Iyer</b></td><td>Car, manual</td><td class="r">₹9,500</td><td class="r">₹5,000</td><td class="r b t-yellow">₹4,500</td><td>20 Dec</td><td class="small muted">Scheduled 18 Dec</td><td class="r"><button class="btn btn-outline btn-sm" type="button" data-toast="UPI payment link sent to Kavya">Send UPI link</button></td></tr>
+              <tr data-due-type="week"><td><b>Mira Chawla</b></td><td>Car, automatic</td><td class="r">₹8,200</td><td class="r">₹5,700</td><td class="r b t-yellow">₹2,500</td><td>22 Dec</td><td class="small muted">None yet</td><td class="r"><button class="btn btn-outline btn-sm" type="button" data-toast="UPI payment link sent to Mira">Send UPI link</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card mt-16">
+        <div class="card-h"><div><h3>Recent receipts</h3><div class="sub">Sent on WhatsApp automatically</div></div></div>
+        <div class="card-b list">
+          <div class="list-row"><span class="ico green"><i data-lucide="receipt"></i></span><span class="grow"><span class="title">₹9,500 from Diya Sen</span><br><span class="sub">SL-2793, UPI, 11:44 am</span></span><span class="badge green"><i data-lucide="check-check"></i>Delivered</span></div>
+          <div class="list-row"><span class="ico green"><i data-lucide="receipt"></i></span><span class="grow"><span class="title">₹2,000 from Harsh Gupta</span><br><span class="sub">SL-2792, cash, 9:10 am</span></span><span class="badge green"><i data-lucide="check-check"></i>Read</span></div>
+          <div class="list-row"><span class="ico green"><i data-lucide="receipt"></i></span><span class="grow"><span class="title">₹1,500 from Manav Sharma</span><br><span class="sub">SL-2791, extra-practice package</span></span><span class="badge green"><i data-lucide="check-check"></i>Read</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="backdrop" id="payModal">
+  <div class="modal" role="dialog" aria-labelledby="pTitle">
+    <div class="modal-h"><div><h2 id="pTitle">Record a payment</h2><p>The receipt goes out on WhatsApp when you save.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div class="modal-b stack">
+      <div class="field"><label for="pl">Learner</label><select id="pl" class="select"><option>Sneha Patil (₹3,000 due)</option><option>Ishaan Bose (₹4,000 due)</option><option>Kavya Iyer (₹4,500 due)</option></select></div>
+      <div class="field"><label for="pa">Amount</label><div class="input-group"><i data-lucide="indian-rupee" class="faint"></i><input id="pa" value="3,000"></div></div>
+      <div class="field"><label>Paid by</label><div class="row wrap" data-chips><span class="chip on">UPI</span><span class="chip">Cash</span><span class="chip">Card</span></div></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" data-toast="Payment saved. Sneha can now join a test batch" data-close-after>Save payment</button></div>
+  </div>
+</div>
+<script>
+  const df = document.getElementById('duesFilter');
+  const applyDues = mode => {
+    document.querySelectorAll('#duesBody tr').forEach(tr => {
+      tr.classList.toggle('hide', mode !== 'all' && tr.dataset.dueType !== mode);
+    });
+  };
+  applyDues('overdue');
+  df.addEventListener('click', e => {
+    const b = e.target.closest('[data-dues]');
+    if (b) applyDues(b.dataset.dues);
+  });
+</script>
+</body>
+</html>

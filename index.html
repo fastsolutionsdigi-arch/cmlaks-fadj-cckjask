@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lane, driving school software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/app.js"></script>
+<style>
+  .hub-top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .hub-hero h1{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.045em;line-height:1.02;max-width:16ch}
+  .hub-hero .lede{font-size:18px;color:var(--muted);max-width:56ch;margin-top:18px;line-height:1.55}
+  .signs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .signs .sign{text-decoration:none}
+  .sec{margin-top:56px}
+  .sec h2{font-size:26px;letter-spacing:-.03em}
+  .sec > p{color:var(--muted);margin-top:6px}
+  .screens-idx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .idx{background:var(--paper);border:1px solid var(--line-2);border-radius:20px;padding:18px;box-shadow:var(--shadow-1)}
+  .idx h3{font-size:16px;display:flex;align-items:center;gap:8px}
+  .idx h3 .lucide{color:var(--green);width:18px;height:18px}
+  .idx a{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink);font-size:14px}
+  .idx a:last-child{border-bottom:0}
+  .idx a:hover{color:var(--green)}
+  .idx a span{color:var(--faint);font-size:12.5px}
+  .journey{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:20px}
+  .journey div{background:var(--paper);border-radius:16px;padding:12px;border:1px solid var(--line-2);font-size:13px}
+  .journey b{display:block;font-size:22px;color:var(--green);letter-spacing:-.03em}
+  .cta{margin-top:56px;border-radius:28px;background:var(--asphalt);color:#fff;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:4px;background:repeating-linear-gradient(90deg,var(--yellow) 0 28px,transparent 28px 50px);opacity:.6}
+  .cta h2{font-size:28px;letter-spacing:-.03em;max-width:24ch}
+  .foot{padding:40px 0;color:var(--faint);font-size:13px}
+  @media (max-width:1000px){.signs{grid-template-columns:1fr 1fr}.screens-idx{grid-template-columns:1fr 1fr}.journey{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){.signs,.screens-idx{grid-template-columns:1fr}.hero-road .milestone{display:none}}
+</style>
+</head>
+<body>
+<div class="hub-wrap">
+  <header class="hub-top">
+    <span class="brand" style="padding:0"><span class="brand-mark"></span><span class="brand-name">Lane</span></span>
+    <div class="row"><span class="small muted">Clickable UI prototype, no backend</span><a class="btn btn-primary btn-sm" href="web/login.html">Sign in</a></div>
+  </header>
+
+  <section class="hub-hero">
+    <h1>Every class proven by the learner’s OTP.</h1>
+    <p class="lede">Lane runs a Mumbai driving school from admission to licence. A class only counts when the learner’s OTP starts it and their rating closes it, so hours, pay and RTO forms come from real classes.</p>
+    <div class="hero-road" aria-hidden="true">
+      <span class="milestone" style="left:18%"><i data-lucide="message-circle"></i>Reminder</span>
+      <span class="milestone" style="left:40%"><i data-lucide="map-pin"></i>Live map</span>
+      <span class="milestone" style="left:61%"><i data-lucide="key-round"></i>OTP start</span>
+      <span class="milestone" style="left:82%"><i data-lucide="star"></i>Rating</span>
+      <span class="hero-car"><i data-lucide="car-front"></i></span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Four ways in</h2>
+    <p>Everyone signs in with a phone number and an OTP. Each login sees only what it needs.</p>
+    <div class="signs">
+      <a class="sign" href="web/dashboard.html" data-as="owner"><i data-lucide="crown"></i><h3>Owner</h3><p>Everything, including money, scores and the night summary.</p><span class="go">Open console<span class="arrow"><i data-lucide="chevron-right"></i></span></span></a>
+      <a class="sign blue" href="web/dashboard.html" data-as="admin"><i data-lucide="clipboard-list"></i><h3>Admin</h3><p>Runs the day. Same powers as the owner, without revenue and profit.</p><span class="go">Open console<span class="arrow"><i data-lucide="chevron-right"></i></span></span></a>
+      <a class="sign" href="mobile/instructor-app.html"><i data-lucide="car-front"></i><h3>Instructor</h3><p>Next class, OTP keypad, breaks and score. Marathi, Hindi or English.</p><span class="go">Open app<span class="arrow"><i data-lucide="chevron-right"></i></span></span></a>
+      <a class="sign blue" href="mobile/student-app.html"><i data-lucide="smartphone"></i><h3>Learner</h3><p>Track the car, share the OTP, rate the class, follow the licence.</p><span class="go">Open app<span class="arrow"><i data-lucide="chevron-right"></i></span></span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>A learner’s road to a licence</h2>
+    <p>Nine stages. Each one moves on its own when the work behind it is done.</p>
+    <div class="journey">
+      <div><b>1</b>Enquiry</div><div><b>2</b>Admitted</div><div><b>3</b>LL issued</div><div><b>4</b>Training</div><div><b>5</b>Training done</div><div><b>6</b>In a test batch</div><div><b>7</b>Test passed</div><div><b>8</b>Waiting for licence</div><div><b>9</b>Licence received</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Every screen</h2>
+    <div class="screens-idx">
+      <div class="idx"><h3><i data-lucide="sun"></i>Today</h3>
+        <a href="web/dashboard.html">Dashboard <span>Owner and admin</span></a>
+        <a href="web/live-board.html">Live board <span>Map of every car</span></a>
+        <a href="web/requests.html">Requests <span>Complaints, reschedules</span></a></div>
+      <div class="idx"><h3><i data-lucide="calendar-days"></i>Plan the day</h3>
+        <a href="web/scheduler.html">Scheduler <span>Column per instructor</span></a>
+        <a href="web/free-slots.html">Free-slot board <span>Fill gaps, offers</span></a></div>
+      <div class="idx"><h3><i data-lucide="users"></i>People and cars</h3>
+        <a href="web/students.html">Learners <span>Journey board</span></a>
+        <a href="web/student-profile.html">Learner profile <span>Kavya Iyer</span></a>
+        <a href="web/admission.html">New admission <span>6 steps</span></a>
+        <a href="web/employees.html">Instructors <span>Scores, attendance</span></a>
+        <a href="web/cars.html">Cars <span>Insurance and PUC</span></a></div>
+      <div class="idx"><h3><i data-lucide="landmark"></i>RTO</h3>
+        <a href="web/test-batches.html">Test batches <span>Eligibility, results</span></a>
+        <a href="web/rto-registers.html">Form 14, 15 and 5 <span>Built from records</span></a></div>
+      <div class="idx"><h3><i data-lucide="wallet"></i>Money and rules</h3>
+        <a href="web/billing.html">Billing and dues <span>Owner sees totals</span></a>
+        <a href="web/settings.html">Rules and settings <span>Fixed vs changeable</span></a>
+        <a href="web/login.html">Sign in <span>Phone and OTP</span></a></div>
+      <div class="idx"><h3><i data-lucide="smartphone"></i>Phone apps</h3>
+        <a href="mobile/student-app.html">Student app <span>13 screens</span></a>
+        <a href="mobile/instructor-app.html">Instructor app <span>13 screens</span></a>
+        <a href="mobile/class-flow.html">One class, both phones <span>Live demo</span></a></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Watch one class from reminder to rating, on both phones at once.</h2>
+    <a class="btn btn-yellow btn-lg" href="mobile/class-flow.html"><i data-lucide="circle-play"></i>Play the class</a>
+  </section>
+
+  <footer class="foot">Lane prototype for Sea Link Driving School, Andheri West. All names, numbers and data are made up for the demo.</footer>
+</div>
+<script>
+  document.addEventListener('click', e => { const a = e.target.closest('[data-as]'); if (a) App.store.set('lane-role', a.dataset.as); });
+</script>
+</body>
+</html>

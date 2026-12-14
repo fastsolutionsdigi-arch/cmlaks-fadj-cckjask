@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+  <rect width="1000" height="640" fill="#ECEEE8"/>
+  <!-- city blocks -->
+  <g fill="#E3E6DF">
+    <rect x="250" y="40" width="120" height="90" rx="10"/><rect x="390" y="40" width="150" height="90" rx="10"/>
+    <rect x="560" y="40" width="130" height="90" rx="10"/><rect x="720" y="40" width="120" height="90" rx="10"/>
+    <rect x="860" y="40" width="130" height="90" rx="10"/>
+    <rect x="250" y="160" width="120" height="110" rx="10"/><rect x="560" y="160" width="130" height="110" rx="10"/>
+    <rect x="720" y="160" width="120" height="110" rx="10"/><rect x="860" y="160" width="130" height="110" rx="10"/>
+    <rect x="250" y="300" width="120" height="120" rx="10"/><rect x="390" y="300" width="150" height="120" rx="10"/>
+    <rect x="720" y="300" width="120" height="120" rx="10"/><rect x="860" y="300" width="130" height="120" rx="10"/>
+    <rect x="250" y="450" width="120" height="150" rx="10"/><rect x="390" y="450" width="150" height="150" rx="10"/>
+    <rect x="560" y="450" width="130" height="150" rx="10"/><rect x="860" y="450" width="130" height="150" rx="10"/>
+  </g>
+  <!-- parks -->
+  <rect x="390" y="160" width="150" height="110" rx="14" fill="#D3E5CE"/>
+  <rect x="560" y="300" width="130" height="120" rx="14" fill="#D3E5CE"/>
+  <rect x="720" y="450" width="120" height="150" rx="14" fill="#D3E5CE"/>
+  <!-- sea -->
+  <path d="M0 0 H200 C178 70 214 120 190 190 C166 260 210 320 184 390 C160 460 196 520 172 640 H0 Z" fill="#CADCE4"/>
+  <path d="M200 0 C178 70 214 120 190 190 C166 260 210 320 184 390 C160 460 196 520 172 640" fill="none" stroke="#B8CFD9" stroke-width="4"/>
+  <!-- minor roads -->
+  <g stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round">
+    <path d="M380 0 V640"/><path d="M550 0 V640"/><path d="M850 0 V640"/>
+    <path d="M220 145 H1000"/><path d="M210 285 H1000"/><path d="M200 435 H1000"/>
+  </g>
+  <!-- main roads (casing + fill) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M240 0 C236 160 244 320 236 640" stroke="#D9DCD4" stroke-width="18"/>
+    <path d="M240 0 C236 160 244 320 236 640" stroke="#FFFFFF" stroke-width="13"/>
+    <path d="M705 0 C700 200 712 420 704 640" stroke="#D9DCD4" stroke-width="18"/>
+    <path d="M705 0 C700 200 712 420 704 640" stroke="#FFFFFF" stroke-width="13"/>
+    <path d="M200 285 C400 280 600 292 1000 282" stroke="#D9DCD4" stroke-width="18"/>
+    <path d="M200 285 C400 280 600 292 1000 282" stroke="#FFFFFF" stroke-width="13"/>
+    <!-- highway -->
+    <path d="M960 0 C948 200 972 420 958 640" stroke="#E5C46A" stroke-width="22"/>
+    <path d="M960 0 C948 200 972 420 958 640" stroke="#F7DF95" stroke-width="16"/>
+  </g>
+  <!-- labels -->
+  <g font-family="Geist, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#97A09B">
+    <text x="40" y="330" fill="#88A6B3" font-style="italic" font-weight="500">Arabian Sea</text>
+    <text x="268" y="110">Versova</text>
+    <text x="410" y="222" fill="#7FA285">Lokhandwala garden</text>
+    <text x="580" y="110">Four Bungalows</text>
+    <text x="268" y="375">Juhu</text>
+    <text x="410" y="375">JVPD</text>
+    <text x="740" y="222">Andheri W</text>
+    <text x="580" y="530">D N Nagar</text>
+    <text x="870" y="375">Andheri E</text>
+    <text x="274" y="276" font-size="12" font-weight="500">Link Road</text>
+    <text x="928" y="120" font-size="12" font-weight="500" transform="rotate(-90 928 120)">W E Highway</text>
+  </g>
+</svg>

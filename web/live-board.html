@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live board | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .live-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;height:calc(100vh - 190px);min-height:560px}
+  .live-grid .map{height:100%}
+  .duty-list{overflow:auto;height:100%}
+  .duty{display:flex;gap:12px;padding:12px;border-radius:var(--r-md);cursor:pointer;border:1px solid transparent;transition:background var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out)}
+  .duty:hover{background:var(--tint)}
+  .duty.sel{border-color:var(--green-3);background:var(--green-soft)}
+  @media (max-width:1100px){.live-grid{grid-template-columns:1fr;height:auto}.live-grid .map{height:460px}}
+  @media (max-width:480px){.live-grid .map{height:380px;min-height:360px}.map-legend{gap:8px;font-size:11px}}
+</style>
+</head>
+<body data-page="live">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Live board</h1>
+          <p>Who is on duty, which class is running, who is late and which learner didn’t turn up. Updates every 15 seconds.</p>
+        </div>
+        <div class="seg" data-filter>
+          <button class="on" type="button" data-f="all">All 6</button>
+          <button type="button" data-f="running">In class 2</button>
+          <button type="button" data-f="way">On the way 1</button>
+          <button type="button" data-f="late">Late 1</button>
+          <button type="button" data-f="break">Break 1</button>
+          <button type="button" data-f="idle">Free 1</button>
+        </div>
+      </div>
+
+      <div class="live-grid">
+        <section class="map" id="liveMap" aria-label="Map of instructors on duty">
+          <div class="skel-map" id="liveSkel">
+            <div class="skeleton" style="width:180px;height:14px"></div>
+            <div class="skeleton" style="width:120px;height:10px"></div>
+          </div>
+          <svg class="route" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M740 200 C720 230 704 260 680 286 S600 300 560 330" fill="none" stroke="#C99A13" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+          </svg>
+          <div class="map-float" style="left:16px;top:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none">
+            <div class="card pad" style="padding:12px 14px;border-radius:var(--r-md);pointer-events:auto">
+              <div class="xs muted">Classes running</div><div class="stat-value" style="font-size:24px;margin:0">2</div>
+            </div>
+            <div class="card pad" style="padding:12px 14px;border-radius:var(--r-md);pointer-events:auto">
+              <div class="xs muted">No-shows today</div><div class="stat-value" style="font-size:24px;margin:0;color:var(--red)">3</div>
+            </div>
+            <div class="card pad" style="padding:12px 14px;border-radius:var(--r-md);pointer-events:auto">
+              <div class="xs muted">Next class starts</div><div class="stat-value" style="font-size:24px;margin:0">11:00</div>
+            </div>
+          </div>
+          <div id="pins"></div>
+          <div class="map-float" style="right:16px;left:16px;bottom:16px;display:flex;justify-content:flex-end;pointer-events:none">
+            <div class="map-legend" style="pointer-events:auto">
+              <span><i class="dot" style="color:var(--green-3)"></i>In class</span>
+              <span><i class="dot" style="color:var(--blue)"></i>On the way</span>
+              <span><i class="dot" style="color:var(--red)"></i>Running late</span>
+              <span><i class="dot" style="color:var(--violet)"></i>Break</span>
+              <span><i class="dot" style="color:#8A948F"></i>Free</span>
+              <span><i class="dot" style="color:var(--green)"></i>Pickup point</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="display:flex;flex-direction:column;min-height:0">
+          <div class="card-h" style="padding-bottom:8px"><h3>On duty</h3><span class="xs muted">Punched in today</span></div>
+          <div class="duty-list" style="padding:4px 8px 12px" id="dutyList"></div>
+          <div class="card-f">
+            <span class="small muted"><span class="t-red b">1 learner</span> didn’t come: Siddharth D. at 9:00</span>
+            <a class="btn btn-ghost btn-sm" href="requests.html">View</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Class drawer -->
+<div class="drawer-wrap" id="classDrawer">
+  <aside class="drawer" role="dialog" aria-label="Class detail">
+    <div class="modal-h">
+      <div class="row"><span class="av lg c2" id="dAv">RP</span><div><h2 id="dName">Rajesh Pawar</h2><p id="dSub">In class with Kavya I.</p></div></div>
+      <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-b stack s16">
+      <div class="p-card" style="background:var(--asphalt);color:#fff;border:0">
+        <div class="row between"><span class="small" style="opacity:.7" id="dBadgeMeta">Class 19 of 30</span><span class="st st-running" id="dStatePill">Running</span></div>
+        <div class="big-num mt-8" id="dTimer" aria-live="polite">18:24</div>
+        <div class="small" style="opacity:.7" id="dNoteLine">left of 30 minutes, started with Kavya’s OTP at 10:12 am</div>
+        <div class="bar thick mt-12" style="background:rgba(255,255,255,.15)"><i id="dBar" style="width:39%;background:var(--green-3)"></i></div>
+      </div>
+      <div class="record card pad">
+        <div class="kv"><span>Car</span><span class="v" id="dCar"><span class="plate"><span>MH 02 EK 4471</span></span> Swift Dzire</span></div>
+        <div class="kv"><span>Pickup</span><span class="v">Lokhandwala Back Road, garden gate</span></div>
+        <div class="kv"><span>OTP start</span><span class="v">10:12 am, 38 m from pickup</span></div>
+        <div class="kv"><span>Arrived</span><span class="v t-green">On time, 10:09 am</span></div>
+        <div class="kv"><span>Punched in</span><span class="v">6:52 am with selfie</span></div>
+        <div class="kv"><span>Next class</span><span class="v">11:00 am, Harsh G., Versova (travel 14 min)</span></div>
+      </div>
+      <div class="note yellow"><i data-lucide="bell-off"></i><span>The instructor’s phone holds all pop-ups until this class ends.</span></div>
+      <div class="row">
+        <button class="btn btn-outline grow" type="button" data-toast="Calling Rajesh through the masked line"><i data-lucide="phone"></i>Call instructor</button>
+        <button class="btn btn-outline grow" type="button" data-toast="“Running late” sent to Harsh G. with new time 11:08"><i data-lucide="clock"></i>Send running late</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const crew = [
+    {n:'Rajesh Pawar',i:'RP',c:'c2',s:'running',x:43,y:34,dx:1.8,dy:1.2,secs:18*60+24,line:'In class with Kavya I.',meta:'18:24 left',plate:'MH 02 EK 4471',car:'Swift Dzire'},
+    {n:'Meena Gaikwad',i:'MG',c:'c5',s:'running',x:33,y:62,dx:-1.4,dy:1.5,secs:12*60+10,line:'In class with Priya N.',meta:'12:10 left',plate:'MH 02 DQ 1180',car:'WagonR'},
+    {n:'Sunita More',i:'SM',c:'c1',s:'way',x:74,y:30,dx:-2.2,dy:1.6,secs:6*60,line:'Driving to Neha D., Four Bungalows',meta:'ETA 6 min',plate:'MH 02 FG 7710',car:'Grand i10'},
+    {n:'Anil Yadav',i:'AY',c:'c6',s:'late',x:62,y:58,dx:0,dy:0,secs:8*60,line:'Previous class ran over in traffic',meta:'8 min late, excused',plate:'MH 02 CV 3321',car:'Tiago'},
+    {n:'Deepak Shinde',i:'DS',c:'c4',s:'break',x:85,y:72,dx:0,dy:0,secs:22*60,line:'30 min break',meta:'22 min left',plate:'MH 47 BX 0912',car:'Amaze'},
+    {n:'Farah Khan',i:'FK',c:'c3',s:'idle',x:57,y:85,dx:0,dy:0,secs:45*60,line:'Free until 11:30',meta:'45 min gap',plate:'MH 02 EA 5520',car:'Tiago AMT'}
+  ];
+  const stLabel = {running:['st-running','In class'],way:['st-way','On the way'],late:['st-noshow','Late'],break:['st-break','Break'],idle:['st-idle','Free']};
+  let curFilter = 'all', activeIdx = 0;
+
+  // Build persistent pin nodes once so position updates slide smoothly
+  const pinsEl = document.getElementById('pins');
+  pinsEl.innerHTML = crew.map((c,k) => `
+    <div class="pin ${c.s}" style="left:${c.x}%;top:${c.y}%" data-pin="${k}" data-k="${k}">
+      <span class="tag"><span class="av sm ${c.c}" style="width:22px;height:22px;font-size:9px">${c.i}</span>${c.n.split(' ')[0]} <small>${c.meta}</small></span><span class="stem"></span><span class="base"></span>
+    </div>`).join('') + `<div class="homepin" style="left:56%;top:52%" title="Pickup: Four Bungalows"></div>`;
+
+  function draw(f){
+    curFilter = f;
+    crew.forEach((c,k) => {
+      const p = pinsEl.querySelector(`[data-pin="${k}"]`);
+      if (p) {
+        p.style.left = c.x + '%';
+        p.style.top = c.y + '%';
+        p.style.opacity = (f !== 'all' && c.s !== f) ? '0.25' : '1';
+      }
+    });
+    const list = crew.filter(c => f==='all' || c.s===f);
+    const dl = document.getElementById('dutyList');
+    if (!list.length) {
+      dl.innerHTML = `<div class="empty-state" style="margin:12px"><span class="ico"><i data-lucide="radar"></i></span><b>No instructors in this state</b><span class="small muted">Try switching back to all instructors on duty.</span><button class="btn btn-outline btn-sm" type="button" id="resetLiveFilter">Show all</button></div>`;
+      const rb = document.getElementById('resetLiveFilter');
+      if (rb) rb.onclick = () => { const allBtn = document.querySelector('[data-filter] [data-f="all"]'); if (allBtn) allBtn.click(); };
+      App.icons();
+      return;
+    }
+    dl.innerHTML = list.map(c => {
+      const k = crew.indexOf(c);
+      return `<div class="duty" data-k="${k}" tabindex="0">
+        <span class="av ${c.c}">${c.i}<span class="on"></span></span>
+        <div class="grow"><div class="row between"><b>${c.n}</b><span class="st ${stLabel[c.s][0]}">${stLabel[c.s][1]}</span></div>
+        <div class="small muted">${c.line}</div>
+        <div class="row between mt-8"><span class="plate"><span>${c.plate}</span></span><span class="small b">${c.meta}</span></div></div>
+      </div>`;}).join('');
+    App.icons();
+  }
+  draw('all');
+
+  function updateDrawer(c) {
+    document.getElementById('dName').textContent = c.n;
+    document.getElementById('dSub').textContent = c.line;
+    const av = document.getElementById('dAv'); av.textContent = c.i; av.className = 'av lg ' + c.c;
+    const pill = document.getElementById('dStatePill');
+    pill.className = 'st ' + stLabel[c.s][0];
+    pill.textContent = stLabel[c.s][1];
+    document.getElementById('dCar').innerHTML = `<span class="plate"><span>${c.plate}</span></span> ${c.car}`;
+    const m = String(Math.floor(c.secs/60)).padStart(2,'0'), s = String(c.secs%60).padStart(2,'0');
+    document.getElementById('dTimer').textContent = `${m}:${s}`;
+    document.getElementById('dBar').style.width = Math.min(100, Math.round((1 - c.secs / 1800) * 100)) + '%';
+    document.getElementById('dNoteLine').textContent = c.s === 'running' ? 'left of 30 minutes, started with learner’s OTP' : c.line;
+  }
+
+  document.querySelector('[data-filter]').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.f); });
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-k]');
+    if (!el) return;
+    activeIdx = +el.dataset.k;
+    const c = crew[activeIdx];
+    updateDrawer(c);
+    document.querySelectorAll('.duty').forEach(d => d.classList.toggle('sel', d.dataset.k === el.dataset.k));
+    App.open('classDrawer');
+  });
+
+  // Live timer & gentle sliding movement for active cars
+  let tickCount = 0;
+  setInterval(() => {
+    const c = crew[activeIdx];
+    if (c && c.secs > 0) {
+      c.secs--;
+      const m = String(Math.floor(c.secs/60)).padStart(2,'0'), s = String(c.secs%60).padStart(2,'0');
+      document.getElementById('dTimer').textContent = `${m}:${s}`;
+    }
+    tickCount++;
+    if (tickCount % 5 === 0 && !App.reducedMotion()) {
+      const step = tickCount % 10 === 0 ? 1 : -1;
+      crew.forEach((item, idx) => {
+        if (!item.dx && !item.dy) return;
+        const p = pinsEl.querySelector(`[data-pin="${idx}"]`);
+        if (p) {
+          p.style.left = (item.x + step * item.dx) + '%';
+          p.style.top = (item.y + step * item.dy) + '%';
+        }
+      });
+    }
+  }, 1000);
+  setTimeout(() => { const s = document.getElementById('liveSkel'); if (s) s.classList.add('done'); }, 280);
+</script>
+</body>
+</html>

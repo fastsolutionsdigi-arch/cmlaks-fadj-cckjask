@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTO registers | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .doc .line{display:grid;grid-template-columns:240px 1fr;gap:10px;padding:8px 0;border-bottom:1px dotted #C9CCC5;font-size:14.5px}
+  .doc .line span:last-child{font-weight:600}
+</style>
+</head>
+<body data-page="registers">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Form 14, 15 and 5</h1><p>Built from admissions and class records, so they’re ready for an RTO inspection without typing anything twice.</p></div>
+        <div class="actions">
+          <select class="select" style="width:auto" aria-label="Month"><option>December 2026</option><option>November 2026</option></select>
+          <button class="btn btn-outline" type="button" data-toast="Printing Form 14 for December"><i data-lucide="printer"></i>Print</button>
+          <button class="btn btn-primary" type="button" data-toast="Excel file downloaded: form14_dec_2026.xlsx"><i data-lucide="file-down"></i>Export</button>
+        </div>
+      </div>
+
+      <div class="tabs" data-tabs="regPanels" style="margin-bottom:18px">
+        <button class="tab active" type="button" data-tab="f14">Form 14, enrolment register</button>
+        <button class="tab" type="button" data-tab="f15">Form 15, daily driving hours</button>
+        <button class="tab" type="button" data-tab="f5">Form 5, completion certificate</button>
+      </div>
+
+      <div id="regPanels">
+        <div data-panel="f14" class="active">
+          <section class="card"><div class="card-b table-wrap">
+            <table class="table">
+              <thead><tr><th>Sl no.</th><th>Trainee</th><th>LL number</th><th>LL expiry</th><th>Enrolled</th><th>Completed</th><th>Test passed</th><th>DL number</th></tr></thead>
+              <tbody>
+                <tr><td>SL/14/0412</td><td><b>Kavya Iyer</b></td><td>MH02/0045122/2026</td><td>25 Apr 2027</td><td>24 Oct 2026</td><td class="faint">In training</td><td class="faint"></td><td class="faint"></td></tr>
+                <tr><td>SL/14/0409</td><td><b>Priya Nair</b></td><td>MH02/0043980/2026</td><td>2 Apr 2027</td><td>3 Oct 2026</td><td>10 Dec 2026</td><td class="faint">Batch pending</td><td class="faint"></td></tr>
+                <tr><td>SL/14/0401</td><td><b>Vikram Joshi</b></td><td>MH02/0041877/2026</td><td>14 Mar 2027</td><td>12 Sep 2026</td><td>28 Nov 2026</td><td>11 Dec 2026</td><td class="faint">Awaited</td></tr>
+                <tr><td>SL/14/0398</td><td><b>Siddharth Desai</b></td><td>MH02/0040113/2026</td><td>1 Mar 2027</td><td>2 Sep 2026</td><td>18 Nov 2026</td><td>2 Dec 2026</td><td class="faint">Awaited</td></tr>
+                <tr><td>SL/14/0391</td><td><b>Zoya Merchant</b></td><td>MH02/0038450/2026</td><td>9 Feb 2027</td><td>20 Aug 2026</td><td>30 Oct 2026</td><td>13 Nov 2026</td><td>MH02 2026 0048311</td></tr>
+              </tbody>
+            </table>
+          </div></section>
+        </div>
+
+        <div data-panel="f15">
+          <div class="row" style="margin-bottom:12px"><label class="small muted" for="tr">Trainee</label><select id="tr" class="select" style="width:260px"><option>Kavya Iyer (SL/14/0412)</option><option>Priya Nair (SL/14/0409)</option></select></div>
+          <section class="card"><div class="card-b table-wrap">
+            <table class="table">
+              <thead><tr><th>Date</th><th>Started (OTP)</th><th>Ended</th><th>Duration</th><th>Instructor</th><th>Car</th><th>Total so far</th></tr></thead>
+              <tbody>
+                <tr><td>12 Dec</td><td>7:31 am</td><td>8:01 am</td><td>30 min</td><td>Rajesh Pawar</td><td>MH 02 EK 4471</td><td>9 h 00 min</td></tr>
+                <tr><td>11 Dec</td><td>7:34 am</td><td>8:04 am</td><td>30 min</td><td>Rajesh Pawar</td><td>MH 02 EK 4471</td><td>8 h 30 min</td></tr>
+                <tr><td>9 Dec</td><td>7:30 am</td><td>8:00 am</td><td>30 min</td><td>Sunita More</td><td>MH 02 FG 7710</td><td>8 h 00 min</td></tr>
+                <tr><td>8 Dec</td><td>7:38 am</td><td>8:08 am</td><td>30 min</td><td>Rajesh Pawar</td><td>MH 02 EK 4471</td><td>7 h 30 min</td></tr>
+              </tbody>
+            </table>
+          </div></section>
+          <div class="note green mt-12"><i data-lucide="fingerprint"></i><span>Every row comes from a class started by the learner’s OTP and closed by their rating. Nobody types these hours.</span></div>
+        </div>
+
+        <div data-panel="f5">
+          <div class="doc">
+            <div class="xs muted" style="text-align:center">Form 5, sample layout</div>
+            <h3 class="mt-8">Driving certificate issued by a driving school</h3>
+            <p class="small muted" style="text-align:center;margin-top:4px">Sea Link Driving School, Andheri West, Mumbai 400053</p>
+            <div class="mt-24">
+              <div class="line"><span>Name of trainee</span><span>Priya Nair</span></div>
+              <div class="line"><span>Enrolment serial (Form 14)</span><span>SL/14/0409</span></div>
+              <div class="line"><span>Learner’s licence number</span><span>MH02/0043980/2026</span></div>
+              <div class="line"><span>Course</span><span>Light motor vehicle, 30 classes of 30 minutes</span></div>
+              <div class="line"><span>Training period</span><span>3 Oct 2026 to 10 Dec 2026</span></div>
+              <div class="line"><span>Total driving hours</span><span>15 h 00 min (from Form 15)</span></div>
+            </div>
+            <div class="row between mt-32 small"><span>Date: 14 Dec 2026</span><span style="text-align:center">______________________<br>Signature of the head of school</span></div>
+          </div>
+          <div class="row mt-16" style="justify-content:center"><button class="btn btn-primary" type="button" data-toast="Form 5 PDF generated for Priya Nair"><i data-lucide="file-down"></i>Download PDF</button></div>
+        </div>
+      </div>
+      <div class="note yellow mt-16"><i data-lucide="triangle-alert"></i><span>RTO rules change often. Confirm the current Mumbai RTO checklist before launch.</span></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

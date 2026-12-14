@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rules and settings | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  .set-row{display:grid;grid-template-columns:minmax(0,1fr) 220px 90px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-2)}
+  .set-row:last-child{border-bottom:0}
+  .set-row .who{font-size:12px;color:var(--faint);text-align:right}
+  .fixed{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+  .weights{display:grid;grid-template-columns:120px 1fr 52px;gap:12px;align-items:center}
+  .matrix td,.matrix th{text-align:center}
+  .matrix td:first-child,.matrix th:first-child{text-align:left}
+  @media (max-width:720px){.set-row{grid-template-columns:minmax(0,1fr)}.set-row > *{min-width:0;max-width:100%}.set-row .who{text-align:left}.weights{grid-template-columns:92px minmax(0,1fr) 48px;gap:8px}}
+</style>
+</head>
+<body data-page="settings">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Rules and settings</h1><p>Rules marked fixed protect the class record and can’t be changed by anyone.</p></div>
+        <div class="actions owner-only"><button class="btn btn-primary" type="button" data-toast="Settings saved. New rules apply from tomorrow"><i data-lucide="save"></i>Save changes</button></div>
+      </div>
+      <div class="note yellow admin-only" style="margin-bottom:16px"><i data-lucide="lock"></i><span>Only the owner can change prices and rules. You can see them here.</span></div>
+
+      <div class="grid g-main">
+        <div class="stack s16">
+          <section class="card owner-edit">
+            <div class="card-h"><h3>Classes</h3></div>
+            <div class="card-b">
+              <div class="set-row"><div><b>Class length</b><div class="small muted">Timer starts when the OTP is entered</div></div><select class="select"><option>30 minutes</option><option>45 minutes</option><option>60 minutes</option></select><span class="who">Owner</span></div>
+              <div class="set-row"><div><b>Classes per learner per day</b></div><select class="select"><option>1</option><option>2</option></select><span class="who">Owner</span></div>
+              <div class="set-row"><div><b>Reschedule or cancel cutoff</b><div class="small muted">After this, a cancelled class counts as used</div></div><select class="select"><option>3 hours before</option><option>6 hours before</option><option>12 hours before</option></select><span class="who">Owner</span></div>
+              <div class="set-row"><div><b>No-show wait</b></div><select class="select"><option>10 minutes</option><option>15 minutes</option></select><span class="who">Owner</span></div>
+              <div class="set-row"><div><b>Reminder</b><div class="small muted">Classes before 7 am get it at 9 pm the night before</div></div><select class="select"><option>1 hour before</option><option>2 hours before</option></select><span class="who">Owner</span></div>
+              <div class="set-row"><div><b>Break length</b></div><div class="row" data-chips><span class="chip on">30 min</span><span class="chip on">60 min</span></div><span class="who">Owner</span></div>
+              <div class="set-row"><div><b>“Got it” window for instructors</b></div><select class="select"><option>5 minutes</option><option>10 minutes</option></select><span class="who">Owner</span></div>
+              <div class="set-row"><div><b>Free-slot offer window</b><div class="small muted">Then the offer moves to the next learner</div></div><select class="select"><option>15 minutes</option><option>30 minutes</option></select><span class="who">Admin</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-h"><h3>Fixed rules</h3><span class="badge"><i data-lucide="lock"></i>Can’t be changed</span></div>
+            <div class="card-b">
+              <div class="set-row"><div><b>Class OTP</b><div class="small muted">4 digits, valid 5 minutes, works within about 150 m of the pickup</div></div><span class="fixed"><i data-lucide="lock"></i>Fixed</span><span></span></div>
+              <div class="set-row"><div><b>Auto-end</b><div class="small muted">5 minutes after time, flagged for the admin</div></div><span class="fixed"><i data-lucide="lock"></i>Fixed</span><span></span></div>
+              <div class="set-row"><div><b>Driver location shown to learner</b><div class="small muted">From 15 minutes before the class until the OTP</div></div><span class="fixed"><i data-lucide="lock"></i>Fixed</span><span></span></div>
+              <div class="set-row"><div><b>Test eligibility</b><div class="small muted">All classes done, LL inside its window, documents complete, fees paid</div></div><span class="fixed"><i data-lucide="lock"></i>Fixed</span><span></span></div>
+            </div>
+          </section>
+
+          <section class="card owner-only">
+            <div class="card-h"><h3>Packages and prices</h3><button class="btn btn-outline btn-sm" type="button" data-toast="New package form opened"><i data-lucide="plus"></i>Add package</button></div>
+            <div class="card-b table-wrap">
+              <table class="table"><thead><tr><th>Package</th><th>Classes</th><th class="r">Price</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><b>Car, manual</b></td><td>30</td><td class="r"><input class="input" style="width:110px;height:34px;text-align:right" value="₹9,500" aria-label="Price"></td><td class="r"><span class="badge green">Most picked</span></td></tr>
+                  <tr><td><b>Car, automatic</b></td><td>21</td><td class="r"><input class="input" style="width:110px;height:34px;text-align:right" value="₹8,200" aria-label="Price"></td><td></td></tr>
+                  <tr><td><b>Scooter</b></td><td>15</td><td class="r"><input class="input" style="width:110px;height:34px;text-align:right" value="₹4,500" aria-label="Price"></td><td></td></tr>
+                  <tr><td><b>Extra practice after a failed test</b></td><td>5</td><td class="r"><input class="input" style="width:110px;height:34px;text-align:right" value="₹1,500" aria-label="Price"></td><td></td></tr>
+                </tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <div class="stack s16">
+          <section class="card owner-edit">
+            <div class="card-h"><div><h3>Score weights</h3><div class="sub">Must add up to 100</div></div><span class="badge green" id="wTotal">100</span></div>
+            <div class="card-b stack">
+              <div class="weights"><span class="small">On time</span><input type="range" min="0" max="100" value="40" data-w aria-label="On time weight"><b class="num" data-wv>40%</b></div>
+              <div class="weights"><span class="small">Stars</span><input type="range" min="0" max="100" value="40" data-w aria-label="Stars weight"><b class="num" data-wv>40%</b></div>
+              <div class="weights"><span class="small">Completed</span><input type="range" min="0" max="100" value="20" data-w aria-label="Completed weight"><b class="num" data-wv>20%</b></div>
+              <div class="error-state hide" id="wErr" style="padding:10px 12px;text-align:left;flex-direction:row;justify-content:flex-start"><i data-lucide="triangle-alert"></i><span class="small b" id="wErrMsg">Weights must add up to 100%. Adjust sliders before saving.</span></div>
+              <div class="note"><i data-lucide="info"></i><span>Break overruns, duty hours and fill rate are tracked but not scored.</span></div>
+            </div>
+          </section>
+
+          <section class="card owner-only">
+            <div class="card-h"><h3>Admin logins</h3><button class="btn btn-outline btn-sm" type="button" data-toast="Invite sent by SMS"><i data-lucide="plus"></i>Add</button></div>
+            <div class="card-b list">
+              <div class="list-row"><span class="av c1">PS</span><span class="grow"><span class="title">Pooja Shetty</span><br><span class="sub">+91 98•••• 2231, Andheri West</span></span><span class="badge green">Active</span></div>
+              <div class="list-row"><span class="av c3">RN</span><span class="grow"><span class="title">Ravi Nair</span><br><span class="sub">+91 99•••• 8104, Borivali</span></span><span class="badge green">Active</span></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+          <section class="card mt-16">
+            <div class="card-h"><h3>Who gets told what</h3></div>
+            <div class="card-b table-wrap">
+              <table class="table matrix small"><thead><tr><th>When</th><th>Learner</th><th>Instructor</th><th>Admin</th><th>Owner</th></tr></thead>
+                <tbody>
+                  <tr><td>1 hour before</td><td>✓</td><td></td><td></td><td></td></tr>
+                  <tr><td>Driver late</td><td>✓</td><td></td><td>✓</td><td></td></tr>
+                  <tr><td>Learner cancels</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+                  <tr><td>Free slot filled</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+                  <tr><td>No-show</td><td>✓</td><td></td><td>✓</td><td></td></tr>
+                  <tr><td>1 or 2 stars</td><td></td><td></td><td>✓</td><td>✓</td></tr>
+                  <tr><td>LL deadline close</td><td></td><td></td><td>✓</td><td></td></tr>
+                  <tr><td>End of day</td><td></td><td></td><td></td><td>✓</td></tr>
+                </tbody></table>
+            </div>
+          </section>
+    </main>
+  </div>
+</div>
+<script>
+  const ws = [...document.querySelectorAll('[data-w]')], vs = [...document.querySelectorAll('[data-wv]')], tot = document.getElementById('wTotal'), wErr = document.getElementById('wErr'), wErrMsg = document.getElementById('wErrMsg');
+  ws.forEach(w => w.addEventListener('input', () => {
+    const sum = ws.reduce((a,x) => a + +x.value, 0);
+    ws.forEach((x,k) => vs[k].textContent = x.value + '%');
+    tot.textContent = sum; tot.className = 'badge ' + (sum === 100 ? 'green' : 'red');
+    wErr.classList.toggle('hide', sum === 100);
+    if (sum !== 100) wErrMsg.textContent = `Weights add up to ${sum}%. Adjust by ${sum > 100 ? '-' + (sum - 100) : '+' + (100 - sum)}% to reach 100%.`;
+  }));
+</script>
+</body>
+</html>

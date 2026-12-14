@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One class, start to finish | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<style>
+  body{background:var(--canvas)}
+  .flow-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;max-width:1500px;margin:0 auto;flex-wrap:wrap}
+  .flow-head{max-width:1500px;margin:0 auto;padding:0 28px}
+  .flow-head h1{font-size:30px;letter-spacing:-.035em}
+  .who{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;font-weight:600}
+  .ph-body{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .ph-body.dark{background:var(--asphalt);color:#fff}
+  .ph-pad{padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .ph-map{height:340px;flex:none;position:relative;background:#ECEEE8}
+  .ph-map svg{width:100%;height:100%;display:block}
+  .center{text-align:center}
+  .otp-entry{display:flex;gap:8px;justify-content:center}
+  .otp-entry span{width:54px;height:64px;border-radius:var(--r-md);background:var(--paper);border:2px solid var(--line);display:grid;place-items:center;font-size:30px;font-weight:700;transition:border-color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out),transform var(--dur-2) var(--ease-spring)}
+  .otp-entry span.f{border-color:var(--green);transform:scale(1.03)}
+  .otp-entry.ok span{background:var(--green-soft);border-color:var(--green);color:var(--green);transform:scale(1.05)}
+  .otp-entry.bad span{background:var(--red-soft);border-color:var(--red);color:var(--red);animation:shake var(--dur-3) var(--ease-in-out)}
+  @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}85%{transform:translateX(3px)}100%{transform:none}}
+  .keypad button{height:50px;font-size:22px}
+  .ctrl{display:flex;gap:8px;align-items:center}
+  .mid{min-width:0;width:100%}
+  .mid .card + .card{margin-top:16px}
+  .rule{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);background:var(--yellow-soft);font-size:13.5px}
+  .rule .lucide{color:var(--yellow-ink);flex:none;margin-top:1px}
+  @media (max-width:1280px){.flow{grid-template-columns:1fr 1fr}.flow .mid{grid-column:1 / -1;order:3}}
+  @media (max-width:860px){.flow{grid-template-columns:1fr}.flow .phone{margin:0 auto}}
+  @media (max-width:480px){.flow > div{max-width:100%;min-width:0;display:flex;flex-direction:column;align-items:center}.flow .mid{display:block}.flow .phone{zoom:.84;transform:none;margin-bottom:0}}
+</style>
+</head>
+<body>
+<div class="flow-top">
+  <a class="brand" href="../index.html" style="padding:0"><span class="brand-mark"></span><span class="brand-name">Lane</span></a>
+  <div class="row wrap">
+    <a class="btn btn-ghost btn-sm" href="student-app.html">Student app</a>
+    <a class="btn btn-ghost btn-sm" href="instructor-app.html">Instructor app</a>
+    <a class="btn btn-outline btn-sm" href="../web/live-board.html"><i data-lucide="map"></i>Owner’s live board</a>
+  </div>
+</div>
+<div class="flow-head">
+  <h1>One class, start to finish</h1>
+  <p class="muted mt-8" style="max-width:70ch">Kavya’s 7:30 am class with Rajesh, on both phones at once. The middle column is the record the school keeps. It fills itself in, and nobody can type into it.</p>
+  <div class="flow-road-bar mt-16">
+    <div class="flow-road-track" aria-hidden="true">
+      <div class="flow-road-fill" id="roadFill" style="width:7%"></div>
+      <div class="flow-road-car" id="roadCar" style="left:7%"><i data-lucide="car-front"></i></div>
+    </div>
+    <div class="flow-steps" id="steps"></div>
+  </div>
+  <div class="row between mt-12 wrap">
+    <div class="ctrl">
+      <button class="btn btn-outline btn-icon" type="button" id="prev" aria-label="Previous step"><i data-lucide="chevron-left"></i></button>
+      <button class="btn btn-primary" type="button" id="play"><i data-lucide="play"></i><span>Play</span></button>
+      <button class="btn btn-outline btn-icon" type="button" id="next" aria-label="Next step"><i data-lucide="chevron-right"></i></button>
+    </div>
+    <span class="small muted" id="stepHint"></span>
+  </div>
+</div>
+
+<div class="flow">
+  <div>
+    <div class="who"><span class="av sm c1">KI</span>Kavya, learner</div>
+    <div class="phone"><div class="phone-screen"><div class="statusbar" id="sbS"><span id="clkS">6:30</span><span class="si"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="ph-body" id="S"></div><div class="homebar" id="hbS"></div></div></div>
+  </div>
+
+  <div class="mid">
+    <section class="card">
+      <div class="card-h"><div><h3>Class record</h3><div class="sub">Class 19 of 30, Kavya Iyer</div></div><span class="badge" id="recState">Scheduled</span></div>
+      <div class="card-b record" id="rec">
+        <div class="kv"><span>Scheduled</span><span class="v">7:30 am, Lokhandwala</span></div>
+        <div class="kv"><span>Instructor</span><span class="v">Rajesh Pawar, MH 02 EK 4471</span></div>
+        <div class="kv"><span>Reminder</span><span class="v empty" data-k="rem">Not sent yet</span></div>
+        <div class="kv"><span>Trip started</span><span class="v empty" data-k="trip">Not yet</span></div>
+        <div class="kv"><span>Arrived</span><span class="v empty" data-k="arr">Not yet</span></div>
+        <div class="kv"><span>OTP start</span><span class="v empty" data-k="otp">Not yet</span></div>
+        <div class="kv"><span>Ended</span><span class="v empty" data-k="end">Not yet</span></div>
+        <div class="kv"><span>Rating</span><span class="v empty" data-k="rate">Not yet</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-h"><h3>What the system did</h3></div>
+      <div class="card-b"><div class="log" id="log"></div></div>
+    </section>
+    <div class="rule mt-16" id="rule"><i data-lucide="scale"></i><span></span></div>
+  </div>
+
+  <div>
+    <div class="who"><span class="av sm c2">RP</span>Rajesh, instructor</div>
+    <div class="phone"><div class="phone-screen"><div class="statusbar" id="sbI"><span id="clkI">6:30</span><span class="si"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="ph-body" id="I"></div><div class="homebar" id="hbI"></div></div></div>
+  </div>
+</div>
+
+<script>
+const MAP = `<svg viewBox="0 0 360 340" preserveAspectRatio="xMidYMid slice"><rect width="360" height="340" fill="#ECEEE8"/><path d="M0 0 H50 C40 90 66 170 48 240 C36 300 58 330 46 340 H0Z" fill="#CADCE4"/><rect x="190" y="150" width="100" height="70" rx="12" fill="#D3E5CE"/><g stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"><path d="M100 0 V340"/><path d="M300 0 V340"/><path d="M60 120 H360"/><path d="M56 250 H360"/></g>
+<path class="route-path" d="M300 330 V250 H190 Q170 250 170 230 V120 H120 Q100 120 100 100 V50" fill="none" stroke="#0F5A3A" stroke-width="6" opacity=".25" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="route-done" d="M300 330 V250 H190 Q170 250 170 230 V120 H120 Q100 120 100 100 V50" fill="none" stroke="#0F5A3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(100 50)"><circle r="20" fill="#0F5A3A" class="pickup-pulse"/><circle r="9" fill="#0F5A3A" stroke="#fff" stroke-width="4"/></g>
+<g class="route-car" transform="translate(300 330)"><circle r="17" fill="#1F2623" stroke="#fff" stroke-width="3"/><rect x="-5" y="-8" width="10" height="16" rx="3" fill="#F5C02B"/><rect x="-3.5" y="-4" width="7" height="4" rx="1" fill="#1F2623"/></g></svg>`;
+const DRV = `<div class="p-card drv"><span class="av c2 lg">RP</span><div class="grow"><b>Rajesh</b><div class="small muted">★ 4.8, Swift Dzire</div></div><span class="plate"><span>MH 02 EK 4471</span></span></div>`;
+const LRN = `<div class="p-card drv"><span class="av c1 lg">KI</span><div class="grow"><b>Kavya Iyer</b><div class="small muted">Gate 2, near the garden</div></div></div>`;
+
+const steps = [
+  { t:'6:30', name:'Reminder', hint:'One hour before, Kavya gets a WhatsApp reminder. She replies 1 to confirm.',
+    rule:'Classes before 7 am get their reminder at 9 pm the night before.',
+    S:`<div class="wa"><div class="small muted center" style="margin:6px 0">Sea Link Driving School</div><div class="wa-msg">Hi Kavya, your class 19 is today at <b>7:30 am</b> with Rajesh (MH 02 EK 4471). Reply 1 to confirm or 2 to reschedule.<time>6:30 am</time></div><div class="wa-msg me">1<time>6:32 am</time></div><div class="wa-msg">Confirmed. You’ll see Rajesh on the map from 7:15.<time>6:32 am</time></div></div>`,
+    I:`<div class="ph-pad"><div class="small muted">Good morning</div><h2 style="font-size:26px">Rajesh</h2><div class="ia-hero"><div class="small" style="opacity:.75">Next class</div><div class="big-num mt-8" style="font-size:48px">7:30</div><div class="mt-8"><b>Kavya Iyer</b> <span class="badge green" style="margin-left:6px">Confirmed</span></div></div><div class="note"><i data-lucide="message-circle"></i><span>Kavya confirmed at 6:32 am.</span></div></div>`,
+    rec:{rem:'Sent 6:30 am, confirmed 6:32'}, log:[['6:30','Reminder sent to Kavya on WhatsApp'],['6:32','Kavya replied 1. Class confirmed','good']] },
+
+  { t:'7:15', name:'On the way', hint:'15 minutes before, Rajesh taps Start trip. Kavya’s map turns on and shows the car coming.',
+    rule:'The car shows on the learner’s map only from 15 minutes before the class until the OTP.',
+    S:`<div class="ph-map" data-map>${MAP}</div><div class="ph-pad"><div class="row between"><div><div class="small muted">Rajesh is on the way</div><b style="font-size:24px" data-eta>Arriving in 9 min</b></div><span class="badge green">On time</span></div>${DRV}</div>`,
+    I:`<div class="ph-map" data-map>${MAP}</div><div class="ph-pad"><div class="row between"><div><div class="small muted">To pickup</div><b style="font-size:24px" data-eta>9 min</b></div><span class="badge green">On time</span></div>${LRN}</div>`,
+    rec:{trip:'7:15 am, 3.1 km away'}, log:[['7:15','Rajesh started the trip'],['7:15','Live map opened on Kavya’s phone']], drive:true },
+
+  { t:'7:29', name:'Arrived', hint:'Rajesh reaches the pickup. Kavya’s phone now shows her 4-digit OTP.',
+    rule:'The OTP is valid for 5 minutes and works only within about 150 m of the pickup.',
+    S:`<div class="ph-pad center" style="padding-top:28px"><span class="badge green"><i data-lucide="map-pin"></i>Rajesh is here, 38 m away</span><p class="muted mt-8">Tell Rajesh this code to start your class</p><div class="otp big"><span>4</span><span>8</span><span>2</span><span>7</span></div><p class="small muted">Expires in <b data-exp>5:00</b></p>${DRV}</div>`,
+    I:`<div class="ph-pad center" style="padding-top:28px"><span class="badge green"><i data-lucide="map-pin"></i>At pickup, 38 m</span><h3 class="mt-8">Ask Kavya for her OTP</h3>${LRN}<p class="small muted">Waiting time starts now. No-show unlocks at 7:39.</p></div>`,
+    rec:{arr:'7:29 am, 38 m from pickup'}, log:[['7:29','Rajesh arrived, 38 m from pickup'],['7:29','OTP 4827 shown to Kavya']], exp:true },
+
+  { t:'7:31', name:'OTP start', hint:'Type 4827 on Rajesh’s keypad, or press Next. Try a wrong code to see what happens.',
+    rule:'The 30-minute timer starts when the OTP is typed, not at the booked time. A late instructor still owes the full class.',
+    S:`<div class="ph-pad center" style="padding-top:28px"><span class="badge green"><i data-lucide="map-pin"></i>Rajesh is here</span><p class="muted mt-8">Your code</p><div class="otp big"><span>4</span><span>8</span><span>2</span><span>7</span></div><p class="small muted">Read it out to Rajesh</p></div>`,
+    I:`<div class="ph-pad center" style="padding-top:20px"><h3>Ask Kavya for her OTP</h3><div class="otp-entry" data-otp><span></span><span></span><span></span><span></span></div><p class="small muted" data-msg>4 digits from Kavya’s phone</p><div class="keypad" data-keypad><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><span></span><button type="button">0</button><button type="button" data-k="del" aria-label="Delete"><i data-lucide="delete"></i></button></div></div>`,
+    rec:{otp:'7:31 am, 4827 typed at 38 m'}, log:[['7:31','OTP matched. Class started','good']], otp:true, hold:true },
+
+  { t:'7:31', name:'Running', hint:'Both phones show the same timer. Rajesh’s phone blocks pop-ups and calls during the class.',
+    rule:'If nobody ends the class, it closes itself 5 minutes after time and is flagged for the admin.',
+    S:`<div class="ph-pad center" style="padding-top:24px"><span class="badge" style="background:rgba(47,163,107,.2);color:#7FD8A9"><span class="dot pulse"></span>Class 19 running</span><div class="timer-ring mt-16" data-ring><div><div class="big-num" data-left>30:00</div><div class="small" style="opacity:.6">left</div></div></div><p class="small" style="opacity:.6">Map hidden during class</p></div>`,
+    I:`<div class="ph-pad center" style="padding-top:24px"><span class="badge" style="background:rgba(47,163,107,.2);color:#7FD8A9"><span class="dot pulse"></span>Class running</span><div class="timer-ring mt-16" data-ring><div><div class="big-num" data-left>30:00</div><div class="small" style="opacity:.6">Kavya Iyer</div></div></div><div class="row" style="justify-content:center;gap:6px;opacity:.7"><i data-lucide="bell-off" style="width:16px;height:16px"></i><span class="small">Notifications paused</span></div></div>`,
+    dark:true, timer:true, log:[['7:31','Timer running on both phones']] },
+
+  { t:'8:01', name:'End', hint:'At 30 minutes Rajesh slides to end. Start and end times go into Form 15 on their own.',
+    rule:'Form 15 driving hours come straight from these OTP start and end times.',
+    S:`<div class="ph-pad center" style="padding-top:40px"><div style="width:80px;height:80px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto"><i data-lucide="check" style="width:40px;height:40px"></i></div><h3>Class 19 done</h3><p class="muted">7:31 to 8:01 am, 30 minutes</p><div class="bar"><i style="width:63%"></i></div><p class="small muted">19 of 30 classes</p></div>`,
+    I:`<div class="ph-pad center" style="padding-top:40px"><div style="width:80px;height:80px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto"><i data-lucide="check" style="width:40px;height:40px"></i></div><h3>Class saved</h3><p class="muted">Waiting for Kavya’s rating</p><button class="big-cta" type="button">Go to next class</button></div>`,
+    rec:{end:'8:01 am, 30 min'}, log:[['8:01','Rajesh ended the class'],['8:01','Added 30 min to Kavya’s Form 15','good']] },
+
+  { t:'8:02', name:'Rating', hint:'Tap a star on Kavya’s phone. Pick 1 or 2 stars to see the complaint path.',
+    rule:'1 or 2 stars asks for a reason and goes straight to the owner and admin. Rajesh never sees who gave it.',
+    S:`<div class="ph-pad center" style="padding-top:30px"><span class="av c2 xl" style="margin:0 auto">RP</span><h3>How was your class with Rajesh?</h3><div class="star-pick" data-stars><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div><div class="low-panel" data-low aria-hidden="true"><div><div class="p-card" style="text-align:left"><b class="small">What went wrong?</b><div class="row wrap mt-8" style="gap:6px"><span class="chip">Late</span><span class="chip">Rude</span><span class="chip">Asked for money</span><span class="chip">Car not safe</span><span class="chip">Class cut short</span></div></div></div></div><p class="small muted mt-8" data-thanks aria-live="polite"></p></div>`,
+    I:`<div class="ph-pad center" style="padding-top:40px"><h3>Next: 8:15</h3><p class="muted">Harsh Gupta, Four Bungalows</p><button class="big-cta" type="button"><i data-lucide="navigation"></i>Start trip</button><p class="small muted" data-irate>Rating pending</p></div>`,
+    rate:true, hold:true, log:[['8:02','Rating request shown to Kavya']] }
+];
+
+const $ = s => document.querySelector(s);
+let cur = -1, timers = [], playing = false, playT;
+const stop = () => { timers.forEach(t => t && t.stop ? t.stop() : clearInterval(t)); timers = []; };
+const logEl = $('#log');
+function log(time, text, cls, animate = true) {
+  const d = document.createElement('div');
+  d.className = 'log-item ' + (cls||'');
+  if (!animate) d.style.animation = 'none';
+  d.innerHTML = `<time>${time}</time><span>${text}</span>`;
+  logEl.prepend(d);
+}
+function setRec(k, v) {
+  const el = $(`#rec [data-k="${k}"]`);
+  el.textContent = v; el.classList.remove('empty','flash'); void el.offsetWidth; el.classList.add('flash');
+  const kv = el.closest('.kv');
+  if (kv) { kv.classList.remove('row-flash'); void kv.offsetWidth; kv.classList.add('row-flash'); }
+}
+
+function render(i) {
+  stop(); cur = i; const s = steps[i];
+  // rebuild the record and log up to this step
+  document.querySelectorAll('#rec [data-k]').forEach(el => { el.classList.add('empty'); el.textContent = 'Not yet'; });
+  document.querySelectorAll('#rec .kv').forEach(kv => kv.classList.remove('row-flash'));
+  logEl.innerHTML = '';
+  for (let k = 0; k <= i; k++) {
+    if (steps[k].rec && !(k === i && steps[k].otp)) Object.entries(steps[k].rec).forEach(([a,b]) => k === i ? setRec(a,b) : ($(`#rec [data-k="${a}"]`).textContent = b, $(`#rec [data-k="${a}"]`).classList.remove('empty')));
+    if (!(k === i && steps[k].otp)) steps[k].log.forEach(l => log(l[0], l[1], l[2], k === i));
+  }
+  const pct = ((i + 0.5) / steps.length * 100).toFixed(2) + '%';
+  const fill = $('#roadFill'), car = $('#roadCar');
+  if (fill) fill.style.width = pct;
+  if (car) car.style.left = pct;
+  $('#recState').textContent = i < 3 ? 'Scheduled' : i === 3 ? 'Waiting for OTP' : i === 4 ? 'Running' : 'Completed';
+  $('#recState').className = 'badge ' + (i === 4 ? 'green' : i > 4 ? 'blue' : '');
+  $('#S').innerHTML = s.S; $('#I').innerHTML = s.I;
+  ['S','I'].forEach(p => { $('#' + p).classList.toggle('dark', !!s.dark); $('#sb' + p).classList.toggle('light', !!s.dark); $('#hb' + p).classList.toggle('light', !!s.dark); $('#clk' + p).textContent = s.t; });
+  $('#stepHint').textContent = s.hint; $('#rule span').textContent = s.rule;
+  document.querySelectorAll('.flow-step').forEach((b,k) => b.className = 'flow-step' + (k < i ? ' done' : k === i ? ' now' : ''));
+  App.icons();
+
+  if (s.drive) document.querySelectorAll('[data-map] svg').forEach((svg, k) => {
+    const eta = svg.closest('.ph-body').querySelector('[data-eta]');
+    timers.push(App.drive(svg, { duration: 7000, onProgress: p => { const m = Math.max(0, Math.ceil(9*(1-p))); eta.textContent = k === 0 ? (m ? `Arriving in ${m} min` : 'Rajesh has arrived') : m + ' min'; } }));
+  });
+  if (s.exp) { let x = 300; const el = $('#S [data-exp]'); timers.push(setInterval(() => { x--; el.textContent = `${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`; }, 1000)); }
+  if (s.timer) document.querySelectorAll('[data-ring]').forEach(r => { let x = 1800; const el = r.querySelector('[data-left]'); timers.push(setInterval(() => { x = Math.max(0, x - 15); el.textContent = `${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`; r.style.setProperty('--p', x/18); }, 100)); });
+  if (s.otp) wireOtp();
+  if (s.rate) wireRate();
+}
+
+function wireOtp() {
+  const box = $('#I [data-otp]'), cells = [...box.children], msg = $('#I [data-msg]'); let v = '';
+  const paint = () => cells.forEach((c,k) => { c.textContent = v[k] || ''; c.classList.toggle('f', !!v[k]); });
+  const kp = $('#I [data-keypad]');
+  kp.addEventListener('pointerdown', e => { const k = e.target.closest('button'); if (k) k.classList.add('pressed'); });
+  kp.addEventListener('pointerup', () => kp.querySelectorAll('button.pressed').forEach(b => b.classList.remove('pressed')));
+  kp.addEventListener('click', e => {
+    const k = e.target.closest('button'); if (!k) return;
+    if (k.dataset.k === 'del') { v = v.slice(0,-1); box.className = 'otp-entry'; return paint(); }
+    if (v.length >= 4) return; v += k.textContent.trim(); paint();
+    if (v.length < 4) return;
+    if (v === '4827') { box.className = 'otp-entry ok'; msg.textContent = 'Correct. Starting class'; setRec('otp', steps[3].rec.otp); log('7:31','OTP matched. Class started','good'); setTimeout(() => go(4), 900); }
+    else { box.className = 'otp-entry bad'; msg.textContent = 'Wrong code. Ask Kavya again.'; log('7:30',`Wrong OTP ${v} typed. Class not started`,'alert'); setTimeout(() => { v = ''; box.className = 'otp-entry'; paint(); }, 900); }
+  });
+  autoType = () => { let k = 0; const t = setInterval(() => { const d = '4827'[k++]; [...document.querySelectorAll('#I [data-keypad] button')].find(b => b.textContent.trim() === d).click(); if (k === 4) clearInterval(t); }, 260); timers.push(t); };
+}
+let autoType = null;
+
+function wireRate() {
+  const stars = $('#S [data-stars]');
+  stars.addEventListener('mouseover', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const all = [...stars.children], n = all.indexOf(b) + 1;
+    all.forEach((x,k) => x.classList.toggle('hov', k < n));
+  });
+  stars.addEventListener('mouseout', () => [...stars.children].forEach(x => x.classList.remove('hov')));
+  stars.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const all = [...b.parentElement.children], n = all.indexOf(b) + 1;
+    all.forEach((x,k) => { x.classList.toggle('on', k < n); x.classList.remove('hov'); });
+    const low = $('#S [data-low]');
+    low.classList.toggle('open', n <= 2);
+    low.setAttribute('aria-hidden', n > 2 ? 'true' : 'false');
+    setRec('rate', '★'.repeat(n) + (n <= 2 ? ', sent to owner and admin' : ''));
+    $('#S [data-thanks]').textContent = n <= 2 ? 'Tap what went wrong. Only the owner and admin see this.' : 'Thanks. Class 19 is closed.';
+    $('#I [data-irate]').textContent = n <= 2 ? 'Rating received' : `Kavya rated ${n} stars`;
+    if (n <= 2) { log('8:02', `Kavya rated ${n} star${n>1?'s':''}. Alert sent to owner and admin`, 'alert'); $('#recState').textContent = 'Needs review'; $('#recState').className = 'badge red'; }
+    else { log('8:02', `Kavya rated ${n} stars. Class closed`, 'good'); $('#recState').textContent = 'Closed'; $('#recState').className = 'badge green'; }
+  });
+}
+
+function go(i) { if (i < 0 || i >= steps.length) return; render(i); if (playing) schedule(); }
+function schedule() {
+  clearTimeout(playT);
+  const s = steps[cur];
+  if (cur === steps.length - 1) { setTimeout(() => { const st = $('#S [data-stars] button:nth-child(5)'); if (st) st.click(); }, 1500); return setPlaying(false); }
+  if (s.otp) { setTimeout(() => autoType && autoType(), 1200); return; }
+  playT = setTimeout(() => go(cur + 1), s.drive ? 7800 : 4200);
+}
+function setPlaying(p) { playing = p; $('#play').innerHTML = p ? '<i data-lucide="pause"></i><span>Pause</span>' : '<i data-lucide="play"></i><span>Play</span>'; App.icons(); if (!p) clearTimeout(playT); }
+
+$('#steps').innerHTML = steps.map((s,k) => `<button class="flow-step" type="button" data-step="${k}"><small>${s.t} am</small><b>${s.name}</b></button>`).join('');
+$('#steps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) { setPlaying(false); go(+b.dataset.step); } });
+$('#prev').onclick = () => { setPlaying(false); go(cur - 1); };
+$('#next').onclick = () => { setPlaying(false); if (steps[cur].otp && autoType) return autoType(); go(cur + 1); };
+$('#play').onclick = () => { if (playing) return setPlaying(false); if (cur === steps.length - 1) render(0); setPlaying(true); schedule(); };
+render(0);
+</script>
+</body>
+</html>

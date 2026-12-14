@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructor app | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/phone.js"></script>
+<style>
+  .phone [data-i]{font-family:inherit}
+  body.lang-mr .phone, body.lang-hi .phone{font-family:"Hind","Geist",sans-serif}
+  body.lang-mr .slide-btn, body.lang-hi .slide-btn{font-size:14.5px;padding-left:66px;padding-right:20px}
+  body.lang-mr .big-cta, body.lang-hi .big-cta{font-size:16.5px}
+  .s-dark{background:var(--asphalt);color:#fff}
+  .carpick{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border-radius:var(--r-lg);border:2px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;width:100%;transition:border-color var(--dur-2) var(--ease-out),background var(--dur-2) var(--ease-out)}
+  .carpick.on{border-color:var(--green);background:var(--green-soft)}
+  .carpick[disabled]{opacity:.55;cursor:not-allowed;background:var(--tint)}
+  .carpick + .carpick{margin-top:8px}
+  .otp-entry{display:flex;gap:10px;justify-content:center}
+  .otp-entry span{width:60px;height:72px;border-radius:var(--r-lg);background:var(--paper);border:2px solid var(--line);display:grid;place-items:center;font-size:34px;font-weight:700;transition:border-color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out),transform var(--dur-2) var(--ease-spring)}
+  .otp-entry span.f{border-color:var(--green);transform:scale(1.03)}
+  .otp-entry.ok span{border-color:var(--green);background:var(--green-soft);color:var(--green);transform:scale(1.05)}
+  .otp-entry.bad span{border-color:var(--red);background:var(--red-soft);color:var(--red);animation:shake var(--dur-3) var(--ease-in-out)}
+  @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}85%{transform:translateX(3px)}100%{transform:none}}
+  .keypad button{font-size:24px;min-height:58px}
+  .score-big{font-size:64px;font-weight:750;letter-spacing:-.05em;line-height:1}
+  .wait{font-size:56px;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .noshow-btn[disabled]{background:#EAEAE4;color:var(--muted);border:1.5px dashed #C8C8C0;opacity:1}
+  .side-note{max-width:320px;position:sticky;top:24px}
+</style>
+</head>
+<body>
+<div class="proto">
+  <aside class="proto-rail">
+    <div class="rail-intro">
+      <a class="brand" href="../index.html" style="padding:0 0 14px"><span class="brand-mark"></span><span class="brand-name">Lane</span></a>
+      <h2 style="font-size:18px">Instructor app</h2>
+      <p class="small muted mt-8" style="margin-bottom:10px">Big buttons, one job per screen, works in Marathi, Hindi or English.</p>
+      <div class="seg" id="langSeg" style="margin-bottom:14px"><button class="on" type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="mr">मराठी</button></div>
+    </div>
+    <div id="railList"></div>
+  </aside>
+
+  <div class="proto-main">
+    <div class="proto-top">
+      <div class="seg" id="viewSeg"><button class="on" type="button" data-view="one"><i data-lucide="smartphone"></i>One phone</button><button type="button" data-view="all"><i data-lucide="layout-grid"></i>All screens</button></div>
+      <div class="row">
+        <a class="btn btn-outline btn-sm" href="student-app.html"><i data-lucide="smartphone"></i>Student app</a>
+        <a class="btn btn-primary btn-sm" href="class-flow.html"><i data-lucide="circle-play"></i>Watch one class live</a>
+      </div>
+    </div>
+
+    <div class="device-stage" id="stage">
+      <div class="phone" id="phone">
+        <div class="phone-screen">
+          <div class="statusbar"><span>7:02</span><span class="si"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="screens">
+
+            <!-- 1 Language + login -->
+            <section class="screen" data-screen="login" data-title="Sign in" data-note="<b>Language first.</b> The app speaks the instructor’s language from the first screen. Sign-in is phone and OTP, same as everyone.">
+              <div class="scr-pad" style="padding-top:28px">
+                <div class="brand-mark" style="width:56px;height:56px;border-radius:18px"></div>
+                <h2 class="mt-24" style="font-size:28px" data-i="pickLang">Choose your language</h2>
+                <div class="lang-pick mt-16" data-chips>
+                  <button type="button" class="chip on" data-lang="mr">मराठी</button>
+                  <button type="button" class="chip" data-lang="hi">हिन्दी</button>
+                  <button type="button" class="chip" data-lang="en">English</button>
+                </div>
+                <div class="field mt-24"><label data-i="phone">Phone number</label><div class="input-group" style="height:56px;border-radius:16px"><b>+91</b><input value="98•••• 7781" aria-label="Phone"></div></div>
+                <div class="otp six mt-16"><span>5</span><span>1</span><span>0</span><span>8</span><span>3</span><span>2</span></div>
+                <button class="btn btn-primary btn-lg btn-block mt-24" type="button" data-go="car" data-i="next">Next</button>
+              </div>
+            </section>
+
+            <!-- 2 Car -->
+            <section class="screen" data-screen="car" data-title="Pick your car" data-note="<b>Pick a car.</b> A car with expired insurance or PUC is greyed out and can’t be picked. The admin is told.">
+              <div class="scr-title"><span></span><h3 data-i="pickCar">Which car today?</h3><span></span></div>
+              <div class="scr-pad" style="padding-top:0">
+                <button class="carpick on" type="button" data-pick><span class="ico green" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)"><i data-lucide="car-front"></i></span><span><span class="plate"><span>MH 02 EK 4471</span></span><div class="xs muted mt-8">Swift Dzire</div></span><i data-lucide="circle-check" style="color:var(--green)"></i></button>
+                <button class="carpick" type="button" data-pick><span class="ico" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tint)"><i data-lucide="car-front"></i></span><span><span class="plate"><span>MH 02 EA 5520</span></span><div class="xs muted mt-8">Tiago AMT</div></span><span></span></button>
+                <button class="carpick" type="button" disabled><span class="ico" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--red-soft);color:var(--red)"><i data-lucide="ban"></i></span><span><span class="plate"><span>MH 47 AB 2093</span></span><div class="xs t-red b mt-8" data-i="pucExp">PUC expired. Can’t use.</div></span><span></span></button>
+                <button class="btn btn-primary btn-lg btn-block mt-24" type="button" data-go="selfie" data-i="next">Next</button>
+              </div>
+            </section>
+
+            <!-- 3 Selfie -->
+            <section class="screen s-dark" data-screen="selfie" data-dark data-title="Selfie punch-in" data-note="<b>Selfie punch-in</b> marks attendance with a photo, time and place. Location tracking runs only while on duty.">
+              <div class="scr-title"><button class="round-btn" type="button" data-go="car" data-dir="back" aria-label="Back" style="background:rgba(255,255,255,.1);color:#fff"><i data-lucide="chevron-left"></i></button><h3 data-i="punchIn">Punch in</h3><span></span></div>
+              <div class="scr-pad" style="padding-top:0;text-align:center">
+                <div class="camera"><div class="face"></div><div class="silh"></div></div>
+                <p class="small mt-16" style="opacity:.7" data-i="faceHint">Keep your face inside the circle</p>
+                <div class="row mt-8" style="justify-content:center;gap:6px;opacity:.7"><i data-lucide="map-pin" style="width:14px;height:14px"></i><span class="xs">Andheri West office, 7:02 am</span></div>
+                <button class="shutter mt-24" type="button" data-go="home" data-toast="Punched in at 7:02 am" aria-label="Take selfie"></button>
+              </div>
+            </section>
+
+            <!-- 4 Home -->
+            <section class="screen" data-screen="home" data-title="Next class" data-tabbar="home" data-note="<b>Only the next class.</b> Big, simple, one action, plus today’s progress. Break, new class and later classes sit under More so nothing distracts while driving.">
+              <div class="scr-head"><div><div class="small muted" data-i="hello">Good morning</div><h2>Rajesh</h2></div><div class="row" style="gap:6px"><button type="button" class="badge outline" id="offlineToggle" title="Simulate offline mode" style="cursor:pointer"><i data-lucide="wifi"></i><span data-i="online">Online</span></button><span class="badge green"><span class="dot pulse"></span><span data-i="onDuty">On duty</span></span></div></div>
+              <div class="scr-pad" style="padding-top:0">
+                <div class="p-card mb-8" id="firstRunCard" style="margin-bottom:12px;background:var(--yellow-soft);border-color:#F2DB91;padding:12px 14px">
+                  <div class="row between"><b class="small" id="frTitle">Tip 1 of 3: Pick your car</b><button type="button" class="btn btn-ghost btn-sm" id="frSkip" style="min-height:28px;padding:2px 8px" data-i="skip">Skip</button></div>
+                  <p class="xs muted mt-4" id="frBody" style="margin-top:4px">Cars with expired PUC or insurance are blocked automatically.</p>
+                  <div class="row between mt-8"><div class="stage-dots" id="frDots"><i class="now"></i><i></i><i></i></div><button type="button" class="btn btn-outline btn-sm" id="frNext" style="min-height:28px;padding:2px 10px">Next tip</button></div>
+                </div>
+                <div class="note hide" id="offlineBanner" style="margin-bottom:12px"><i data-lucide="wifi-off"></i><span class="small" data-i="offlineSaved">Saved on phone, will send when network returns</span></div>
+                <div class="ia-hero">
+                  <div class="row between"><span class="small" style="opacity:.75" data-i="nextClass">Next class</span><span class="badge" style="background:rgba(255,255,255,.15);color:#fff">19 / 30</span></div>
+                  <div class="big-num mt-12" style="font-size:54px">7:30</div>
+                  <div class="row mt-12" style="gap:10px"><span class="av c1" style="width:44px;height:44px">KI</span><div><b style="font-size:18px">Kavya Iyer</b><div class="small" style="opacity:.75">Lokhandwala Back Road</div></div></div>
+                  <div class="row mt-12 small" style="gap:6px;opacity:.85"><i data-lucide="navigation" style="width:16px;height:16px"></i><span>3.1 km, about 9 min</span></div>
+                </div>
+                <div class="p-card mt-12" style="padding:12px 14px">
+                  <div class="row between small"><span class="muted" data-i="dayProg">Today’s progress</span><b>6 / 11 <span data-i="doneWord">done</span></b></div>
+                  <div class="bar mt-8"><i style="width:55%"></i></div>
+                </div>
+                <button class="big-cta mt-16" type="button" data-go="drive"><i data-lucide="navigation"></i><span data-i="startTrip">Start trip</span></button>
+                <button class="btn btn-outline btn-block mt-12" type="button" id="moreToggle" aria-expanded="false"><i data-lucide="ellipsis"></i><span data-i="more">More: break, new class, later</span></button>
+                <div class="low-panel" id="morePanel" aria-hidden="true">
+                  <div>
+                    <div class="grid g-2 mt-12">
+                      <button class="btn btn-outline btn-lg" type="button" data-go="break"><i data-lucide="coffee"></i><span data-i="break">Break</span></button>
+                      <button class="btn btn-outline btn-lg" type="button" data-go="gotit"><i data-lucide="bell"></i><span data-i="newSlot">New class</span></button>
+                    </div>
+                    <div class="p-section" data-i="later">Later today</div>
+                    <div class="p-card list">
+                      <div class="list-row"><span class="ico"><i data-lucide="clock"></i></span><span class="grow"><span class="title">8:15</span><br><span class="sub">Harsh Gupta, Four Bungalows</span></span></div>
+                      <div class="list-row"><span class="ico"><i data-lucide="clock"></i></span><span class="grow"><span class="title">9:00</span><br><span class="sub">Siddharth Desai, Andheri W</span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5 Drive -->
+            <section class="screen" data-screen="drive" data-title="Driving to pickup" data-note="<b>On the way.</b> The learner now sees the car on their map. If traffic pushes arrival past the start time, the learner gets a running-late message on their own.">
+              <div class="app-map" style="flex:none;height:420px">
+                <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice">
+                  <rect width="360" height="420" fill="#ECEEE8"/>
+                  <path d="M0 0 H50 C40 90 66 170 48 260 C36 330 58 380 46 420 H0Z" fill="#CADCE4"/>
+                  <g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"><path d="M110 0 V420"/><path d="M270 0 V420"/><path d="M60 140 H360"/><path d="M56 300 H360"/></g>
+                  <path class="route-path" d="M270 410 V300 H190 Q170 300 170 280 V140 H130 Q110 140 110 120 V60" fill="none" stroke="#0F5A3A" stroke-width="7" opacity=".25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="route-done" d="M270 410 V300 H190 Q170 300 170 280 V140 H130 Q110 140 110 120 V60" fill="none" stroke="#0F5A3A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g transform="translate(110 60)"><circle r="22" fill="#D2392E" class="pickup-pulse"/><circle r="10" fill="#D2392E" stroke="#fff" stroke-width="4"/></g>
+                  <g class="route-car" transform="translate(270 410)"><circle r="19" fill="#1F2623" stroke="#fff" stroke-width="3"/><rect x="-6" y="-9" width="12" height="18" rx="4" fill="#F5C02B"/><rect x="-4" y="-5" width="8" height="5" rx="1.5" fill="#1F2623"/></g>
+                </svg>
+                <div class="map-float" style="left:16px;right:16px;top:8px;background:var(--green);color:#fff;border:0;border-radius:var(--r-md);padding:10px 14px"><div class="row"><i data-lucide="corner-up-left"></i><b data-turn>Left on Link Road in 400 m</b></div></div>
+              </div>
+              <div class="sheet" style="top:400px;bottom:0">
+                <div class="row between"><div><div class="small muted" data-i="toPickup">To pickup</div><b style="font-size:26px" data-eta aria-live="polite">9 min</b></div><span class="badge green" data-i="onTime">On time</span></div>
+                <div class="p-card drv mt-12 row" style="gap:12px"><span class="av c1 lg">KI</span><div class="grow"><b>Kavya Iyer</b><div class="small muted">Gate 2, near the garden</div></div><button class="round-btn" type="button" data-toast="Calling through a masked number" aria-label="Call"><i data-lucide="phone"></i></button></div>
+                <button class="big-cta mt-12" type="button" data-go="otp"><i data-lucide="map-pin-check"></i><span data-i="arrived">I have arrived</span></button>
+              </div>
+            </section>
+
+            <!-- 6 OTP -->
+            <section class="screen" data-screen="otp" data-title="Enter the OTP" data-note="<b>Type the learner’s OTP.</b> Works only within about 150 m of the pickup and for 5 minutes. Try a wrong code to see the error. The right one is <b>4827</b>.">
+              <div class="scr-title"><button class="round-btn" type="button" data-go="drive" data-dir="back" aria-label="Back"><i data-lucide="chevron-left"></i></button><h3 data-i="askOtp">Ask Kavya for her OTP</h3><span></span></div>
+              <div class="scr-pad" style="padding-top:0;text-align:center">
+                <span class="badge green"><i data-lucide="map-pin"></i><span data-i="inRange">You’re at the pickup, 38 m</span></span>
+                <div class="otp-entry mt-24" data-otp><span></span><span></span><span></span><span></span></div>
+                <p class="small muted mt-12" data-otp-msg data-i="otpHint" aria-live="polite">4 digits from Kavya’s phone</p>
+                <div class="keypad mt-16" data-keypad>
+                  <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+                  <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+                  <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+                  <button type="button" data-k="no" style="font-size:13px" data-i="noShow">No-show</button><button type="button">0</button><button type="button" data-k="del" aria-label="Delete"><i data-lucide="delete"></i></button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7 Running -->
+            <section class="screen s-dark" data-screen="running" data-dark data-title="Class running" data-note="<b>Class running.</b> Dark screen, a timer and one button. No pop-ups, calls or offers during a class.">
+              <div class="scr-pad" style="padding-top:20px;text-align:center">
+                <span class="badge" style="background:rgba(47,163,107,.2);color:#7FD8A9"><span class="dot pulse"></span><span data-i="running">Class running</span></span>
+                <div class="timer-ring mt-24" style="--p:100" data-ring><div><div class="big-num" data-left aria-live="polite">30:00</div><div class="small" style="opacity:.6">Kavya Iyer</div></div></div>
+                <div class="row mt-24" style="justify-content:center;gap:8px;opacity:.7"><i data-lucide="bell-off" style="width:16px;height:16px"></i><span class="small" data-i="quiet">Notifications paused</span></div>
+                <div class="p-card mt-16" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);color:#fff;text-align:left">
+                  <div class="small" style="opacity:.6" data-i="focus">Today’s focus</div><b>Clutch control on slopes</b>
+                </div>
+                <button class="slide-btn red mt-24" type="button" data-next="done"><span class="knob"><i data-lucide="chevrons-right"></i></span><span class="slide-label" data-i="endClass">Slide to end class</span></button>
+              </div>
+            </section>
+
+            <!-- 8 Done -->
+            <section class="screen" data-screen="done" data-title="Class finished" data-note="<b>Class saved.</b> Start and end times go to the class record and to Form 15. Kavya now rates the class on her phone.">
+              <div class="scr-pad" style="padding-top:40px;text-align:center">
+                <div style="width:88px;height:88px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto"><i data-lucide="check" style="width:44px;height:44px"></i></div>
+                <h2 class="mt-16" style="font-size:26px" data-i="saved">Class saved</h2>
+                <p class="muted mt-8">Kavya Iyer, 7:31 to 8:01 am</p>
+                <div class="p-card mt-24" style="text-align:left">
+                  <div class="row between small"><span class="muted" data-i="started">Started with OTP</span><b>7:31 am</b></div>
+                  <div class="row between small mt-8"><span class="muted" data-i="ended">Ended</span><b>8:01 am</b></div>
+                  <div class="row between small mt-8"><span class="muted" data-i="rating">Rating</span><b data-i="waitRating">Waiting for Kavya</b></div>
+                </div>
+                <button class="big-cta mt-24" type="button" data-go="home"><i data-lucide="arrow-right"></i><span data-i="nextBtn">Go to next class</span></button>
+              </div>
+            </section>
+
+            <!-- 9 No-show -->
+            <section class="screen" data-screen="noshow" data-title="Learner not here" data-note="<b>No-show after 10 minutes.</b> The button unlocks only after the wait. The app records where the instructor was, so a no-show can’t be faked from home.">
+              <div class="scr-title"><button class="round-btn" type="button" data-go="otp" data-dir="back" aria-label="Back"><i data-lucide="chevron-left"></i></button><h3 data-i="notHere">Learner not here?</h3><span></span></div>
+              <div class="scr-pad" style="padding-top:0;text-align:center">
+                <div class="p-card" style="padding:26px 16px">
+                  <div class="small muted" data-i="waited">You have waited</div>
+                  <div class="wait mt-8" data-waited aria-live="polite">6:12</div>
+                  <div class="bar mt-12"><i data-waitbar style="width:62%;background:var(--yellow)"></i></div>
+                  <p class="small muted mt-12" data-unlock-hint data-i="unlocks">The button unlocks at 10:00</p>
+                </div>
+                <button class="btn btn-outline btn-lg btn-block mt-16" type="button" data-toast="Calling Kavya through a masked number"><i data-lucide="phone"></i><span data-i="callLearner">Call Kavya</span></button>
+                <button class="btn btn-danger btn-lg btn-block mt-8 noshow-btn" type="button" disabled data-noshow-btn data-go="home" data-toast="Marked as no-show. Admin informed"><i data-lucide="lock" data-noshow-ico></i><span data-i="markNoShow">Mark as no-show</span></button>
+              </div>
+            </section>
+
+            <!-- 10 Got it -->
+            <section class="screen" data-screen="gotit" data-title="New class popup" data-note="<b>“Got it” within 5 minutes.</b> When a free slot is filled, the instructor must confirm. If not, the admin gets an alert to call.">
+              <div class="scr-pad" style="padding-top:28px">
+                <div class="p-card gotit-card" style="padding:22px">
+                  <span class="badge yellow"><i data-lucide="bell-ring"></i><span data-i="newSlot">New class</span></span>
+                  <div class="big-num mt-16">11:00</div>
+                  <p class="muted">Ananya Rao, Versova</p>
+                  <div class="row mt-12" style="justify-content:center;gap:6px"><i data-lucide="navigation" style="width:16px;height:16px;color:var(--green)"></i><span class="small">2.4 km from your 10:30 class</span></div>
+                  <button class="big-cta mt-24" type="button" data-go="home" data-toast="Confirmed. Ananya is told"><i data-lucide="thumbs-up"></i><span data-i="gotIt">Got it</span></button>
+                  <p class="small muted mt-12"><span data-i="confirmIn">Confirm within</span> <b data-got aria-live="polite">4:59</b></p>
+                  <div class="gotit-bar"><i data-got-bar style="transform:scaleX(1)"></i></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 11 Break -->
+            <section class="screen" data-screen="break" data-title="Take a break" data-note="<b>Break of 30 or 60 minutes.</b> If a class falls inside the break, the app warns first. Overruns are tracked.">
+              <div class="scr-title"><button class="round-btn" type="button" data-go="home" data-dir="back" aria-label="Back"><i data-lucide="chevron-left"></i></button><h3 data-i="break">Break</h3><span></span></div>
+              <div class="scr-pad" style="padding-top:0">
+                <div class="grid g-2">
+                  <button class="p-card" type="button" style="padding:24px 12px;text-align:center;cursor:pointer" data-toast="Break started. Back at 12:00"><div class="big-num">30</div><div class="small muted" data-i="min">minutes</div></button>
+                  <button class="p-card" type="button" style="padding:24px 12px;text-align:center;cursor:pointer;border-color:var(--yellow)"><div class="big-num">60</div><div class="small muted" data-i="min">minutes</div></button>
+                </div>
+                <div class="note yellow mt-16"><i data-lucide="triangle-alert"></i><span>A 60-minute break overlaps your 12:15 class with Neha D’Souza. Pick 30 minutes or ask the admin to move it.</span></div>
+                <div class="p-section" data-i="today">Today</div>
+                <div class="p-card list">
+                  <div class="list-row"><span class="ico green"><i data-lucide="check"></i></span><span class="grow"><span class="title">6 classes done</span></span></div>
+                  <div class="list-row"><span class="ico"><i data-lucide="coffee"></i></span><span class="grow"><span class="title">0 of 1 break used</span></span></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 12 Score -->
+            <section class="screen" data-screen="score" data-title="My score" data-tabbar="score" data-note="<b>Score:</b> 40% on time, 40% stars, 20% classes completed. The instructor sees their stars, not who gave them.">
+              <div class="scr-head"><h2 data-i="myScore">My score</h2></div>
+              <div class="scr-pad" style="padding-top:0">
+                <div class="p-card" style="text-align:center;padding:24px">
+                  <div class="score-big">92</div><div class="small muted mt-8">This month, rank 1 of 7</div>
+                </div>
+                <div class="p-card mt-12 stack s12">
+                  <div><div class="row between small"><span>On time</span><b>96%</b></div><div class="bar mt-8"><i style="width:96%"></i></div></div>
+                  <div><div class="row between small"><span>Stars</span><b>4.8</b></div><div class="bar mt-8"><i style="width:94%"></i></div></div>
+                  <div><div class="row between small"><span>Completed</span><b>98%</b></div><div class="bar mt-8"><i style="width:98%"></i></div></div>
+                </div>
+                <div class="note green mt-12"><i data-lucide="trophy"></i><span>Score above 90 this month adds ₹1,500 to your pay.</span></div>
+              </div>
+            </section>
+
+            <!-- 13 Punch out -->
+            <section class="screen" data-screen="out" data-title="Punch out" data-tabbar="out" data-note="<b>Punch-out</b> stops location tracking. With no signal, punches and OTP starts are saved on the phone and sent when the network returns.">
+              <div class="scr-head"><h2 data-i="day">My day</h2></div>
+              <div class="scr-pad" style="padding-top:0">
+                <div class="grid g-2">
+                  <div class="stat" style="padding:14px"><div class="xs muted">Classes</div><div class="stat-value" style="font-size:28px">11</div></div>
+                  <div class="stat" style="padding:14px"><div class="xs muted">On duty</div><div class="stat-value" style="font-size:28px">9h 10m</div></div>
+                </div>
+                <div class="note mt-12"><i data-lucide="wifi-off"></i><span>1 punch was saved offline and sent at 2:14 pm.</span></div>
+                <button class="slide-btn mt-24" type="button" data-next="login"><span class="knob"><i data-lucide="chevrons-right"></i></span><span class="slide-label" data-i="slideOut">Slide to punch out</span></button>
+              </div>
+            </section>
+
+          </div>
+          <nav class="tabbar" aria-label="Instructor app">
+            <button type="button" data-go="home"><i data-lucide="house"></i><span data-i="tHome">Home</span></button>
+            <button type="button" data-go="score"><i data-lucide="star"></i><span data-i="tScore">Score</span></button>
+            <button type="button" data-go="out"><i data-lucide="log-out"></i><span data-i="tOut">Punch out</span></button>
+          </nav>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <aside class="side-note">
+        <div class="card pad"><div class="small muted">About this screen</div><p class="mt-8" id="scrNote"></p></div>
+        <div class="note green mt-12"><i data-lucide="languages"></i><span>Switch language on the left. Names and car numbers stay as they are.</span></div>
+      </aside>
+    </div>
+    <div class="gallery hide" id="gallery"></div>
+  </div>
+</div>
+
+<script>
+  const L = {
+    hi: { pickLang:'अपनी भाषा चुनें', phone:'फ़ोन नंबर', next:'आगे', pickCar:'आज कौन सी गाड़ी?', pucExp:'PUC खत्म। इस्तेमाल नहीं कर सकते।', punchIn:'हाज़िरी लगाएं', faceHint:'चेहरा गोले के अंदर रखें', hello:'सुप्रभात', onDuty:'ड्यूटी पर', online:'ऑनलाइन', skip:'छोड़ें', offlineSaved:'फ़ोन में सेव, नेटवर्क आने पर भेजेंगे', nextClass:'अगली क्लास', dayProg:'आज का काम', doneWord:'हुई', startTrip:'निकलें', more:'और: ब्रेक, नई क्लास, बाद में', break:'ब्रेक', newSlot:'नई क्लास', later:'आज बाद में', toPickup:'पिकअप तक', onTime:'समय पर', arrived:'मैं पहुँच गया', askOtp:'काव्या से OTP पूछें', inRange:'आप पिकअप पर हैं, 38 मी', otpHint:'काव्या के फ़ोन से 4 अंक', noShow:'नहीं आई', running:'क्लास चल रही है', quiet:'सूचनाएं बंद', focus:'आज का अभ्यास', endClass:'क्लास खत्म करने के लिए खिसकाएं', saved:'क्लास सेव हो गई', started:'OTP से शुरू', ended:'खत्म', rating:'रेटिंग', waitRating:'काव्या का इंतज़ार', nextBtn:'अगली क्लास पर जाएं', notHere:'लर्नर नहीं आया?', waited:'आपने इंतज़ार किया', unlocks:'बटन 10:00 पर खुलेगा', callLearner:'काव्या को कॉल करें', markNoShow:'नो-शो दर्ज करें', gotIt:'ठीक है', confirmIn:'पुष्टि करें', min:'मिनट', today:'आज', myScore:'मेरा स्कोर', day:'मेरा दिन', slideOut:'ड्यूटी खत्म करने के लिए खिसकाएं', tHome:'होम', tScore:'स्कोर', tOut:'ड्यूटी खत्म' },
+    mr: { pickLang:'तुमची भाषा निवडा', phone:'फोन नंबर', next:'पुढे', pickCar:'आज कोणती गाडी?', pucExp:'PUC संपले. वापरता येणार नाही.', punchIn:'हजेरी लावा', faceHint:'चेहरा वर्तुळात ठेवा', hello:'सुप्रभात', onDuty:'ड्युटीवर', online:'ऑनलाइन', skip:'पुढे जा', offlineSaved:'फोनवर सेव्ह, नेटवर्क आल्यावर पाठवू', nextClass:'पुढचा क्लास', dayProg:'आजचे काम', doneWord:'झाले', startTrip:'निघा', more:'अधिक: ब्रेक, नवा क्लास, नंतर', break:'ब्रेक', newSlot:'नवा क्लास', later:'आज नंतर', toPickup:'पिकअपपर्यंत', onTime:'वेळेवर', arrived:'मी पोहोचलो', askOtp:'काव्याला OTP विचारा', inRange:'तुम्ही पिकअपवर आहात, 38 मी', otpHint:'काव्याच्या फोनवरचे 4 अंक', noShow:'आली नाही', running:'क्लास सुरू आहे', quiet:'सूचना बंद', focus:'आजचा सराव', endClass:'क्लास संपवण्यासाठी सरकवा', saved:'क्लास सेव्ह झाला', started:'OTP ने सुरू', ended:'संपला', rating:'रेटिंग', waitRating:'काव्याची वाट', nextBtn:'पुढच्या क्लासला जा', notHere:'लर्नर आला नाही?', waited:'तुम्ही वाट पाहिली', unlocks:'बटण 10:00 ला उघडेल', callLearner:'काव्याला कॉल करा', markNoShow:'नो-शो नोंदवा', gotIt:'ठीक आहे', confirmIn:'खात्री करा', min:'मिनिटे', today:'आज', myScore:'माझा स्कोर', day:'माझा दिवस', slideOut:'ड्युटी संपवण्यासाठी सरकवा', tHome:'होम', tScore:'स्कोर', tOut:'ड्युटी संपवा' }
+  };
+  const EN = {};
+  document.querySelectorAll('[data-i]').forEach(el => { EN[el.dataset.i] = EN[el.dataset.i] || el.textContent; });
+  function setLang(l) {
+    const d = L[l] || EN;
+    document.querySelectorAll('[data-i]').forEach(el => { el.textContent = d[el.dataset.i] || EN[el.dataset.i]; });
+    document.body.classList.remove('lang-hi','lang-mr'); if (l !== 'en') document.body.classList.add('lang-' + l);
+    document.querySelectorAll('#langSeg button, .lang-pick button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang);
+    const c = e.target.closest('[data-pick]'); if (c) c.parentElement.querySelectorAll('[data-pick]').forEach(x => x.classList.toggle('on', x === c));
+  });
+
+  // Home: More toggle, First-run 3 skippable cards, Offline simulator
+  (function initHomeControls() {
+    const moreBtn = document.getElementById('moreToggle'), morePanel = document.getElementById('morePanel');
+    if (moreBtn && morePanel) {
+      moreBtn.onclick = () => {
+        const open = morePanel.classList.toggle('open');
+        morePanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+    }
+    const offBtn = document.getElementById('offlineToggle'), offBan = document.getElementById('offlineBanner');
+    let isOff = false;
+    if (offBtn && offBan) {
+      offBtn.onclick = () => {
+        isOff = !isOff;
+        offBan.classList.toggle('hide', !isOff);
+        offBtn.classList.toggle('yellow', isOff);
+        offBtn.innerHTML = isOff ? '<i data-lucide="wifi-off"></i><span>Offline</span>' : '<i data-lucide="wifi"></i><span data-i="online">Online</span>';
+        App.icons();
+        App.toast(isOff ? 'Offline mode: punches and OTPs save on phone' : 'Back online: saved punch synced');
+      };
+    }
+    const fr = document.getElementById('firstRunCard');
+    if (fr) {
+      if (App.store.get('lane-ia-firstrun') === 'done') { fr.classList.add('hide'); }
+      const tips = [
+        ['Tip 1 of 3: Pick your car', 'Cars with expired PUC or insurance are blocked automatically.'],
+        ['Tip 2 of 3: Selfie punch-in', 'Location runs only between punch-in and punch-out.'],
+        ['Tip 3 of 3: Start with the learner’s OTP', 'Ask the learner for their 4-digit code to start the 30-min timer.']
+      ];
+      let ti = 0;
+      const paintTip = () => {
+        document.getElementById('frTitle').textContent = tips[ti][0];
+        document.getElementById('frBody').textContent = tips[ti][1];
+        document.getElementById('frNext').textContent = ti === 2 ? 'Got it' : 'Next tip';
+        [...document.getElementById('frDots').children].forEach((d, k) => { d.className = k < ti ? 'done' : k === ti ? 'now' : ''; });
+      };
+      document.getElementById('frSkip').onclick = () => { fr.classList.add('hide'); App.store.set('lane-ia-firstrun', 'done'); };
+      document.getElementById('frNext').onclick = () => { if (ti < 2) { ti++; paintTip(); } else { fr.classList.add('hide'); App.store.set('lane-ia-firstrun', 'done'); } };
+    }
+  })();
+
+  Phone.hooks.drive = (scr, phone) => {
+    const eta = scr.querySelector('[data-eta]'), turn = scr.querySelector('[data-turn]');
+    Phone.keep(phone, App.drive(scr.querySelector('svg'), { duration: 10000, onProgress: p => {
+      eta.textContent = Math.max(0, Math.ceil(9 * (1 - p))) + ' min';
+      turn.textContent = p < .35 ? 'Left on Link Road in 400 m' : p < .7 ? 'Right at Lokhandwala garden' : 'Pickup on your left';
+    }}));
+  };
+  Phone.hooks.otp = scr => {
+    const box = scr.querySelector('[data-otp]'), cells = [...box.children], msg = scr.querySelector('[data-otp-msg]');
+    let v = '', locked = false;
+    const paint = () => cells.forEach((c,i) => { c.textContent = v[i] || ''; c.classList.toggle('f', !!v[i]); });
+    box.className = 'otp-entry mt-24'; msg.textContent = EN.otpHint || '4 digits from Kavya’s phone'; paint();
+    const kp = scr.querySelector('[data-keypad]');
+    kp.onpointerdown = e => { const k = e.target.closest('button'); if (k) k.classList.add('pressed'); };
+    kp.onpointerup = kp.onpointercancel = () => kp.querySelectorAll('button.pressed').forEach(b => b.classList.remove('pressed'));
+    kp.onclick = e => {
+      const k = e.target.closest('button'); if (!k || locked) return;
+      const phone = scr.closest('.phone');
+      if (k.dataset.k === 'no') return Phone.show(phone, 'noshow');
+      if (k.dataset.k === 'del') { v = v.slice(0,-1); box.className = 'otp-entry mt-24'; return paint(); }
+      if (v.length >= 4) return;
+      v += k.textContent.trim(); paint();
+      if (v.length === 4) {
+        locked = true;
+        if (v === '4827') {
+          box.classList.add('ok');
+          msg.textContent = 'OTP correct. Class starting';
+          setTimeout(() => { locked = false; Phone.show(phone, 'running'); }, 650);
+        } else {
+          box.classList.add('bad');
+          msg.textContent = 'Wrong code. Ask Kavya to read it again.';
+          setTimeout(() => { v = ''; box.className = 'otp-entry mt-24'; paint(); locked = false; }, 750);
+        }
+      }
+    };
+  };
+  Phone.hooks.running = (scr, phone) => {
+    const ring = scr.querySelector('[data-ring]'), leftEl = scr.querySelector('[data-left]');
+    const total = 1800; let remMs = total * 1000, lastSec = total, lastTs = null, raf = null, stopped = false;
+    const tick = ts => {
+      if (stopped) return;
+      if (lastTs !== null) remMs = Math.max(0, remMs - (ts - lastTs));
+      lastTs = ts;
+      const s = Math.ceil(remMs / 1000);
+      ring.style.setProperty('--p', (remMs / 1000 / total * 100).toFixed(3));
+      if (s !== lastSec) { lastSec = s; leftEl.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+      if (remMs > 0) raf = requestAnimationFrame(tick);
+    };
+    leftEl.textContent = '30:00'; ring.style.setProperty('--p', '100');
+    if (App.reducedMotion()) {
+      Phone.keep(phone, Phone.countdown(leftEl, 1800, null, s => ring.style.setProperty('--p', s/1800*100)));
+    } else {
+      raf = requestAnimationFrame(tick);
+      Phone.keep(phone, { stop() { stopped = true; cancelAnimationFrame(raf); } });
+    }
+  };
+  Phone.hooks.gotit = (scr, phone) => {
+    const bar = scr.querySelector('[data-got-bar]');
+    if (bar) bar.style.transform = 'scaleX(1)';
+    Phone.keep(phone, Phone.countdown(scr.querySelector('[data-got]'), 299, null, s => {
+      if (bar) bar.style.transform = `scaleX(${Math.max(0, s / 300).toFixed(4)})`;
+    }));
+  };
+  Phone.hooks.noshow = (scr, phone) => {
+    let s = 372, unlocked = false;
+    const el = scr.querySelector('[data-waited]'), bar = scr.querySelector('[data-waitbar]'), btn = scr.querySelector('[data-noshow-btn]');
+    btn.disabled = true; btn.classList.remove('unlocked');
+    bar.style.background = 'var(--yellow)';
+    const initIco = btn.querySelector('svg,[data-lucide]');
+    if (initIco) { const i = document.createElement('i'); i.setAttribute('data-lucide', 'lock'); initIco.replaceWith(i); App.icons(); }
+    const f = () => {
+      el.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+      bar.style.width = Math.min(100, s/6) + '%';
+      if (s >= 600 && !unlocked) {
+        unlocked = true;
+        btn.disabled = false;
+        btn.classList.add('unlocked');
+        bar.style.background = 'var(--red)';
+        const curIco = btn.querySelector('svg,[data-lucide]');
+        if (curIco) { const i = document.createElement('i'); i.setAttribute('data-lucide', 'user-x'); curIco.replaceWith(i); App.icons(); }
+      }
+    };
+    f();
+    Phone.keep(phone, setInterval(() => { s = Math.min(600, s + 8); f(); }, 100));
+  };
+  document.addEventListener('DOMContentLoaded', () => Phone.start('home'));
+</script>
+</body>
+</html>
