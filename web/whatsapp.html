@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/chat.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/chat.js"></script>
+</head>
+<body data-page="whatsapp">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="wp" id="wp">
+      <section class="wp-list" aria-label="Chats">
+        <header>
+          <div class="row between"><h1>WhatsApp</h1>
+            <div class="row" style="gap:6px"><button class="wp-conn" type="button" id="wpConn"><span class="dot"></span>Connected</button>
+            <button class="btn btn-outline btn-sm" type="button" id="wpNew"><i data-lucide="message-circle-plus"></i>New</button></div></div>
+          <div class="wp-tabs" role="group" aria-label="Show" id="wpTabs"></div>
+          <label class="input-group"><i data-lucide="search"></i><input type="search" id="wpFind" placeholder="Search name or message" aria-label="Search chats"></label>
+        </header>
+        <div class="ch-rows" id="wpRows"></div>
+      </section>
+      <div class="wp-chat" id="wpChat"></div>
+      <aside class="wp-side" id="wpSide" aria-label="Learner details"></aside>
+    </main>
+  </div>
+</div>
+
+<!-- WhatsApp connection -->
+<div class="drawer-wrap" id="connDrawer"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="connH">
+  <div class="modal-h"><div><h2 id="connH">WhatsApp connection</h2><p>Messages go out from your school’s own number</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+  <div class="modal-b stack s16" id="connBody"></div>
+</aside></div>
+
+<!-- Start a chat -->
+<div class="backdrop" id="newModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="newH">
+  <div class="modal-h"><div><h2 id="newH">New chat</h2><p>WhatsApp asks you to start with an approved message. Once they reply, you can write freely for 24 hours.</p></div><button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+  <div class="modal-b" id="newBody"></div>
+</div></div>
+
+<script src="../assets/js/whatsapp.js"></script>
+</body>
+</html>

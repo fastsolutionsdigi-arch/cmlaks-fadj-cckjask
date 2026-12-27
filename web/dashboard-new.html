@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard, new design | Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/compare.css">
+<link rel="stylesheet" href="../assets/css/chat.css">
+<link rel="stylesheet" href="../assets/css/dashboard-new.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/js/compare.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/chat.js"></script>
+</head>
+<body data-page="dashboard">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content td" id="td">
+
+      <div class="td-head">
+        <div>
+          <h1 id="tdTitle">Today</h1>
+          <p id="tdSub"></p>
+        </div>
+        <div class="td-acts">
+          <a class="btn btn-outline" href="live-board.html"><i data-lucide="radar"></i>Open live board</a>
+          <a class="btn btn-outline" href="admission.html"><i data-lucide="user-plus"></i>Admit a learner</a>
+        </div>
+      </div>
+
+      <!-- First screen: what to do, the road, the key numbers, the day -->
+      <div class="td-grid td-first">
+        <section class="td-needs" aria-labelledby="tdNeedsH">
+          <header><h2 id="tdNeedsH" tabindex="-1">Needs you now</h2><span id="tdNeedsN"></span></header>
+          <div id="tdNeeds"></div>
+        </section>
+
+        <div class="td-tiles" id="tdTiles" role="group" aria-label="Key numbers"></div>
+
+        <section class="td-road" aria-labelledby="tdRoadH">
+          <header>
+            <div><h2 id="tdRoadH">On the road</h2><p id="tdRoadSub">One lane for each instructor, 10 am to 1 pm</p></div>
+            <div class="seg" role="group" aria-label="Show as">
+              <button class="on" type="button" data-do="view" data-v="lanes" aria-pressed="true">Lanes</button>
+              <button type="button" data-do="view" data-v="map" aria-pressed="false">Map</button>
+            </div>
+          </header>
+          <div id="tdRoad"></div>
+        </section>
+
+        <section class="td-day" aria-labelledby="tdDayH">
+          <header><h2 id="tdDayH">Today’s classes</h2><a class="btn btn-ghost btn-sm" href="scheduler.html">Scheduler<i data-lucide="chevron-right"></i></a></header>
+          <div id="tdDay"></div>
+        </section>
+      </div>
+
+      <!-- WhatsApp beside the jobs people look for in a hurry, each with what it does -->
+      <div class="td-grid td-second">
+        <section class="td-card td-chats" aria-labelledby="tdWaH">
+          <header><div><h2 id="tdWaH">WhatsApp</h2><p id="tdWaSub"></p></div><a class="btn btn-ghost btn-sm" href="whatsapp.html">All chats<i data-lucide="chevron-right"></i></a></header>
+          <div class="ch-rows" id="tdWa"></div>
+        </section>
+        <div class="td-col">
+          <section class="td-jobs" aria-labelledby="tdJobsH">
+            <h2 id="tdJobsH">Common jobs</h2>
+            <ul id="tdJobs"></ul>
+          </section>
+          <section class="td-eve" id="tdEve" aria-labelledby="tdEveH"></section>
+        </div>
+      </div>
+
+      <!-- Slower numbers -->
+      <div class="td-h2"><h2>This month</h2><p>1 to 14 December</p></div>
+      <div class="td-grid td-month" id="tdMonth"></div>
+      <section class="td-card td-scores td-fold" data-fold="scores" aria-labelledby="tdScoresH">
+        <header>
+          <div><h3 id="tdScoresH">Instructor scores</h3><p id="tdScoresSub"></p></div>
+          <div class="seg" role="group" aria-label="Month">
+            <button class="on" type="button" data-do="month" data-v="this" aria-pressed="true">This month</button>
+            <button type="button" data-do="month" data-v="last" aria-pressed="false">Last month</button>
+          </div>
+          <button class="td-fold-btn" type="button" data-do="fold" data-v="scores" aria-expanded="false" aria-label="Show instructor scores"><i data-lucide="chevron-down"></i></button>
+        </header>
+        <div class="td-fold-b" id="tdScores"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Details drawer: a class, an instructor or a free slot -->
+<div class="drawer-wrap" id="tdDrawer"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="tdDrawerH" id="tdDrawerIn"></aside></div>
+<div class="drawer-wrap" id="chatDrawer"><aside class="drawer td-chat" role="dialog" aria-modal="true" aria-labelledby="chatH" id="chatDrawerIn"></aside></div>
+<div class="td-tip" id="tdTip" role="tooltip" hidden></div>
+
+<script src="../assets/js/dashboard-new.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Keep the product PDF and working notes off the website
+*.pdf
+*.md
+.claude

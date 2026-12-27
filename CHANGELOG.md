@@ -1,5 +1,29 @@
 # Lane Prototype Changelog
 
+## New dashboard and WhatsApp inbox (branch `dashboard-redesign`)
+
+The current dashboard (`web/dashboard.html`) is kept as it was, so the two can be compared.
+
+**New pages**
+- `web/dashboard-new.html`: the headline says what needs doing. Urgent list first, then one lane per instructor, key numbers, the day by hour, WhatsApp, common jobs and this month. Every count is worked out from one list of classes, the same day the Scheduler shows (43 classes).
+- `web/dashboard-compare.html`: current and new side by side, as owner or admin, on laptop or phone.
+- `web/whatsapp.html`: WhatsApp inbox modelled on the Nodexo CRM inbox. Tabs, search, 24-hour reply window, assign, mark done, team notes, quick replies with `/`, approved messages, learner details, connection screen.
+
+**How it behaves**
+- A fix changes everything that depends on it: the headline, the lane, the free-slot count, the hour chart and the learner's chat.
+- A problem stays on the list until it is solved. "Call Anil" becomes "Waiting for Anil".
+- Owner and admin get different lists, as in the notifications table of the product PDF.
+- Instructor scores follow the printed formula (40/40/20, 5 stars = 100%). The Instructors page still shows the older scores.
+- Learner and instructor replies are simulated after a few seconds. Nothing is sent and nothing is saved.
+
+**Shared files touched**
+- `assets/js/app.js`: WhatsApp in the menu, `?open=` links that open a dialog, an `app:role` event, free-slot badge set to 4 to match its board, bell alert corrected to Harsh and Rajesh.
+- `web/student-profile.html`: the WhatsApp button opens Kavya's chat.
+
+**To remove the comparison later:** delete `compare.css`, `compare.js`, `dashboard-compare.html` and the two lines that load them in each dashboard.
+
+---
+
 ## Summary
 Polished the static HTML/CSS/JS prototype for **Lane** (Sea Link Driving School, Andheri West) across design tokens, motion choreography, accessibility, responsive 375 px layouts, and role-specific workflows while preserving every `data-*` hook, Lucide icons (`0.468.0`), and Geist + Hind typography.
 

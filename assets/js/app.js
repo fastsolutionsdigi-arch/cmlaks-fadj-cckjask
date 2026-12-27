@@ -14,12 +14,13 @@
   /* ---------- Navigation model ---------- */
   const NAV = [
     { group: 'Today', items: [
-      { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: 'dashboard.html' },
-      { id: 'live', label: 'Live board', icon: 'radar', href: 'live-board.html', count: '6 on duty', type: 'live' }
+      { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: store.get('lane-dash', '') === 'new' ? 'dashboard-new.html' : 'dashboard.html' },
+      { id: 'live', label: 'Live board', icon: 'radar', href: 'live-board.html', count: '6 on duty', type: 'live' },
+      { id: 'whatsapp', label: 'WhatsApp', icon: 'message-circle', href: 'whatsapp.html', count: '4' }
     ]},
     { group: 'Plan the day', items: [
       { id: 'scheduler', label: 'Scheduler', icon: 'calendar-range', href: 'scheduler.html' },
-      { id: 'free-slots', label: 'Free-slot board', icon: 'calendar-clock', href: 'free-slots.html', count: '3' },
+      { id: 'free-slots', label: 'Free-slot board', icon: 'calendar-clock', href: 'free-slots.html', count: '4' },
       { id: 'requests', label: 'Requests', icon: 'inbox', href: 'requests.html', count: '5' }
     ]},
     { group: 'People and cars', items: [
@@ -146,7 +147,7 @@
           <div class="list" style="padding:0 18px 12px">
             <a class="list-row" href="requests.html"><span class="ico red"><i data-lucide="star"></i></span><span class="grow"><span class="title">2-star class from Imran S.</span><br><span class="sub">“Asked for money” with Anil Y., 7:00 am</span></span><span class="xs faint">12m</span></a>
             <a class="list-row" href="student-profile.html"><span class="ico yellow"><i data-lucide="hourglass"></i></span><span class="grow"><span class="title">LL deadline close</span><br><span class="sub">Rohan K. needs 9 classes, 11 days left</span></span><span class="xs faint">1h</span></a>
-            <a class="list-row" href="free-slots.html"><span class="ico blue"><i data-lucide="calendar-clock"></i></span><span class="grow"><span class="title">Slot freed at 11:00 am</span><br><span class="sub">Neha D. cancelled, Sunita M. is free</span></span><span class="xs faint">2h</span></a>
+            <a class="list-row" href="free-slots.html"><span class="ico blue"><i data-lucide="calendar-clock"></i></span><span class="grow"><span class="title">Slot freed at 11:00 am</span><br><span class="sub">Harsh G. cancelled, Rajesh P. is free</span></span><span class="xs faint">2h</span></a>
             <a class="list-row" href="cars.html"><span class="ico violet"><i data-lucide="shield-alert"></i></span><span class="grow"><span class="title">PUC expired</span><br><span class="sub">MH 47 AB 2093 is blocked from punch-in</span></span><span class="xs faint">1d</span></a>
           </div>
         </div>
@@ -169,6 +170,7 @@
     if ($('#me-role')) $('#me-role').textContent = p.role;
     $$('[data-greet]').forEach(el => { el.textContent = p.name.split(' ')[0]; });
     store.set('lane-role', role);
+    document.dispatchEvent(new CustomEvent('app:role', { detail: role }));
   }
   App.applyRole = applyRole;
 
@@ -477,5 +479,7 @@
     App.icons();
     App.initCountUps();
     document.dispatchEvent(new Event('app:ready'));
+    const wanted = new URLSearchParams(location.search).get('open');
+    if (wanted) App.open(wanted);
   });
 })();
