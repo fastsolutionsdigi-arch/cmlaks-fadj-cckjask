@@ -136,7 +136,7 @@
     return `<svg class="ch-ring ${tone}" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="${r}"/>${l ? `<circle class="on" cx="7" cy="7" r="${r}" stroke-dasharray="${(len * l / DAY).toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 7 7)"/>` : ''}</svg>`;
   };
   const windowText = c => { const l = windowLeft(c); return l === 0 ? (c.inAt == null && !c.items.some(i => i.k === 'in') ? 'Hasn’t written yet' : 'Reply window closed') : `${mins(l)} left to reply`; };
-  const av = (c, cl = '') => `<span class="av ${c.c} ${cl}">${c.ini === '?' ? icon('user-plus') : c.ini}</span>`;
+  const av = (c, cl = '') => `<span class="av ${c.c} ${cl}">${c.ini === '?' ? icon('user-plus') : LanePhoto(c.ini === 'DS' ? 'DIYA' : c.ini)}</span>`;
 
   function row(c, active) {
     const m = lastMsg(c), when = c.when || (m ? m.at : '');

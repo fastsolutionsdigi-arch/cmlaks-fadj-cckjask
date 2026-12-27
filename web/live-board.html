@@ -91,7 +91,7 @@
 <div class="drawer-wrap" id="classDrawer">
   <aside class="drawer" role="dialog" aria-label="Class detail">
     <div class="modal-h">
-      <div class="row"><span class="av lg c2" id="dAv">RP</span><div><h2 id="dName">Rajesh Pawar</h2><p id="dSub">In class with Kavya I.</p></div></div>
+      <div class="row"><span class="av lg c2" id="dAv"><img src="../assets/img/demo/RP.webp" alt="RP"></span><div><h2 id="dName">Rajesh Pawar</h2><p id="dSub">In class with Kavya I.</p></div></div>
       <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button>
     </div>
     <div class="modal-b stack s16">
@@ -134,7 +134,7 @@
   const pinsEl = document.getElementById('pins');
   pinsEl.innerHTML = crew.map((c,k) => `
     <div class="pin ${c.s}" style="left:${c.x}%;top:${c.y}%" data-pin="${k}" data-k="${k}">
-      <span class="tag"><span class="av sm ${c.c}" style="width:22px;height:22px;font-size:9px">${c.i}</span>${c.n.split(' ')[0]} <small>${c.meta}</small></span><span class="stem"></span><span class="base"></span>
+      <span class="tag"><span class="av sm ${c.c}" style="width:22px;height:22px;font-size:9px">${LanePhoto(c.i)}</span>${c.n.split(' ')[0]} <small>${c.meta}</small></span><span class="stem"></span><span class="base"></span>
     </div>`).join('') + `<div class="homepin" style="left:56%;top:52%" title="Pickup: Four Bungalows"></div>`;
 
   function draw(f){
@@ -159,7 +159,7 @@
     dl.innerHTML = list.map(c => {
       const k = crew.indexOf(c);
       return `<div class="duty" data-k="${k}" tabindex="0">
-        <span class="av ${c.c}">${c.i}<span class="on"></span></span>
+        <span class="av ${c.c}">${LanePhoto(c.i)}<span class="on"></span></span>
         <div class="grow"><div class="row between"><b>${c.n}</b><span class="st ${stLabel[c.s][0]}">${stLabel[c.s][1]}</span></div>
         <div class="small muted">${c.line}</div>
         <div class="row between mt-8"><span class="plate"><span>${c.plate}</span></span><span class="small b">${c.meta}</span></div></div>
@@ -171,7 +171,7 @@
   function updateDrawer(c) {
     document.getElementById('dName').textContent = c.n;
     document.getElementById('dSub').textContent = c.line;
-    const av = document.getElementById('dAv'); av.textContent = c.i; av.className = 'av lg ' + c.c;
+    const av = document.getElementById('dAv'); av.innerHTML = LanePhoto(c.i); av.className = 'av lg ' + c.c;
     const pill = document.getElementById('dStatePill');
     pill.className = 'st ' + stLabel[c.s][0];
     pill.textContent = stLabel[c.s][1];

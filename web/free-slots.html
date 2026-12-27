@@ -68,18 +68,18 @@
             <div class="card-h"><div><h3 id="gapTitle">Sunita M., 10:00 to 11:00 am</h3><div class="sub" id="gapSub">60 minutes free in Andheri W</div></div></div>
             <div class="card-b">
               <div class="cand top">
-                <span class="av c4">RK</span>
+                <span class="av c4"><img src="../assets/img/demo/RK.webp" alt="RK"></span>
                 <div class="grow"><div class="row between"><b>Rohan Kulkarni</b><span class="badge red">Best fit</span></div>
                   <div class="why"><span class="badge red">9 classes left</span><span class="badge yellow">LL closes in 11 days</span></div>
                   <div class="xs muted mt-8">Pickup Four Bungalows, 1.1 km from her 9:00 class</div></div>
               </div>
               <div class="cand">
-                <span class="av c1">AR</span>
+                <span class="av c1"><img src="../assets/img/demo/AR.webp" alt="AR"></span>
                 <div class="grow"><div class="row between"><b>Ananya Rao</b><span class="badge green">Near</span></div>
                   <div class="why"><span class="badge">Asked for extra class</span><span class="badge green">0.6 km away</span></div></div>
               </div>
               <div class="cand">
-                <span class="av c3">VJ</span>
+                <span class="av c3"><img src="../assets/img/demo/VJ.webp" alt="VJ"></span>
                 <div class="grow"><div class="row between"><b>Vikram Joshi</b><span class="badge">Waitlist</span></div>
                   <div class="why"><span class="badge">Wants an earlier class</span><span class="badge blue">Accepts offers fast</span></div></div>
               </div>
@@ -133,7 +133,7 @@
       const segs = boardMode === 'gaps' ? l.segs.filter(s => s[2] === 'gap') : l.segs;
       return `<div class="sb-col">
         <div class="sb-head">
-          <span class="av sm ${l.c}">${l.i}</span>
+          <span class="av sm ${l.c}">${LanePhoto(l.i)}</span>
           <div class="grow" style="min-width:0"><b class="small ellipsis" style="display:block">${l.n}</b><div class="xs muted">${l.area}</div></div>
           <span class="badge ${gapCount ? 'yellow' : ''}">${gapCount ? gapCount + ' free' : 'Full'}</span>
         </div>

@@ -106,7 +106,7 @@
     if ((b = on('[data-tpl]'))) { openTpl = openTpl === +b.dataset.tpl ? null : +b.dataset.tpl; drawConn(); $(`[data-tpl="${b.dataset.tpl}"]`).focus({ preventScroll: true }); return; }
     if (on('#wpNew')) {
       const p = Chat.people();
-      $('#newBody').innerHTML = p.length ? `<div class="list">${p.map(x => `<div class="list-row"><span class="av ${x.c}">${x.ini}</span><span class="grow"><span class="title">${x.name}</span><br><span class="sub">${x.phone}</span></span><button class="btn btn-outline btn-sm" type="button" data-start="${x.id}">Message</button></div>`).join('')}</div>` : '<p class="muted">Every learner already has a chat. Use search to find one.</p>';
+      $('#newBody').innerHTML = p.length ? `<div class="list">${p.map(x => `<div class="list-row"><span class="av ${x.c}">${LanePhoto(x.ini === 'DS' ? 'DIYA' : x.ini)}</span><span class="grow"><span class="title">${x.name}</span><br><span class="sub">${x.phone}</span></span><button class="btn btn-outline btn-sm" type="button" data-start="${x.id}">Message</button></div>`).join('')}</div>` : '<p class="muted">Every learner already has a chat. Use search to find one.</p>';
       return App.open('newModal');
     }
     if ((b = on('[data-start]'))) { App.close('newModal'); Chat.start(b.dataset.start); view = 'mine'; return show(b.dataset.start); }

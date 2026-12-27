@@ -48,12 +48,12 @@
           <div class="card-b stack">
             <div class="p-card batch" style="box-shadow:none;background:var(--tint);border:0">
               <div class="row between"><div><b>Andheri RTO (MH-02)</b><div class="small muted">Thu 17 Dec, 10:30 am</div></div><span class="badge blue">4 learners</span></div>
-              <div class="av-stack"><span class="av sm c6">IS</span><span class="av sm c1">TS</span><span class="av sm c3">KA</span><span class="av sm c2">OM</span></div>
+              <div class="av-stack"><span class="av sm c6"><img src="../assets/img/demo/IS.webp" alt="IS"></span><span class="av sm c1"><img src="../assets/img/demo/TS.webp" alt="TS"></span><span class="av sm c3"><img src="../assets/img/demo/KA.webp" alt="KA"></span><span class="av sm c2"><img src="../assets/img/demo/OM.webp" alt="OM"></span></div>
               <div class="row wrap" style="gap:6px"><span class="badge green"><i data-lucide="check"></i>Documents sent</span><span class="badge">Car MH 02 EK 4471</span></div>
             </div>
             <div class="p-card batch" style="box-shadow:none;background:var(--tint);border:0">
               <div class="row between"><div><b>Tardeo RTO (MH-01), automated track</b><div class="small muted">Sat 19 Dec, 9:00 am</div></div><span class="badge blue">2 learners</span></div>
-              <div class="av-stack"><span class="av sm c1">AR</span><span class="av sm c4">PK</span></div>
+              <div class="av-stack"><span class="av sm c1"><img src="../assets/img/demo/AR.webp" alt="AR"></span><span class="av sm c4"><img src="../assets/img/demo/PK.webp" alt="PK"></span></div>
               <div class="note yellow"><i data-lucide="route"></i><span>Automated track: their last week practised reversing, parking and slopes.</span></div>
             </div>
           </div>
@@ -62,9 +62,9 @@
         <section class="card">
           <div class="card-h"><div><h3>Record results</h3><div class="sub">Andheri RTO, Fri 11 Dec</div></div></div>
           <div class="card-b list">
-            <div class="list-row"><span class="av c3">VJ</span><span class="grow"><span class="title">Vikram Joshi</span><br><span class="sub">DL number arrives in about 10 days</span></span><div class="result"><button type="button" class="pass">Passed</button><button type="button">Failed</button></div></div>
-            <div class="list-row"><span class="av c2">MS</span><span class="grow"><span class="title">Manav Sharma</span><br><span class="sub">Back to stage 6 for a retest</span></span><div class="result"><button type="button">Passed</button><button type="button" class="fail">Failed</button></div></div>
-            <div class="list-row"><span class="av c5">RD</span><span class="grow"><span class="title">Ritu Das</span><br><span class="sub">Not recorded yet</span></span><div class="result"><button type="button">Passed</button><button type="button">Failed</button></div></div>
+            <div class="list-row"><span class="av c3"><img src="../assets/img/demo/VJ.webp" alt="VJ"></span><span class="grow"><span class="title">Vikram Joshi</span><br><span class="sub">DL number arrives in about 10 days</span></span><div class="result"><button type="button" class="pass">Passed</button><button type="button">Failed</button></div></div>
+            <div class="list-row"><span class="av c2"><img src="../assets/img/demo/MS.webp" alt="MS"></span><span class="grow"><span class="title">Manav Sharma</span><br><span class="sub">Back to stage 6 for a retest</span></span><div class="result"><button type="button">Passed</button><button type="button" class="fail">Failed</button></div></div>
+            <div class="list-row"><span class="av c5"><img src="../assets/img/demo/RD.webp" alt="RD"></span><span class="grow"><span class="title">Ritu Das</span><br><span class="sub">Not recorded yet</span></span><div class="result"><button type="button">Passed</button><button type="button">Failed</button></div></div>
           </div>
           <div class="card-f">
             <span class="small muted">Manav will be offered the 5-class extra-practice package</span>
@@ -77,7 +77,7 @@
         <div class="card-h"><div><h3>Waiting for licence</h3><div class="sub">Enter the DL number when it arrives. The learner gets a Google review request.</div></div></div>
         <div class="card-b">
           <div class="row wrap" style="gap:12px">
-            <div class="row grow" style="min-width:280px"><span class="av c4">SD</span><div class="grow"><b>Siddharth Desai</b><div class="small muted">Passed 2 Dec</div></div><input class="input" style="width:200px" placeholder="DL number" aria-label="DL number for Siddharth"><button class="btn btn-primary btn-sm" type="button" data-toast="Licence saved. Review request sent">Save</button></div>
+            <div class="row grow" style="min-width:280px"><span class="av c4"><img src="../assets/img/demo/SD.webp" alt="SD"></span><div class="grow"><b>Siddharth Desai</b><div class="small muted">Passed 2 Dec</div></div><input class="input" style="width:200px" placeholder="DL number" aria-label="DL number for Siddharth"><button class="btn btn-primary btn-sm" type="button" data-toast="Licence saved. Review request sent">Save</button></div>
           </div>
         </div>
       </section>
@@ -112,7 +112,7 @@
   document.getElementById('ready').innerHTML = R.map((r,k) => {
     const ok = r[2]&&r[3]&&r[4]&&r[5];
     return `<tr><td><input type="checkbox" ${ok?'':'disabled'} data-pick style="width:18px;height:18px;accent-color:var(--green)" aria-label="Select ${r[0]}"></td>
-      <td><div class="row"><span class="av sm ${r[1]}">${r[0].split(' ').map(x=>x[0]).join('')}</span><b>${r[0]}</b>${ok?'':'<span class="badge red">Blocked</span>'}</div></td>
+      <td><div class="row"><span class="av sm ${r[1]}">${LanePhoto(r[0].split(' ').map(x=>x[0]).join(''))}</span><b>${r[0]}</b>${ok?'':'<span class="badge red">Blocked</span>'}</div></td>
       <td>${tick(r[2])}</td><td>${tick(r[3])}</td><td>${tick(r[4], r[4]?'':r[8])}</td><td>${tick(r[5], r[5]?'':r[7])}</td><td class="small muted">${r[6]}</td></tr>`;
   }).join('');
   const btn = document.getElementById('mkBatch');

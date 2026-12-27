@@ -69,7 +69,7 @@
 
 <div class="flow">
   <div>
-    <div class="who"><span class="av sm c1">KI</span>Kavya, learner</div>
+    <div class="who"><span class="av sm c1"><img src="../assets/img/demo/KI.webp" alt="KI"></span>Kavya, learner</div>
     <div class="phone"><div class="phone-screen"><div class="statusbar" id="sbS"><span id="clkS">6:30</span><span class="si"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="ph-body" id="S"></div><div class="homebar" id="hbS"></div></div></div>
   </div>
 
@@ -95,7 +95,7 @@
   </div>
 
   <div>
-    <div class="who"><span class="av sm c2">RP</span>Rajesh, instructor</div>
+    <div class="who"><span class="av sm c2"><img src="../assets/img/demo/RP.webp" alt="RP"></span>Rajesh, instructor</div>
     <div class="phone"><div class="phone-screen"><div class="statusbar" id="sbI"><span id="clkI">6:30</span><span class="si"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div><div class="ph-body" id="I"></div><div class="homebar" id="hbI"></div></div></div>
   </div>
 </div>
@@ -106,8 +106,8 @@ const MAP = `<svg viewBox="0 0 360 340" preserveAspectRatio="xMidYMid slice"><re
 <path class="route-done" d="M300 330 V250 H190 Q170 250 170 230 V120 H120 Q100 120 100 100 V50" fill="none" stroke="#0F5A3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 <g transform="translate(100 50)"><circle r="20" fill="#0F5A3A" class="pickup-pulse"/><circle r="9" fill="#0F5A3A" stroke="#fff" stroke-width="4"/></g>
 <g class="route-car" transform="translate(300 330)"><circle r="17" fill="#1F2623" stroke="#fff" stroke-width="3"/><rect x="-5" y="-8" width="10" height="16" rx="3" fill="#F5C02B"/><rect x="-3.5" y="-4" width="7" height="4" rx="1" fill="#1F2623"/></g></svg>`;
-const DRV = `<div class="p-card drv"><span class="av c2 lg">RP</span><div class="grow"><b>Rajesh</b><div class="small muted">★ 4.8, Swift Dzire</div></div><span class="plate"><span>MH 02 EK 4471</span></span></div>`;
-const LRN = `<div class="p-card drv"><span class="av c1 lg">KI</span><div class="grow"><b>Kavya Iyer</b><div class="small muted">Gate 2, near the garden</div></div></div>`;
+const DRV = `<div class="p-card drv"><span class="av c2 lg"><img src="../assets/img/demo/RP.webp" alt="RP"></span><div class="grow"><b>Rajesh</b><div class="small muted">★ 4.8, Swift Dzire</div></div><span class="plate"><span>MH 02 EK 4471</span></span></div>`;
+const LRN = `<div class="p-card drv"><span class="av c1 lg"><img src="../assets/img/demo/KI.webp" alt="KI"></span><div class="grow"><b>Kavya Iyer</b><div class="small muted">Gate 2, near the garden</div></div></div>`;
 
 const steps = [
   { t:'6:30', name:'Reminder', hint:'One hour before, Kavya gets a WhatsApp reminder. She replies 1 to confirm.',
@@ -148,7 +148,7 @@ const steps = [
 
   { t:'8:02', name:'Rating', hint:'Tap a star on Kavya’s phone. Pick 1 or 2 stars to see the complaint path.',
     rule:'1 or 2 stars asks for a reason and goes straight to the owner and admin. Rajesh never sees who gave it.',
-    S:`<div class="ph-pad center" style="padding-top:30px"><span class="av c2 xl" style="margin:0 auto">RP</span><h3>How was your class with Rajesh?</h3><div class="star-pick" data-stars><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div><div class="low-panel" data-low aria-hidden="true"><div><div class="p-card" style="text-align:left"><b class="small">What went wrong?</b><div class="row wrap mt-8" style="gap:6px"><span class="chip">Late</span><span class="chip">Rude</span><span class="chip">Asked for money</span><span class="chip">Car not safe</span><span class="chip">Class cut short</span></div></div></div></div><p class="small muted mt-8" data-thanks aria-live="polite"></p></div>`,
+    S:`<div class="ph-pad center" style="padding-top:30px"><span class="av c2 xl" style="margin:0 auto"><img src="../assets/img/demo/RP.webp" alt="RP"></span><h3>How was your class with Rajesh?</h3><div class="star-pick" data-stars><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div><div class="low-panel" data-low aria-hidden="true"><div><div class="p-card" style="text-align:left"><b class="small">What went wrong?</b><div class="row wrap mt-8" style="gap:6px"><span class="chip">Late</span><span class="chip">Rude</span><span class="chip">Asked for money</span><span class="chip">Car not safe</span><span class="chip">Class cut short</span></div></div></div></div><p class="small muted mt-8" data-thanks aria-live="polite"></p></div>`,
     I:`<div class="ph-pad center" style="padding-top:40px"><h3>Next: 8:15</h3><p class="muted">Harsh Gupta, Four Bungalows</p><button class="big-cta" type="button"><i data-lucide="navigation"></i>Start trip</button><p class="small muted" data-irate>Rating pending</p></div>`,
     rate:true, hold:true, log:[['8:02','Rating request shown to Kavya']] }
 ];

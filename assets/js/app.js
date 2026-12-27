@@ -1,3 +1,9 @@
+// Local demo portraits. Preserve the initials for unknown contacts.
+function LanePhoto(key) {
+  if (!/^[A-Z]{2,4}$/.test(key)) return '';
+  return `<img src="../assets/img/demo/${key}.webp" alt="${key === 'DIYA' ? 'DS' : key}">`;
+}
+
 /* Lane: shared prototype behaviour (UI only, no backend) */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
@@ -165,7 +171,7 @@
     $$('[data-role-btn]').forEach(b => b.classList.toggle('on', b.dataset.roleBtn === role));
     const p = PEOPLE[role];
     const av = $('#me-av');
-    if (av) { av.textContent = p.initials; av.className = 'av sm ' + p.c; }
+    if (av) { av.innerHTML = LanePhoto(p.initials); av.className = 'av sm ' + p.c; }
     if ($('#me-name')) $('#me-name').textContent = p.name;
     if ($('#me-role')) $('#me-role').textContent = p.role;
     $$('[data-greet]').forEach(el => { el.textContent = p.name.split(' ')[0]; });

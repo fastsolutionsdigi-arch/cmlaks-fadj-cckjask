@@ -338,7 +338,7 @@
     host.innerHTML = `<div class="td-scroll" tabindex="-1"><div class="td-lanes" style="--p:${pct(NOW) / 100}">
       <div class="td-axis" aria-hidden="true">${marks.map(m => `<span style="left:${pct(m)}%" class="${Math.abs(m - NOW) < 26 ? 'near' : ''}">${t12(m)}</span>`).join('')}<span class="td-now" style="left:${pct(NOW)}%">${icon('car-front')}${t12(NOW)}</span></div>
       ${S.crew.map(p => { const st = status(p); const nx = nextOf(p); return `<div class="td-lane" data-lane="${p.id}">
-        <button class="td-who" type="button" data-do="person" data-v="${p.id}" data-fk="p-${p.id}"><span class="av sm ${p.c}">${p.ini}</span><span class="grow"><b>${p.name}</b><span class="s-${st.k}">${st.short || st.text}</span></span></button>
+        <button class="td-who" type="button" data-do="person" data-v="${p.id}" data-fk="p-${p.id}"><span class="av sm ${p.c}">${LanePhoto(p.ini)}</span><span class="grow"><b>${p.name}</b><span class="s-${st.k}">${st.short || st.text}</span></span></button>
         <div class="td-track">${p.day.filter(x => x.t < WIN[1] && x.t + x.d > WIN[0] && !(x.s === 'gap' && x.t + x.d <= NOW)).map(x => block(p, x)).join('')}</div>
       </div>`; }).join('')}
     </div></div>${key}`;
@@ -480,7 +480,7 @@
     $('#tdScores').innerHTML = `<table class="td-table"><thead><tr>${th('Instructor')}${th('Score', 'score')}${th('On time')}${th('Stars')}${th('Classes done')}${th('Break overruns', 'overruns')}${th('Duty hours')}${th('Fill rate', 'fill')}</tr></thead><tbody>
       ${rows.map(({ id, r, p, n }) => {
         const b = band(n), d = month === 'this' ? n - scoreOf(SCORES.last[id]) : 0, op = openScore === id, pt = parts(r);
-        return `<tr class="${op ? 'is-open' : ''}"><th scope="row"><button type="button" data-do="score" data-v="${id}" data-fk="s-${id}" aria-expanded="${op}"><span class="av sm ${p.c}">${p.ini}</span><b>${p.name}</b>${icon('chevron-down')}</button></th>
+        return `<tr class="${op ? 'is-open' : ''}"><th scope="row"><button type="button" data-do="score" data-v="${id}" data-fk="s-${id}" aria-expanded="${op}"><span class="av sm ${p.c}">${LanePhoto(p.ini)}</span><b>${p.name}</b>${icon('chevron-down')}</button></th>
           <td data-l="Score"><span class="td-score ${b[0]}"><b>${n}</b><span>${b[1]}</span></span>${d ? `<span class="td-delta">${d > 0 ? 'Up' : 'Down'} ${Math.abs(d)}</span>` : ''}</td>
           <td data-l="On time">${r[0]}%</td><td data-l="Stars">${r[1].toFixed(1)}</td><td data-l="Classes done">${r[2]} of ${r[3]}</td><td data-l="Break overruns">${r[4] || 'None'}</td><td data-l="Duty hours">${r[5]} h</td><td data-l="Fill rate">${r[6]}%</td></tr>
           ${op ? `<tr class="td-how"><td colspan="8"><div><span><b>${(.4 * pt[0]).toFixed(1)}</b>On time ${r[0]}%, counts 40%</span><span><b>${(.4 * pt[1]).toFixed(1)}</b>Stars ${r[1].toFixed(1)} of 5, counts 40%</span><span><b>${(.2 * pt[2]).toFixed(1)}</b>Classes ${r[2]} of ${r[3]}, counts 20%</span><span class="sum"><b>${n}</b>Score, rounded</span><a class="btn btn-outline btn-sm" href="employees.html">Open instructors</a></div></td></tr>` : ''}`;
@@ -504,7 +504,7 @@
     } else if (st.k === 'way') top = `<div class="td-now-card"><div class="row between"><b>On the way</b><span class="st st-way">Driving</span></div><div class="big">${st.text}</div><p>To the pickup at ${st.x.area}</p></div>`;
     else if (st.k === 'break') top = `<div class="td-now-card"><div class="row between"><b>On a break</b><span class="st st-break">Break</span></div><div class="big">${st.x.t + st.x.d - NOW} min left</div><p>30-minute break, back at ${at(st.x.t + st.x.d)}</p></div>`;
     const complaint = pid === 'anil' && S.items.imran !== 'done';
-    $('#tdDrawerIn').innerHTML = drawerHead(`<span class="av lg ${p.c}">${p.ini}</span>`, p.name, st.text) + `<div class="modal-b stack s16">${top}
+    $('#tdDrawerIn').innerHTML = drawerHead(`<span class="av lg ${p.c}">${LanePhoto(p.ini)}</span>`, p.name, st.text) + `<div class="modal-b stack s16">${top}
       ${complaint ? `<div class="note red">${icon('message-square-warning')}<span>Imran rated today’s 7:00 am class 2 stars and said Anil asked for money.</span></div>` : ''}
       <div class="record card pad flat">${kv('Next class', nx ? `${at(nx.t)}, ${nx.who}, ${nx.area}` : 'Nothing booked')}${kv('Today', `${done} done${miss ? `, ${miss} no-show` : ''}, ${left} to go`)}${kv('Score', `${n} this month, ${band(n)[1].toLowerCase()}`)}${kv('Car', `<span class="plate"><span>${p.plate}</span></span> ${p.car}`)}${kv('Punched in', `${p.inAt}, with a selfie`)}</div>
       <div class="row wrap"><button class="btn btn-outline grow" type="button" data-toast="Calling ${first(p.name)} on the masked line">${icon('phone')}Call ${first(p.name)}</button>${nx ? `<button class="btn btn-outline grow" type="button" data-toast="“Running late” sent to ${nx.who}">${icon('clock')}Send “running late”</button>` : ''}</div>
@@ -516,9 +516,9 @@
     const f = find(id); if (!f) return;
     const { p, x } = f, o = S.offers[id], end = x.t + x.d;
     const cards = S.waitlist.map(w => { const l = LEARNERS[w]; const busy = Object.entries(S.offers).some(([g, v]) => v.id === w && g !== id); const has = o && o.id === w;
-      return `<li class="td-cand"><span class="av ${l.c}">${l.ini}</span><div class="grow"><b>${l.name}</b>${w === S.waitlist[0] ? '<span class="badge green">Best fit</span>' : ''}<span>${l.why.join('. ')}.</span><span>Pickup: ${l.area}</span></div>
+      return `<li class="td-cand"><span class="av ${l.c}">${LanePhoto(l.ini)}</span><div class="grow"><b>${l.name}</b>${w === S.waitlist[0] ? '<span class="badge green">Best fit</span>' : ''}<span>${l.why.join('. ')}.</span><span>Pickup: ${l.area}</span></div>
         ${has ? `<span class="badge yellow"><span data-clock="${id}">${mmss(o.secs)}</span> left</span>` : busy ? '<span class="badge">Has an offer</span>' : `<button class="btn btn-sm ${w === S.waitlist[0] && !o ? 'btn-primary' : 'btn-outline'}" type="button" data-do="offer" data-v="${id}" data-w="${w}" ${o ? 'disabled' : ''}>Offer</button>`}</li>`; }).join('');
-    $('#tdDrawerIn').innerHTML = drawerHead(`<span class="av lg ${p.c}">${p.ini}</span>`, `Fill ${first(p.name)}’s ${t12(x.slot)} slot`, `Free from ${at(x.t)} to ${at(end)}`) + `<div class="modal-b stack s16">
+    $('#tdDrawerIn').innerHTML = drawerHead(`<span class="av lg ${p.c}">${LanePhoto(p.ini)}</span>`, `Fill ${first(p.name)}’s ${t12(x.slot)} slot`, `Free from ${at(x.t)} to ${at(end)}`) + `<div class="modal-b stack s16">
       ${x.note ? `<div class="note">${icon('circle-help')}<span>${x.note}</span></div>` : ''}
       ${cards ? `<ul class="td-cands">${cards}</ul>` : `<div class="empty-state"><b>Nobody is on the waitlist</b><span class="small muted">Learners join it when they ask for an extra or earlier class.</span></div>`}
       <div class="note yellow">${icon('timer')}<span>The learner has 15 minutes to accept. If they don’t, the offer moves to the next one.</span></div>

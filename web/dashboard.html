@@ -205,9 +205,9 @@
         <section class="card">
           <div class="card-h"><div><h3>Next classes</h3><div class="sub">Starting in the next hour</div></div><a class="btn btn-ghost btn-sm" href="scheduler.html">Scheduler</a></div>
           <div class="card-b list">
-            <div class="list-row"><span class="av c1">NA</span><span class="grow"><span class="title">Neha D’Souza</span><br><span class="sub">11:00 am with Sunita M., Four Bungalows</span></span><span class="st st-scheduled">Scheduled</span></div>
-            <div class="list-row"><span class="av c3">HG</span><span class="grow"><span class="title">Harsh Gupta</span><br><span class="sub">11:00 am with Rajesh P., Versova</span></span><span class="st st-way">Driver on the way</span></div>
-            <div class="list-row"><span class="av c5">FA</span><span class="grow"><span class="title">Fatima Ansari</span><br><span class="sub">11:30 am with Farah K., women instructor requested</span></span><span class="st st-scheduled">Scheduled</span></div>
+            <div class="list-row"><span class="av c1"><img src="../assets/img/demo/ND.webp" alt="NA"></span><span class="grow"><span class="title">Neha D’Souza</span><br><span class="sub">11:00 am with Sunita M., Four Bungalows</span></span><span class="st st-scheduled">Scheduled</span></div>
+            <div class="list-row"><span class="av c3"><img src="../assets/img/demo/HG.webp" alt="HG"></span><span class="grow"><span class="title">Harsh Gupta</span><br><span class="sub">11:00 am with Rajesh P., Versova</span></span><span class="st st-way">Driver on the way</span></div>
+            <div class="list-row"><span class="av c5"><img src="../assets/img/demo/FA.webp" alt="FA"></span><span class="grow"><span class="title">Fatima Ansari</span><br><span class="sub">11:30 am with Farah K., women instructor requested</span></span><span class="st st-scheduled">Scheduled</span></div>
           </div>
         </section>
         <!-- Night summary preview -->
@@ -259,7 +259,7 @@
   document.getElementById('scoreRows').innerHTML = rows.map(r => {
     const c = r[3] >= 85 ? 'var(--green)' : r[3] >= 75 ? 'var(--yellow)' : 'var(--red)';
     return `<tr class="clickable" data-href="employees.html">
-      <td><div class="row"><span class="av sm ${r[2]}">${r[1]}</span><b>${r[0]}</b></div></td>
+      <td><div class="row"><span class="av sm ${r[2]}">${LanePhoto(r[1])}</span><b>${r[0]}</b></div></td>
       <td><div class="row"><div class="ring" style="--p:${r[3]};--c:${c};--size:38px;--th:5px"><span class="xs">${r[3]}</span></div></div></td>
       <td class="num">${r[4]}</td>
       <td><span class="stars">★</span> <b class="num">${r[5]}</b></td>

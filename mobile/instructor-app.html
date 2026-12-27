@@ -80,8 +80,8 @@
             <section class="screen" data-screen="car" data-title="Pick your car" data-note="<b>Pick a car.</b> A car with expired insurance or PUC is greyed out and can’t be picked. The admin is told.">
               <div class="scr-title"><span></span><h3 data-i="pickCar">Which car today?</h3><span></span></div>
               <div class="scr-pad" style="padding-top:0">
-                <button class="carpick on" type="button" data-pick><span class="ico green" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)"><i data-lucide="car-front"></i></span><span><span class="plate"><span>MH 02 EK 4471</span></span><div class="xs muted mt-8">Swift Dzire</div></span><i data-lucide="circle-check" style="color:var(--green)"></i></button>
-                <button class="carpick" type="button" data-pick><span class="ico" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tint)"><i data-lucide="car-front"></i></span><span><span class="plate"><span>MH 02 EA 5520</span></span><div class="xs muted mt-8">Tiago AMT</div></span><span></span></button>
+                <button class="carpick on" type="button" data-pick><span class="ico green" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)"><img src="../assets/img/demo/4471.webp" alt="" style="width:44px;height:44px;border-radius:inherit"></span><span><span class="plate"><span>MH 02 EK 4471</span></span><div class="xs muted mt-8">Swift Dzire</div></span><i data-lucide="circle-check" style="color:var(--green)"></i></button>
+                <button class="carpick" type="button" data-pick><span class="ico" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tint)"><img src="../assets/img/demo/5520.webp" alt="" style="width:44px;height:44px;border-radius:inherit"></span><span><span class="plate"><span>MH 02 EA 5520</span></span><div class="xs muted mt-8">Tiago AMT</div></span><span></span></button>
                 <button class="carpick" type="button" disabled><span class="ico" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--red-soft);color:var(--red)"><i data-lucide="ban"></i></span><span><span class="plate"><span>MH 47 AB 2093</span></span><div class="xs t-red b mt-8" data-i="pucExp">PUC expired. Can’t use.</div></span><span></span></button>
                 <button class="btn btn-primary btn-lg btn-block mt-24" type="button" data-go="selfie" data-i="next">Next</button>
               </div>
@@ -91,7 +91,7 @@
             <section class="screen s-dark" data-screen="selfie" data-dark data-title="Selfie punch-in" data-note="<b>Selfie punch-in</b> marks attendance with a photo, time and place. Location tracking runs only while on duty.">
               <div class="scr-title"><button class="round-btn" type="button" data-go="car" data-dir="back" aria-label="Back" style="background:rgba(255,255,255,.1);color:#fff"><i data-lucide="chevron-left"></i></button><h3 data-i="punchIn">Punch in</h3><span></span></div>
               <div class="scr-pad" style="padding-top:0;text-align:center">
-                <div class="camera"><div class="face"></div><div class="silh"></div></div>
+                <div class="camera" style="background:url('../assets/img/demo/RP.webp') center/cover"><div class="face"></div></div>
                 <p class="small mt-16" style="opacity:.7" data-i="faceHint">Keep your face inside the circle</p>
                 <div class="row mt-8" style="justify-content:center;gap:6px;opacity:.7"><i data-lucide="map-pin" style="width:14px;height:14px"></i><span class="xs">Andheri West office, 7:02 am</span></div>
                 <button class="shutter mt-24" type="button" data-go="home" data-toast="Punched in at 7:02 am" aria-label="Take selfie"></button>
@@ -111,7 +111,7 @@
                 <div class="ia-hero">
                   <div class="row between"><span class="small" style="opacity:.75" data-i="nextClass">Next class</span><span class="badge" style="background:rgba(255,255,255,.15);color:#fff">19 / 30</span></div>
                   <div class="big-num mt-12" style="font-size:54px">7:30</div>
-                  <div class="row mt-12" style="gap:10px"><span class="av c1" style="width:44px;height:44px">KI</span><div><b style="font-size:18px">Kavya Iyer</b><div class="small" style="opacity:.75">Lokhandwala Back Road</div></div></div>
+                  <div class="row mt-12" style="gap:10px"><span class="av c1" style="width:44px;height:44px"><img src="../assets/img/demo/KI.webp" alt="KI"></span><div><b style="font-size:18px">Kavya Iyer</b><div class="small" style="opacity:.75">Lokhandwala Back Road</div></div></div>
                   <div class="row mt-12 small" style="gap:6px;opacity:.85"><i data-lucide="navigation" style="width:16px;height:16px"></i><span>3.1 km, about 9 min</span></div>
                 </div>
                 <div class="p-card mt-12" style="padding:12px 14px">
@@ -152,7 +152,7 @@
               </div>
               <div class="sheet" style="top:400px;bottom:0">
                 <div class="row between"><div><div class="small muted" data-i="toPickup">To pickup</div><b style="font-size:26px" data-eta aria-live="polite">9 min</b></div><span class="badge green" data-i="onTime">On time</span></div>
-                <div class="p-card drv mt-12 row" style="gap:12px"><span class="av c1 lg">KI</span><div class="grow"><b>Kavya Iyer</b><div class="small muted">Gate 2, near the garden</div></div><button class="round-btn" type="button" data-toast="Calling through a masked number" aria-label="Call"><i data-lucide="phone"></i></button></div>
+                <div class="p-card drv mt-12 row" style="gap:12px"><span class="av c1 lg"><img src="../assets/img/demo/KI.webp" alt="KI"></span><div class="grow"><b>Kavya Iyer</b><div class="small muted">Gate 2, near the garden</div></div><button class="round-btn" type="button" data-toast="Calling through a masked number" aria-label="Call"><i data-lucide="phone"></i></button></div>
                 <button class="big-cta mt-12" type="button" data-go="otp"><i data-lucide="map-pin-check"></i><span data-i="arrived">I have arrived</span></button>
               </div>
             </section>
